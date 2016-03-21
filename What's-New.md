@@ -2,7 +2,7 @@
 
 1.  Data Annotations.
 
-**What's new in v2.19.0:**
+**What's new in v2.19.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.0)
 * Include length of fields in comments. Thanks to Matt Slay.
 * #1 Show tables in comments that are ignored due to not having a primary key. Thanks to beernutz.
 * #12 Include extra constructors which include the contextOwnsConnection flag in the db context. Thanks to ErikEJ. Please note there are new constructors implemented in the database context, which you will need to implement if you have your own implementation.
