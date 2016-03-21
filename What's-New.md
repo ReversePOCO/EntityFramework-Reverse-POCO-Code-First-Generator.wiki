@@ -2,6 +2,15 @@
 
 1.  Data Annotations.
 
+**What's new in this release:**
+* Include length of fields in comments. Thanks to Matt Slay.
+* #1 Show tables in comments that are ignored due to not having a primary key. Thanks to beernutz.
+* #12 Include extra constructors which include the contextOwnsConnection flag in the db context. Thanks to ErikEJ. Please note there are new constructors implemented in the database context, which you will need to implement if you have your own implementation.
+* #4 Change primary keys with ROWGUIDCOL to be identity columns and not computed. Thanks to yyjdelete.
+* #7 Customize interface name. Thanks to blyry.
+* #8 Ability to override the default context constructor argument. Thanks to blyry.
+* #10 Add configuration to switch between Nullable<T> and T?. Thanks to blyry.
+
 **Whats new in v2.18.1:**
 
 1.  Minor bug fix for case 147 regarding user defined table types and stored procedures. Thanks to _[mhwlng](https://www.codeplex.com/site/users/view/mhwlng)_
