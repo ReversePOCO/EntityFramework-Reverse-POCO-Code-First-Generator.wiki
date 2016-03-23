@@ -2,6 +2,19 @@
 
 1.  Data Annotations.
 
+**What's new in v2.19.1: ** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.1)
+* Moved WriteStoredProcFunctionName callback into the experienced developer section.
+* Include the namespace for the DbMigrationsConfiguration
+* Make the DbMigrationsConfiguration class internal sealed
+* Include namespace for the MigrationStrategy
+* All classes are decorated with CodeGeneratedAttribute. Thanks to Andrew Pattison.
+* Include Hidden column in the exclusion list for detecting mapping columns. This means that the use of ColumnFilterExclude can be used to hide columns from the mapping table detection function.
+* Fixed bug. Needed to check stored procedure schema.name, not just name. This bug appears when there are two identically named stored procedures, sitting in two schemas.
+* Default to NullableShortHand = true
+* Added example of removing table names from primary keys. e.g. CustomerId to Id
+* #21. Updated the comment for IncludeTableValuedFunctions as IncludeStoredProcedures also needs to be set to true. Thanks to davidsk
+* #22 Run the exclusion/inclusion regex's before the checking for table name clashes. Thanks to davidsk.
+
 **What's new in v2.19.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.0)
 * Include length of fields in comments. Thanks to Matt Slay.
 * #1 Show tables in comments that are ignored due to not having a primary key. Thanks to beernutz.
