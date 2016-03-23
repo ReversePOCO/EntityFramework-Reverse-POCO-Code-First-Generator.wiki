@@ -2,7 +2,7 @@
 
 1.  Data Annotations.
 
-**What's new in v2.19.1: ** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.1)
+**What's new in v2.19.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.1)
 * Moved WriteStoredProcFunctionName callback into the experienced developer section.
 * Include the namespace for the DbMigrationsConfiguration
 * Make the DbMigrationsConfiguration class internal sealed
