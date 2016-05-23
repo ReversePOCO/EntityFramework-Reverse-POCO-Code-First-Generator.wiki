@@ -2,14 +2,14 @@
 
 1.  Data Annotations.
 
-** What's new in v2.19.3:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.3)
+**What's new in v2.19.3:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.3)
 * Issue #16. If desired, column comments are scripted as XML documentation. Thanks to ErikEJ.
 * Issue #42. Move ConnectionString to top of settings. Thanks to ErikEJ.
 * Issue #39. Support foreign keys with "ON DELETE CASCADE". Makes use of .WillCascadeOnDelete().
 * Issue #38. Cleanup whitespace in generated output. Thanks to PatrickMcDonald.
 * Issue #33. Shorten GeneratedCodeAttribute to GeneratedCode. Thanks to ErikEJ.
 
-** What's new in v2.19.2:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.2)
+**What's new in v2.19.2:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.2)
 * Support for timestamp (rowversion) with SQLCE. Thanks to ErikEj.
 * Allow DbContextInterfaceName to be partial. Thanks to Joe Friel.
 * Case 31. Escape backslash characters in column names. Thanks to ErikEj.
