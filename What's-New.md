@@ -2,6 +2,10 @@
 
 1.  Data Annotations.
 
+**What's new in v2.20.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.20.0)
+* Add callback function to name the foreign key to be used. See ForeignKeyName in your `database.tt` file.
+
+
 **What's new in v2.19.4:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.19.4)
 * Issue #46 Add Async support for stored procedures. Thanks to Paul Irwin.
 * Invert use of WillCascadeOnDelete. Thanks to Sobolowie.
