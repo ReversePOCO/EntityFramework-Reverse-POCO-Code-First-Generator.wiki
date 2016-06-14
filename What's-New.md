@@ -2,6 +2,16 @@
 
 1.  Data Annotations.
 
+**What's new in v2.20.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.20.1)
+* Turkish i->İ character problem fix. Thanks to lothlarias.
+* Fix FakeDbContext not implemnted with AdditionalContextInterfaceItems. Thanks to 楊明勳 Ming.
+* Included documentation about removing primary keys from poco if using a base class with PK property. Thanks to Erik.
+* Allow debugging of T4 templates. Thanks to Bitfiddler.
+* Handle filter inclusion and exclusion better.
+* Handle tables with ALLCAPS. Thanks to BitFiddler.
+* Updated License to make it clear that this tool is not to be wrapped inside another tool.
+
+
 **What's new in v2.20.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.20.0)
 * Add callback function to name the foreign key to be used. See ForeignKeyName in your `database.tt` file.
 
