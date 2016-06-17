@@ -2,6 +2,12 @@
 
 1.  Data Annotations.
 
+**What's new in v2.20.2:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.20.2)
+* #55 Retest exclusion filter after table rename, not the inclusion filter. Thanks to TimSirmovics.
+* #53  Handle tables with ALLCAPS for proper singular/plural forms
+* #57 Fix for missing System.Linq namespace when generating separate files.
+* Use a private setter for computed columns.
+
 **What's new in v2.20.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.20.1)
 * Turkish i->İ character problem fix. Thanks to lothlarias.
 * Fix FakeDbContext not implemnted with AdditionalContextInterfaceItems. Thanks to 楊明勳 Ming.
