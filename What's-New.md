@@ -2,6 +2,16 @@
 
 1.  Data Annotations.
 
+**What's new in v2.21.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.21.0)
+* Add support for .IsConcurrencyToken()
+* #59 ObjectParameter null string values. Thanks to TimSirmovics
+* Added an example of adding a [Required] data annotation attribute to all non-null fields
+* #58 Comment out custom pluralisation samples. Thanks to TimSirmovics
+* Add new callback function TableFilter to allow filtering of tables using a function.
+* #61 Use #region around generated elements.
+* Pluralise/singularise just the last word.
+* Added support for snake-case.
+
 **What's new in v2.20.2:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.20.2)
 * #55 Retest exclusion filter after table rename, not the inclusion filter. Thanks to TimSirmovics.
 * #53  Handle tables with ALLCAPS for proper singular/plural forms
