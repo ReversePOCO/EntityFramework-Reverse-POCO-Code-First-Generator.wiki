@@ -2,6 +2,9 @@
 
 1.  Data Annotations.
 
+**What's new in v2.21.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.21.1)
+* #61 Bug fix for regions. Thanks to mhwlng.
+
 **What's new in v2.21.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.21.0)
 * Add support for .IsConcurrencyToken()
 * #59 ObjectParameter null string values. Thanks to TimSirmovics
