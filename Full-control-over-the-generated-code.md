@@ -18,6 +18,7 @@
 * Ability to specify a list of custom DB context interface functions. Set MakeClassesPartial=true, and implement your partial DbContext class functions.
 * Supports Migrations.
 * Supports Stored Procedures and Table Values Functions.
+* Supports cross-database synonym tables.
 * Supports multiple result sets from stored procedures.
 * Supports Pluralisation services such as English and Spanish, etc.
 * Includes support for custom pluralisation dictionaries to override singular/pluralisation of words that are not support by the main pluralisation service.
