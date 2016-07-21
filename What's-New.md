@@ -2,6 +2,10 @@
 
 1.  Data Annotations.
 
+**What's new in v2.22.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.22.1)
+* #75 Cross-Database Synonym Support. Thanks to Eric Small. Great effort and much appreciated!
+* Use the more efficient ToTable call so the schema does not have to be parsed out.
+
 **What's new in v2.22.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.22.0)
 * #67 Computed columns cannot be queried in ODATA when the setter is private if using a $select filter. Make private setters for computed columns optional. Thanks to rsmaloney and andygjp
 * #68 Add support for Synonym tables. See new option IncludeSynonyms. Thanks to TimSirmovics.
