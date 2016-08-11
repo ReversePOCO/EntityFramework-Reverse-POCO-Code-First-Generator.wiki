@@ -5,7 +5,7 @@
 **What's new in v2.23.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.23.0)
 * #77 Remove unicode prefix from unicode column default values. Thanks to Tim Sirmovics.
 * #78 Cast default values for column mapped to an enum. Thanks to DDtMM.
-* Make stored procedure exclusion filters work in a similar way to table exclusion filters. Thanks to ErikEJ.
+* #83 Make stored procedure exclusion filters work in a similar way to table exclusion filters. Thanks to ErikEJ.
 * #87 Add RemoveAll() function to Fake class. Thanks to rajjan.
 * #88 Fix bug where there are two foreign keys with the same name in different schemas. Thanks to Harish.
 
