@@ -2,6 +2,13 @@
 
 1.  Data Annotations.
 
+**What's new in v2.23.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.23.0)
+* #77 Remove unicode prefix from unicode column default values. Thanks to Tim Sirmovics.
+* #78 Cast default values for column mapped to an enum. Thanks to DDtMM.
+* Make stored procedure exclusion filters work in a similar way to table exclusion filters. Thanks to ErikEJ.
+* #87 Add RemoveAll() function to Fake class. Thanks to rajjan.
+* #88 Fix bug where there are two foreign keys with the same name in different schemas. Thanks to Harish.
+
 **What's new in v2.22.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.22.1)
 * #75 Cross-Database Synonym Support. Thanks to Eric Small. Great effort and much appreciated!
 * Use the more efficient ToTable call so the schema does not have to be parsed out.
