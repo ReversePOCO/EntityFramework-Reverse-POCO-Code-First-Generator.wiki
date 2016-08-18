@@ -2,6 +2,14 @@
 
 1.  Data Annotations.
 
+**What's new in v2.24.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.24.0)
+* Add .ConfigureAwait(false) to awaited tasks. Thanks to Erich Brunner.
+* #69 Configure which entity configurations are added to a model. Thanks to Andygjp.
+* #92 Fixed stored procedure parameter size if using nvarchar(max). Thanks to WisdomGuidedByExperience.
+* #93 varchar(MAX) / nvarchar(MAX) is generated wrong type in POCO.cs file. Thanks to TadeuszSobol
+* #91 Return model not generated for User-Defined Table Type. Thanks to Igormono.
+* Moved stored procedures callbacks out of settings tt file.
+
 **What's new in v2.23.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.23.0)
 * #77 Remove unicode prefix from unicode column default values. Thanks to Tim Sirmovics.
 * #78 Cast default values for column mapped to an enum. Thanks to DDtMM.
