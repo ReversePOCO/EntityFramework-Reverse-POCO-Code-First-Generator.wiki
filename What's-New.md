@@ -1,51 +1,14 @@
 **What's new in v2.25.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.25.0)
-* **[DataAnnotation] support is finally here!**
-* #99 Dbcontext inherits from interface defined in DbContextInterfaceName. Thanks to Shane Milton.
-* #106 Added option to rename stored procedure return models. Thanks to Pawel Hofman.
-* #115 Added DbContext methods to interface. Thanks to David Yardy.
-* #118 Add Static Partial Method to Context. Thanks to Ryan Posener.
-* #122 Bug fix: "NULL"able default value. Thanks to rhammonds.
-* Include extra functions in the fake db context.
-* #127 Rename settings flag UseCamelCase to UsePascalCase. Thanks to Rob Jentzema.
-* #128 StaticPartial needs to be wrapped in a conditional or breaks template. Thanks to Rob Jentzema.
-* #129 Include precision and scale if either are set. Thanks to NaomiN.
-* Add comments for help when using JsonIgnore. Thanks to Wizaerd.
-* Exclude sysdiagram* tables. Thanks to Craig Lyall.
-* Check schema when excluding stored procedures using the regex.
-* Limit HasPrecision to decimal types.
-* #139 Added new switch and overridable CodeGeneratedAttribute. Thanks to Rob Jentzema.
-* Stored procedure output parameter values were not set in stored procedures with multiple result sets. Thanks to samartzidis.
-* #101 TransactionalBehavior.DoNotEnsureTransaction in Database.ExecuteSqlCommand(). Thanks to iworldpark.
-* #145 Added async for connection opening. Thanks to andygjp.
-* #149 Optionally exclude reverse navigation properties. New property on ForeignKey "IncludeReverseNavigationProperty" which controls whether the generated POCO class includes a reverse navigation
-property for the foreign key.  This property can be set in the ForeignKeyFilter delegate, giving the user control over which reverse navigation properties are generated. Thanks to Rob.
 
 **What's new in v2.24.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.24.0)
-* Add .ConfigureAwait(false) to awaited tasks. Thanks to Erich Brunner.
-* #69 Configure which entity configurations are added to a model. Thanks to Andygjp.
-* #92 Fixed stored procedure parameter size if using nvarchar(max). Thanks to WisdomGuidedByExperience.
-* #93 varchar(MAX) / nvarchar(MAX) is generated wrong type in POCO.cs file. Thanks to TadeuszSobol
-* #91 Return model not generated for User-Defined Table Type. Thanks to Igormono.
-* Moved stored procedures callbacks out of settings tt file.
 
 **What's new in v2.23.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.23.0)
-* #77 Remove unicode prefix from unicode column default values. Thanks to Tim Sirmovics.
-* #78 Cast default values for column mapped to an enum. Thanks to DDtMM.
-* #83 Make stored procedure exclusion filters work in a similar way to table exclusion filters. Thanks to ErikEJ.
-* #87 Add RemoveAll() function to Fake class. Thanks to rajjan.
-* #88 Fix bug where there are two foreign keys with the same name in different schemas. Thanks to Harish.
 
 **What's new in v2.22.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.22.1)
-* #75 Cross-Database Synonym Support. Thanks to Eric Small. Great effort and much appreciated!
-* Use the more efficient ToTable call so the schema does not have to be parsed out.
 
 **What's new in v2.22.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.22.0)
-* #67 Computed columns cannot be queried in ODATA when the setter is private if using a $select filter. Make private setters for computed columns optional. Thanks to rsmaloney and andygjp
-* #68 Add support for Synonym tables. See new option IncludeSynonyms. Thanks to TimSirmovics.
-* Use invariant culture for enum string comparison.
 
 **What's new in v2.21.1:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.21.1)
-* #61 Bug fix for regions. Thanks to mhwlng.
 
 **What's new in v2.21.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.21.0)
 * Add support for .IsConcurrencyToken()
