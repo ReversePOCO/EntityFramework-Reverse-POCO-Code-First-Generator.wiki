@@ -1,3 +1,5 @@
+**What's new in v2.26.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.26.0)
+
 **What's new in v2.25.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.25.0)
 
 **What's new in v2.24.0:** [Release notes](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases/tag/v2.24.0)
