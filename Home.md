@@ -33,7 +33,8 @@ If your database changes, simply re-save the `<database>.tt` file. It's that goo
 
 [Click here](https://github.com/sjh37/efreversepoco/wiki/Full-control-over-the-generated-code) to see a full list of features.
 
-[Release history](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases)
+### Release history
+[Click here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases)
 
 ### To install and use this project
 
