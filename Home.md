@@ -14,10 +14,6 @@ This is one I created to generate beautiful code-first code, as if I
 had hand-crafted the code-first code myself. It also allows me to customise
 the generated code to my liking.
 
-### What's new
-
-[Click here](https://github.com/sjh37/efreversepoco/wiki/What's-New) to see what's new in this release.
-
 ### Donation
 
 To make a donation via PayPal, [please click here](https://www.paypal.me/SJH37).
