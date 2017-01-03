@@ -33,7 +33,9 @@ If your database changes, simply re-save the `<database>.tt` file. It's that goo
 
 [Click here](https://github.com/sjh37/efreversepoco/wiki/Full-control-over-the-generated-code) to see a full list of features.
 
-### To install and use this project:
+[Release history](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases)
+
+### To install and use this project
 
 * For Visual Studio 2012 & 2013, install Entity Framework 6 Tools
   [available here](http://www.microsoft.com/en-us/download/details.aspx?id=40762)
