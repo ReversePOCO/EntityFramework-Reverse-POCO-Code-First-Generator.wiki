@@ -1,4 +1,4 @@
-Reverse engineering is basically firing off SQL at your database, using a lot of sys tables. Some users reported slow reverse generation, 2-3 minutes, where it should seconds.
+Reverse engineering is basically firing off SQL at your database, using a lot of sys tables. Some users reported slow reverse generation, 2-3 minutes, where it should seconds. Have a read of some of the problems [on the entity framework site](https://github.com/aspnet/EntityFramework6/issues/4).
 
 The problem can be solved by running the following SQL on SQL Server, which will update the statistics on your sys tables in your database.
 
