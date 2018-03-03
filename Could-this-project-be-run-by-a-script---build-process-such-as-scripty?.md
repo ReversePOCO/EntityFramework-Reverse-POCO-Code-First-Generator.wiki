@@ -1,0 +1,18 @@
+TLDR: No.
+
+This project definitely need access to VisualStudios' DTE so it can add/remove files from the project as things get generated, and/or filtered out. It sounds like scripty supports this via Roslyn, and not internally via DTE. If you build with scripty/powershell, do you have to re-load your VS project every time because it was modified outside of VisualStudio? That would become very annoying very quickly.
+
+You really need to code against the generated pocos/context during coding time. You don't want to really wait until build time to have code generated that you can code against. I don't want to have to wait to have code generated on every build. I want to reverse engineer once, and only reverse engineer if the database ever changes because it would slow things down doing it every time with scripty.
+
+If its a case of re-generating the code at compile time on a build server against a production database, then scripty could work in that circumstance. It also sounds like the generator would still be able to iterate the through all the visual studio solutions projects to find the required connection string. However that could lead to problems if your code works on your dev machine, but not in QA/UAT/PROD.
+
+The best way of working is to generate what you need up front, code against the context + pocos you have, unit & integration test them, then push to the build server. Build server builds your code (with no hidden changes by scripty) and then on to QA/UAT and finally PROD.
+
+Whilst scripty sounds good in principle, I would hate the situation where something is failing QA and I can't find out why because scripty may of done something different in the build server to my dev box, and I can't debug the error because I can't reproduce it. Therefore if there are code changes by scripty on the build server, that means you will have to automate adding those changes to source control on your build server. So your dev procedure would be: code, unit test, run code and test, push to build server, wait for build, pull back any code changes. If there are code changes, unit test, run code and test, then push to build server knowing that works ok, release to QA. Hmm, bit of a smell. I for one would not like to work like that.
+
+So the only way to work with it is not to automate it at build time, and not to automate anything at the build server either, but to manually run scripty up front during development, re-load the project, and continue on from that point. Which is how we work with this project, without having to re-load the project.
+I really like the idea of this project, it would be ideal for code analysis tools, etc. I just think the scripty experience would not be as slick as it is now due to having to reload the project.
+
+What are your thoughts on generating code outside of Visual Studio, or on a build server?
+Having a build potentially fail due to reasons such as a database patch missing from the build server database, or worse, a build works on the build server (there may be new columns added to a table), so builds ok, but the QA database does not have these new columns and fails when SaveChanges() is called.
+In my view, builds should always work precisely on the tagged code pushed into source control.
