@@ -12,6 +12,13 @@ FilterSettings.IncludeStoredProcedures     = true;
 FilterSettings.IncludeTableValuedFunctions = false; // If true, for EF6 install the EntityFramework.CodeFirstStoreFunctions NuGet Package.
 ```
 
+### Schema filtering
+To include the only the schemas 'dbo' and 'events'
+```c#
+FilterSettings.SchemaFilters.Add(new RegexIncludeFilter("^dbo$|^events$"));
+```
+You can also edit the `SchemaFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
+
 ### Table filtering
 To include all the customer tables, but not the customer billing tables
 ```c#
@@ -20,6 +27,31 @@ FilterSettings.TableFilters.Add(new RegexExcludeFilter(".*[Bb]illing.*"));
 
 // This includes any remaining tables with names beginning with 'customer'
 FilterSettings.TableFilters.Add(new RegexIncludeFilter("^[Cc]ustomer.*"));
+
+// To exclude all tables that contain '_FR_' or begin with 'data_'
+FilterSettings.TableFilters.Add(new RegexExcludeFilter("(.*_FR_.*)|(^data_.*)"));
+
+// To pass in your own custom Regex
+FilterSettings.TableFilters.Add(new RegexIncludeFilter(new Regex("^tableName1$|^tableName2$", RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(200))));
 ```
 
-Table/column renaming and other useful functions is done by editing the functions within the SingleDbContextFilter class.
+You can also edit the `TableFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
+
+### Columns filtering
+To exclude any columns that begin with 'FK_'
+```c#
+FilterSettings.ColumnFilters.Add(new RegexExcludeFilter("^FK_.*$"));
+```
+
+You can also edit the `ColumnFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
+
+### Stored procedure filtering
+To include the only the stored procedures that begin with 'Order'
+```c#
+FilterSettings.StoredProcedureFilters.Add(new RegexIncludeFilter("^Order.*$"));
+```
+
+You can also edit the `StoredProcedureFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
+
+### Other customisations
+Table/column/etc renaming and other useful customisations are done by editing the functions within the SingleDbContextFilter class.
