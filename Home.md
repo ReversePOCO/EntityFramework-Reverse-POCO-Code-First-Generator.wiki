@@ -64,8 +64,8 @@ If your database changes, simply re-save the `<database>.tt` file. It's that goo
 
 ### UI
 
-A simple UI for the generator is available at
-[efreversepocoui.codeplex.com](https://efreversepocoui.codeplex.com/) which helps you
+A simple UI for the generator is available on GitHub
+[here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Generator-UI) which helps you
 to create a regex to filter your tables.
 
 Regards,
