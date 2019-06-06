@@ -43,3 +43,5 @@ Here is an example of a complete `<database>.tt` you need for multi-context gene
     }
     fileManagement.Process();#>
 ```
+
+If you are generating multiple contexts which contain the same table name(s), I would recommend setting `Settings.GenerateSeparateFiles = false;` as this will prevent overwriting of poco classes by the different contexts.
