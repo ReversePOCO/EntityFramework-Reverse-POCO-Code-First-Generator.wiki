@@ -36,17 +36,17 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class InterfaceModel
 {
-    public string interfaceModifier                                    { get; set; }
-    public string DbContextInterfaceName                               { get; set; }
-    public string DbContextInterfaceBaseClasses                        { get; set; }
-    public string DbContextName                                        { get; set; }
-    public List<TableTemplateData> tables                              { get; set; }
-    public List<string> AdditionalContextInterfaceItems                { get; set; }
-    public bool addSaveChanges                                         { get; set; }
-    public List<StoredProcTemplateData> storedProcs                    { get; set; }
-    public bool hasStoredProcs                                         { get; set; }
-    public List<TableValuedFunctionsTemplateData> tableValuedFunctions { get; set; }
-    public bool hasTableValuedFunctions                                { get; set; }
+    public string interfaceModifier;
+    public string DbContextInterfaceName;
+    public string DbContextInterfaceBaseClasses;
+    public string DbContextName;
+    public List<TableTemplateData> tables;
+    public List<string> AdditionalContextInterfaceItems;
+    public bool addSaveChanges;
+    public List<StoredProcTemplateData> storedProcs;
+    public bool hasStoredProcs;
+    public List<TableValuedFunctionsTemplateData> tableValuedFunctions;
+    public bool hasTableValuedFunctions;
 }
 ```
 
@@ -73,31 +73,31 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class ContextModel
 {
-    public string DbContextClassModifiers                              { get; set; }
-    public string DbContextName                                        { get; set; }
-    public string DbContextBaseClass                                   { get; set; }
-    public bool AddParameterlessConstructorToDbContext                 { get; set; }
-    public bool HasDefaultConstructorArgument                          { get; set; }
-    public string DefaultConstructorArgument                           { get; set; }
-    public bool IncludeTableValuedFunctions                            { get; set; }
-    public string ConfigurationClassName                               { get; set; }
-    public string contextInterface                                     { get; set; }
-    public string setInitializer                                       { get; set; }
-    public bool DbContextClassIsPartial                                { get; set; }
-    public bool SqlCe                                                  { get; set; }
-    public List<TableTemplateData> tables                              { get; set; }
-    public bool hasTables                                              { get; set; }
-    public List<string> indexes                                        { get; set; }
-    public bool hasIndexes                                             { get; set; }
-    public List<StoredProcTemplateData> storedProcs                    { get; set; }
-    public bool hasStoredProcs                                         { get; set; }
-    public List<string> tableValuedFunctionComplexTypes                { get; set; }
-    public bool hasTableValuedFunctionComplexTypes                     { get; set; }
-    public List<string> AdditionalContextInterfaceItems                { get; set; }
-    public bool addSaveChanges                                         { get; set; }
-    public List<TableValuedFunctionsTemplateData> tableValuedFunctions { get; set; }
-    public bool hasTableValuedFunctions                                { get; set; }
-    public string ConnectionString                                     { get; set; }
+    public string DbContextClassModifiers;
+    public string DbContextName;
+    public string DbContextBaseClass;
+    public bool AddParameterlessConstructorToDbContext;
+    public bool HasDefaultConstructorArgument;
+    public string DefaultConstructorArgument;
+    public bool IncludeTableValuedFunctions;
+    public string ConfigurationClassName;
+    public string contextInterface;
+    public string setInitializer;
+    public bool DbContextClassIsPartial;
+    public bool SqlCe;
+    public List<TableTemplateData> tables;
+    public bool hasTables;
+    public List<string> indexes;
+    public bool hasIndexes;
+    public List<StoredProcTemplateData> storedProcs;
+    public bool hasStoredProcs;
+    public List<string> tableValuedFunctionComplexTypes;
+    public bool hasTableValuedFunctionComplexTypes;
+    public List<string> AdditionalContextInterfaceItems;
+    public bool addSaveChanges;
+    public List<TableValuedFunctionsTemplateData> tableValuedFunctions;
+    public bool hasTableValuedFunctions;
+    public string ConnectionString;
 }
 ```
 
@@ -113,8 +113,8 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class FactoryModel
 {
-    public string classModifier { get; set; }
-    public string contextName   { get; set; }
+    public string classModifier;
+    public string contextName;
 }
 ```
 
@@ -136,16 +136,16 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class FakeContextModel
 {
-    public string DbContextClassModifiers                              { get; set; }
-    public string DbContextName                                        { get; set; }
-    public string DbContextBaseClass                                   { get; set; }
-    public string contextInterface                                     { get; set; }
-    public bool DbContextClassIsPartial                                { get; set; }
-    public List<TableTemplateData> tables                              { get; set; }
-    public List<StoredProcTemplateData> storedProcs                    { get; set; }
-    public bool hasStoredProcs                                         { get; set; }
-    public List<TableValuedFunctionsTemplateData> tableValuedFunctions { get; set; }
-    public bool hasTableValuedFunctions                                { get; set; }
+    public string DbContextClassModifiers;
+    public string DbContextName;
+    public string DbContextBaseClass;
+    public string contextInterface;
+    public bool DbContextClassIsPartial;
+    public List<TableTemplateData> tables;
+    public List<StoredProcTemplateData> storedProcs;
+    public bool hasStoredProcs;
+    public List<TableValuedFunctionsTemplateData> tableValuedFunctions;
+    public bool hasTableValuedFunctions;
 }
 ```
 
@@ -170,8 +170,8 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class FakeDbSetModel
 {
-    public string DbContextClassModifiers { get; set; }
-    public bool DbContextClassIsPartial   { get; set; }
+    public string DbContextClassModifiers;
+    public bool DbContextClassIsPartial;
 }
 ```
 
@@ -190,48 +190,48 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class PocoModel
 {
-    public bool HasNoPrimaryKey                                               { get; set; }
-    public string Name                                                        { get; set; }
-    public string NameHumanCaseWithSuffix                                     { get; set; }
-    public string ClassModifier                                               { get; set; }
-    public string ClassComment                                                { get; set; }
-    public string ExtendedComments                                            { get; set; }
-    public string ClassAttributes                                             { get; set; }
-    public string BaseClasses                                                 { get; set; }
-    public string InsideClassBody                                             { get; set; }
-    public List<string> Columns                                               { get; set; }
-    public bool HasReverseNavigation                                          { get; set; }
-    public List<PocoReverseNavigationPropertyModel> ReverseNavigationProperty { get; set; }
-    public bool HasForeignKey                                                 { get; set; }
-    public string ForeignKeyTitleComment                                      { get; set; }
-    public List<PocoForeignKeyModel> ForeignKeys                              { get; set; }
-    public bool CreateConstructor                                             { get; set; }
-    public List<PocoColumnsWithDefaultsModel> ColumnsWithDefaults             { get; set; }
-    public List<string> ReverseNavigationCtor                                 { get; set; }
-    public bool EntityClassesArePartial                                       { get; set; }
+    public bool HasNoPrimaryKey;
+    public string Name;
+    public string NameHumanCaseWithSuffix;
+    public string ClassModifier;
+    public string ClassComment;
+    public string ExtendedComments;
+    public string ClassAttributes;
+    public string BaseClasses;
+    public string InsideClassBody;
+    public List<string> Columns;
+    public bool HasReverseNavigation;
+    public List<PocoReverseNavigationPropertyModel> ReverseNavigationProperty;
+    public bool HasForeignKey;
+    public string ForeignKeyTitleComment;
+    public List<PocoForeignKeyModel> ForeignKeys;
+    public bool CreateConstructor;
+    public List<PocoColumnsWithDefaultsModel> ColumnsWithDefaults;
+    public List<string> ReverseNavigationCtor;
+    public bool EntityClassesArePartial;
 }
 
 public class PocoReverseNavigationPropertyModel
 {
-    public bool ReverseNavHasComment                     { get; set; }
-    public string ReverseNavComment                      { get; set; }
-    public string[] AdditionalForeignKeysDataAnnotations { get; set; }
-    public string Definition                             { get; set; }
+    public bool ReverseNavHasComment;
+    public string ReverseNavComment;
+    public string[] AdditionalForeignKeysDataAnnotations;
+    public string Definition;
 }
 
 public class PocoForeignKeyModel
 {
-    public bool HasFkComment                             { get; set; }
-    public string FkComment                              { get; set; }
-    public string[] AdditionalForeignKeysDataAnnotations { get; set; }
-    public string[] AdditionalDataAnnotations            { get; set; }
-    public string Definition                             { get; set; }
+    public bool HasFkComment;
+    public string FkComment;
+    public string[] AdditionalForeignKeysDataAnnotations;
+    public string[] AdditionalDataAnnotations;
+    public string Definition;
 }
 
 public class PocoColumnsWithDefaultsModel
 {
-    public string NameHumanCase { get; set; }
-    public string Default       { get; set; }
+    public string NameHumanCase;
+    public string Default;
 }
 ```
 
@@ -250,23 +250,23 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class PocoConfigurationModel
 {
-    public string Name                                                        { get; set; }
-    public string ConfigurationClassName                                      { get; set; }
-    public string NameHumanCaseWithSuffix                                     { get; set; }
-    public string Schema                                                      { get; set; }
-    public string PrimaryKeyNameHumanCase                                     { get; set; }
-    public bool HasSchema                                                     { get; set; }
-    public string ClassModifier                                               { get; set; }
-    public string ClassComment                                                { get; set; }
-    public List<string> Columns                                               { get; set; }
-    public bool HasReverseNavigation                                          { get; set; }
-    public List<PocoReverseNavigationPropertyModel> ReverseNavigationProperty { get; set; }
-    public bool HasForeignKey                                                 { get; set; }
-    public List<string> ForeignKeys                                           { get; set; }
-    public List<string> MappingConfiguration                                  { get; set; }
-    public List<string> Indexes                                               { get; set; }
-    public bool HasIndexes                                                    { get; set; }
-    public bool ConfigurationClassesArePartial                                { get; set; }
+    public string Name;
+    public string ConfigurationClassName;
+    public string NameHumanCaseWithSuffix;
+    public string Schema;
+    public string PrimaryKeyNameHumanCase;
+    public bool HasSchema;
+    public string ClassModifier;
+    public string ClassComment;
+    public List<string> Columns;
+    public bool HasReverseNavigation;
+    public List<PocoReverseNavigationPropertyModel> ReverseNavigationProperty;
+    public bool HasForeignKey;
+    public List<string> ForeignKeys;
+    public List<string> MappingConfiguration;
+    public List<string> Indexes;
+    public bool HasIndexes;
+    public bool ConfigurationClassesArePartial;
 }
 ```
 
@@ -282,11 +282,11 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class StoredProcReturnModel
 {
-    public string ResultClassModifiers                                 { get; set; }
-    public string WriteStoredProcReturnModelName                       { get; set; }
-    public bool SingleModel                                            { get; set; }
-    public List<string> SingleModelReturnColumns                       { get; set; }
-    public List<MultipleModelReturnColumns> MultipleModelReturnColumns { get; set; }
+    public string ResultClassModifiers;
+    public string WriteStoredProcReturnModelName;
+    public bool SingleModel;
+    public List<string> SingleModelReturnColumns;
+    public List<MultipleModelReturnColumns> MultipleModelReturnColumns;
 }
 ```
 
