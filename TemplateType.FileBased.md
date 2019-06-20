@@ -302,7 +302,8 @@ public class Enumeration
 }
 ```
 
-# Example for Enums.mustache
+# Examples
+### Enums.mustache
 ```
 public enum {{EnumName}}{{#newline}}
 {{{#newline}}
@@ -311,3 +312,29 @@ public enum {{EnumName}}{{#newline}}
 {{/each}}
 }{{#newline}}
 ```
+
+### StoredProcReturnModels.mustache
+```
+{{ResultClassModifiers}} class {{WriteStoredProcReturnModelName}}{{#newline}}
+{{{#newline}}
+{{#if SingleModel}}
+{{#each SingleModelReturnColumns}}
+    {{this}}{{#newline}}
+{{/each}}
+{{#else}}
+{{#each MultipleModelReturnColumns}}
+    public class ResultSetModel{{Model}}{{#newline}}
+    {{{#newline}}
+{{#each ReturnColumns}}
+        {{this}}{{#newline}}
+{{/each}}
+    }{{#newline}}
+    public List<ResultSetModel{{Model}}> ResultSet{{Model}};{{#newline}}
+{{/each}}
+{{/if}}
+}{{#newline}}
+```
+
+## Mustache tips
+* Don't forget to use `{{#newline}}` at the end of lines.
+* Put `{{#if}}`, `{{/if}}`, etc at the start of a line, otherwise you end up with extra spaces in the generated code.
