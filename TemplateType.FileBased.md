@@ -16,7 +16,7 @@ If you are using the multi-context generation (`Settings.GenerateSingleDbContext
 The templates use a mixture of plain text files for a list of Usings to place at the top of the generated code, and a mustache template file. The {{Mustache}} template documentation is available at [github.com/jehugaleahsa/mustache-sharp](https://github.com/jehugaleahsa/mustache-sharp)
 For examples of usage, take a look at the `TemplateEf6` and `TemplateEfCore` classes.
 
-Each template is passed in a data model to convert into code.
+Each template is passed in a data model to convert into code. This model is created by the `CodeGenerator` class which is then passed, along with the template text, to the mustache compiler to be transformed.
 
 ### DatabaseContextInterfaceUsings.txt
 This contains the usings required for the database context interface. Place each using namespace on a separate line, no `using` or `;`. For example:
