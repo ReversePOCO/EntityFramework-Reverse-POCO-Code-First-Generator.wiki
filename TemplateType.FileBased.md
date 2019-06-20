@@ -18,6 +18,8 @@ For examples of usage, take a look at the `TemplateEf6` and `TemplateEfCore` cla
 
 Each template is passed in a data model to convert into code. This model is created by the `CodeGenerator` class which is then passed, along with the template text, to the mustache compiler to be transformed.
 
+Thanks to the awesome work by Travis Parks and Keith Williams for the Mustache# for .NET Core library which is available at [github.com/SunBrandingSolutions/mustache-sharp](https://github.com/SunBrandingSolutions/mustache-sharp)
+
 ### DatabaseContextInterfaceUsings.txt
 This contains the usings required for the database context interface. Place each using namespace on a separate line, no `using` or `;`. For example:
 ```
@@ -298,4 +300,14 @@ public class Enumeration
     public readonly string EnumName;
     public readonly List<KeyValuePair<string, string>> Items;
 }
+```
+
+# Example for Enums.mustache
+```
+public enum {{EnumName}}{{#newline}}
+{{{#newline}}
+{{#each Items}}
+    {{Key}} = {{Value}},{{#newline}}
+{{/each}}
+}{{#newline}}
 ```
