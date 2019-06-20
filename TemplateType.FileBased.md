@@ -6,6 +6,8 @@ If you are using the single context generation (`Settings.GenerateSingleDbContex
 Settings.TemplateFolder = "c:\\path_to_your_templates"; // Specify your path here
 ```
 
+Example EF6 template files can be [downloaded here](www.hicrest.net/Efrpg_Ef6_Templates.zip).
+
 If you are using the multi-context generation (`Settings.GenerateSingleDbContext = false`), you can do that via the multi-context settings in the database:
 
 ```sql
