@@ -48,7 +48,7 @@ Here is an example of a complete `<database>.tt` you need for multi-context gene
 
 If you are generating multiple contexts which contain the same table name(s), I would recommend setting `Settings.GenerateSeparateFiles = false;` as this will prevent overwriting of poco classes by the different contexts.
 
-If you include extra columns for custom processing, you should create your code to the bottom of MultiContextFilter.UpdateColumn() function. I have included some example code you can uncomment out and use. In the following example, I am simply updating the columns comments, however you could do all sorts of things to the column, such as mark it as hidden, etc:
+If you include extra columns for custom processing, you should create your code to the bottom of MultiContextFilter.UpdateColumn() function. I have included some example code you can uncomment out and use. In the following example, I am simply updating the columns ExtendedProperty so it gets output in a summary block, however you could do all sorts of things to the column, such as mark it as hidden, etc:
 ```c#
 if (col.AllFields != null)
 {
@@ -57,7 +57,7 @@ if (col.AllFields != null)
     {
         var o = col.AllFields["DummyInt"];
         var dummyInt = (int) o;
-        column.SummaryComments += string.Format(" DummyInt = {0}", dummyInt);
+        column.ExtendedProperty += string.Format(" DummyInt = {0}", dummyInt);
     }
 
     // VARCHAR example
@@ -65,7 +65,7 @@ if (col.AllFields != null)
     {
         var o = col.AllFields["Test"];
         var test = o.ToString();
-        column.SummaryComments += string.Format(" Test = {0}", test);
+        column.ExtendedProperty += string.Format(" Test = {0}", test);
     }
 
     // DATETIME example
@@ -73,7 +73,7 @@ if (col.AllFields != null)
     {
         var o = col.AllFields["date_of_birth"];
         var date = Convert.ToDateTime(o);
-        column.SummaryComments += string.Format(" date_of_birth = {0}", date.ToLongDateString());
+        column.ExtendedProperty += string.Format(" date_of_birth = {0}", date.ToLongDateString());
     }
 }
 ```
