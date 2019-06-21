@@ -1,5 +1,6 @@
 Using `Settings.TemplateType = TemplateType.FileBased` means that you want to use your own custom templates for file generation. Therefore you need to specify the folder where those templates exist. 
 
+## Single context generation
 If you are using the single context generation (`Settings.GenerateSingleDbContext = true`), you can do that via:
 
 ```c#
@@ -8,10 +9,13 @@ Settings.TemplateFolder = "c:\\path_to_your_templates"; // Specify your path her
 
 Example EF6 template files can be [downloaded here](http://www.hicrest.net/Efrpg_Ef6_Templates.zip).
 
+## Multi-context generation
 If you are using the multi-context generation (`Settings.GenerateSingleDbContext = false`), you can do that via the multi-context settings in the database:
 
 ```sql
--- todo
+UPDATE MultiContext.Context
+SET    TemplatePath = 'C:\path_to_templates\'
+WHERE  [Name] = 'name of your context';
 ```
 
 # Required template files
