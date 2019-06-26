@@ -21,11 +21,11 @@ Here is an example of a complete `<database>.tt` you need for multi-context gene
 <#@ include file="EF.Reverse.POCO.v3.ttinclude" #>
 <#
     // Multi context single files
-    Settings.DatabaseType          = DatabaseType.SqlServer; // SqlServer, SqlCe. Coming next: PostgreSQL, MySql, Oracle
-    Settings.TemplateType          = TemplateType.Ef6; // Ef6, EfCore, FileBased. FileBased specify folder using Settings.TemplateFolder
-    Settings.GeneratorType         = GeneratorType.Ef6; // Ef6, EfCore, Custom. Custom edit GeneratorCustom class to provide your own implementation
-    Settings.UseMappingTables      = true; // Set to false for EfCore. EFCore will add support for this in v3. If true, mapping will be used and no mapping tables will be generated. If false, all tables will be generated.
-    Settings.FileManagerType       = FileManagerType.VisualStudio; // VisualStudio = .NET project; Custom = .NET Core project; Null = No output (testing only)
+    Settings.DatabaseType            = DatabaseType.SqlServer; // SqlServer, SqlCe. Coming next: PostgreSQL, MySql, Oracle
+    Settings.TemplateType            = TemplateType.Ef6; // Ef6, EfCore, FileBased. FileBased specify folder using Settings.TemplateFolder
+    Settings.GeneratorType           = GeneratorType.Ef6; // Ef6, EfCore, Custom. Custom edit GeneratorCustom class to provide your own implementation
+    Settings.UseMappingTables        = true; // Set to false for EfCore. EFCore will add support for this in v3. If true, mapping will be used and no mapping tables will be generated. If false, all tables will be generated.
+    Settings.FileManagerType         = FileManagerType.VisualStudio; // VisualStudio = .NET project; Custom = .NET Core project; Null = No output (testing only)
     Settings.ConnectionString        = "Data Source=(local);Initial Catalog=EfrpgTest;Integrated Security=True";
     Settings.ConnectionStringName    = "MyDbContext"; // ConnectionString key as specified in your app.config/web.config/appsettings.json
     Settings.GenerateSeparateFiles   = false;
