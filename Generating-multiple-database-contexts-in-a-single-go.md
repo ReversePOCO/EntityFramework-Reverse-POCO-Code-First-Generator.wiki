@@ -21,10 +21,11 @@ Here is an example of a complete `<database>.tt` you need for multi-context gene
 <#@ include file="EF.Reverse.POCO.v3.ttinclude" #>
 <#
     // Multi context single files
-    Settings.DatabaseType            = DatabaseType.SqlServer; // SqlCe, Plugin. Coming next: PostgreSQL, MySql, Oracle
-    Settings.TemplateType            = TemplateType.Ef6; // Ef6, EfCore, FileBased. FileBased specify folder using Settings.TemplateFolder
-    Settings.GeneratorType           = GeneratorType.Ef6; // Ef6, EfCore, Custom. Custom edit GeneratorCustom class to provide your own implementation
-    Settings.FileManagerType         = FileManagerType.VisualStudio; // VisualStudio = .NET project; Custom = .NET Core project; Null = No output (testing only)
+    Settings.DatabaseType          = DatabaseType.SqlServer; // SqlServer, SqlCe. Coming next: PostgreSQL, MySql, Oracle
+    Settings.TemplateType          = TemplateType.Ef6; // Ef6, EfCore, FileBased. FileBased specify folder using Settings.TemplateFolder
+    Settings.GeneratorType         = GeneratorType.Ef6; // Ef6, EfCore, Custom. Custom edit GeneratorCustom class to provide your own implementation
+    Settings.UseMappingTables      = true; // Set to false for EfCore. EFCore will add support for this in v3. If true, mapping will be used and no mapping tables will be generated. If false, all tables will be generated.
+    Settings.FileManagerType       = FileManagerType.VisualStudio; // VisualStudio = .NET project; Custom = .NET Core project; Null = No output (testing only)
     Settings.ConnectionString        = "Data Source=(local);Initial Catalog=EfrpgTest;Integrated Security=True";
     Settings.ConnectionStringName    = "MyDbContext"; // ConnectionString key as specified in your app.config/web.config/appsettings.json
     Settings.GenerateSeparateFiles   = false;
@@ -47,6 +48,62 @@ Here is an example of a complete `<database>.tt` you need for multi-context gene
 ```
 
 If you are generating multiple contexts which contain the same table name(s), I would recommend setting `Settings.GenerateSeparateFiles = false;` as this will prevent overwriting of poco classes by the different contexts.
+
+### Custom attributes on columns
+Use a bar `|` delimited list of attributes to add to a poco property.
+Example:
+```sql
+UPDATE MultiContext.[Column]
+SET    Attributes='[ExampleForTesting("abc")]|[CustomRequired]'
+WHERE  Name = 'Dollar';
+
+UPDATE MultiContext.[Column] 
+SET    Attributes='[ExampleForTesting("def")]|[CustomSecurity(Readonly)]'
+WHERE  Name = 'Pound';
+```
+
+This will add the attributes as follows:
+```c#
+[ExampleForTesting("abc")]
+[CustomRequired]
+public int Dollar { get; set; } // $ (Primary key)
+
+[ExampleForTesting("def")]
+[CustomSecurity(SecurityEnum.Readonly)]
+public int? Pound { get; set; } // £
+```
+
+### Custom file based templates
+This is activated if `Settings.TemplateType = TemplateType.FileBased;`
+You can provide a default template folder for your context by setting:
+
+```c#
+Settings.TemplateFolder = "C:\path_to_templates\";
+```
+If the path is relative to your project, you can use:
+```c#
+Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
+```
+
+This template path will be used for all templates where it is not overidden by the `MultiContext.Context.TemplatePath` field for that particular context.
+
+```sql
+UPDATE MultiContext.Context
+SET    TemplatePath = 'C:\path_to_different_templates\'
+WHERE  [Name] = 'name_of_your_context'
+```
+
+Example, having:
+```c#
+Settings.TemplateFolder = "c:\test";
+```
+And 3 db contexts, with two having `TemplatePath = NULL`, and one having:
+```sql
+UPDATE MultiContext.Context
+SET    TemplatePath = 'C:\java_templates\'
+WHERE  [Name] = 'Java'
+```
+Contexts one and two will use templates from `c:\test`, and template three "Java" will use templates from `C:\java_templates\`. Quite handy if you want to generate custom code, and have only set `Settings.ElementsToGenerate = Elements.Poco;`
 
 ### Extra columns for custom processing
 The multi-context setting tables found in [MultiContextSettings.sql](https://gist.github.com/sjh37/b31a1ad13918c23206aa1ba22fc9f744) can include extra columns for custom processing. All columns are read in and stored in a dictionary for you to use. To process this data, edit the bottom of MultiContextFilter.UpdateColumn() function, here I have included some example code you can uncomment out and use. In the following example, I am simply updating the columns ExtendedProperty so it gets output in a summary block, however you could do all sorts of things to the column, such as mark it as hidden, etc:
