@@ -17,5 +17,5 @@ Settings.Root is set to the full path where your `<database.tt>` file exists.
 
 ### Multi-context
 If you are using multi-context generation `Settings.GenerateSingleDbContext = false;`, then please
-[read this](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go#custom-file-based-templates)
+[read this.](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go#custom-file-based-templates)
 It gives information on being able to override your default `Settings.TemplateFolder` path for certain contexts.
