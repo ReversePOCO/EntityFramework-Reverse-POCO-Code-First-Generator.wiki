@@ -77,7 +77,7 @@ public int? Pound { get; set; } // £
 This is activated if `Settings.TemplateType = TemplateType.FileBased;`
 You can provide a default template folder for your context by setting:
 ```c#
-Settings.TemplateFolder = "C:\path_to_templates";
+Settings.TemplateFolder = "C:\\path_to_templates";
 ```
 
 If the path is relative to your project, you can use:
@@ -90,21 +90,21 @@ The `Settings.TemplateFolder` path will be used for all templates where it is no
 To set a custom template path for a context:
 ```sql
 UPDATE MultiContext.Context
-SET    TemplatePath = 'C:\path_to_different_templates\'
+SET    TemplatePath = 'C:\\path_to_different_templates'
 WHERE  [Name] = 'name_of_your_context'
 ```
 
 Example, having:
 ```c#
-Settings.TemplateFolder = "c:\test";
+Settings.TemplateFolder = "c:\\test";
 ```
 And 3 db contexts, with two having `TemplatePath = NULL`, and one having:
 ```sql
 UPDATE MultiContext.Context
-SET    TemplatePath = 'C:\java_templates\'
+SET    TemplatePath = 'C:\\java_templates'
 WHERE  [Name] = 'Java'
 ```
-Contexts one and two will use templates from `c:\test`, and template three "Java" will use templates from `C:\java_templates\`. Very useful if you want to generate custom classes, and have set `Settings.ElementsToGenerate = Elements.Poco;`
+Contexts one and two will use templates from `c:\test`, and template three "Java" will use templates from `C:\java_template\`. Very useful if you want to generate custom classes, and have set `Settings.ElementsToGenerate = Elements.Poco;`
 
 ### Extra columns for custom processing
 The multi-context setting tables found in [MultiContextSettings.sql](https://gist.github.com/sjh37/b31a1ad13918c23206aa1ba22fc9f744) can include extra columns for custom processing. All columns are read in and stored in a dictionary for you to use. To process this data, edit the bottom of MultiContextFilter.UpdateColumn() function, here I have included some example code you can uncomment out and use. In the following example, I am simply updating the columns ExtendedProperty so it gets output in a summary block, however you could do all sorts of things to the column, such as mark it as hidden, etc:
