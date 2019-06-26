@@ -18,7 +18,8 @@ Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
 
 Settings.Root is set to the full path where your `<database.tt>` file exists.
 
-Example EF6 template files can be [downloaded here](http://www.hicrest.net/Efrpg_Ef6_Templates.zip).
+## EF6 templates
+EF6 template files can be [downloaded here](http://www.hicrest.net/Efrpg_Ef6_Templates.zip).
 
 ## Multi-context generation
 If you are using the multi-context generation (`Settings.GenerateSingleDbContext = false`), then please
