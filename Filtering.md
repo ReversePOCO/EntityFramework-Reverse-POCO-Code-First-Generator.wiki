@@ -1,3 +1,4 @@
+This page applies to v3 only.
 Filtering has changed from the old single Regex you got in version 2.
 In Version 3, you have much more control, and this makes it simpler to use.
 
