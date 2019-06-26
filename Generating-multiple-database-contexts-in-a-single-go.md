@@ -85,7 +85,7 @@ If the path is relative to your project, you can use:
 Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
 ```
 
-The `Settings.TemplateFolder` path will be used for all templates where it is not overidden by the `MultiContext.Context.TemplatePath` field for that particular context.
+The `Settings.TemplateFolder` path will be used for all templates where it is not overridden by the `MultiContext.Context.TemplatePath` field for that particular context.
 
 To set a custom template path for a context:
 ```sql
