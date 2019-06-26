@@ -108,6 +108,14 @@ Contexts one and two will use templates from `c:\test`, and template three "Java
 
 ### Extra columns for custom processing
 The multi-context setting tables found in [MultiContextSettings.sql](https://gist.github.com/sjh37/b31a1ad13918c23206aa1ba22fc9f744) can include extra columns for custom processing. All columns are read in and stored in a dictionary for you to use. To process this data, edit the bottom of MultiContextFilter.UpdateColumn() function, here I have included some example code you can uncomment out and use. In the following example, I am simply updating the columns ExtendedProperty so it gets output in a summary block, however you could do all sorts of things to the column, such as mark it as hidden, etc:
+
+By running the following sql in your settings db:
+```sql
+ALTER TABLE MultiContext.[Column] ADD Test VARCHAR(10) NULL;
+ALTER TABLE MultiContext.[Column] ADD DummyInt int NULL;
+ALTER TABLE MultiContext.[Column] ADD date_of_birth DATETIME NULL;
+```
+It will give you access to extra custom fields. Those fields can be used within the MultiContextFilter.UpdateColumn() function. Example:
 ```c#
 if (col.AllFields != null)
 {
