@@ -50,15 +50,16 @@ Here is an example of a complete `<database>.tt` you need for multi-context gene
 If you are generating multiple contexts which contain the same table name(s), I would recommend setting `Settings.GenerateSeparateFiles = false;` as this will prevent overwriting of poco classes by the different contexts.
 
 ### Custom attributes on columns
-Use a bar `|` delimited list of attributes to add to a poco property.
+Use a tilda `~` delimited list of attributes to add to a poco property.
+You can change the delimiter by changing `MultiContextColumnAttributeDelimiter = '~';`
 Example:
 ```sql
 UPDATE MultiContext.[Column]
-SET    Attributes='[ExampleForTesting("abc")]|[CustomRequired]'
+SET    Attributes='[ExampleForTesting("abc")]~[CustomRequired]'
 WHERE  Name = 'Dollar';
 
 UPDATE MultiContext.[Column] 
-SET    Attributes='[ExampleForTesting("def")]|[CustomSecurity(Readonly)]'
+SET    Attributes='[ExampleForTesting("def")]~[CustomSecurity(Readonly)]'
 WHERE  Name = 'Pound';
 ```
 
