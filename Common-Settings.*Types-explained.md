@@ -44,7 +44,7 @@ You could modify the mustache strings in `TemplateEf6`, or `TemplateEfCore`, how
 Settings.TemplateType = TemplateType.FileBased;
 Settings.TemplateFolder = "c:\\path_to_your_templates";
 ```
-Please read [TemplateType.FileBased](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/TemplateType.FileBased) for more info.
+Please read [Custom file based templates](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Custom-file-based-templates) for more info.
 
 ## Settings.GeneratorType
 You can specify the generator type here, which can be one of:
