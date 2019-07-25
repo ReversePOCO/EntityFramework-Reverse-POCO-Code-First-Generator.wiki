@@ -1,3 +1,10 @@
+# Entity Framework Core
+If any of your tables uses the SQL HIERARCHYID type, please install the following package:
+
+`Install-Package Microsoft.SqlServer.Types`
+
+# Entity Framework v6
+
 If any of your tables uses the SQL HIERARCHYID type, please install the following package:
 
 `Install-Package EntityFrameworkWithHierarchyId`
@@ -15,3 +22,4 @@ One issue that I’ve encountered is that you can’t use both HierarchyId colum
 
 Good news. EF6 support HierarchyId has been added by Gábor Zavarkó on 10 Aug 2018, see [here](https://github.com/aspnet/EntityFramework6/blob/master/src/EntityFramework/Hierarchy/HierarchyId.cs).
 It's not been released yet on nuget. However, you can have it now if you grab the source code and compile it yourself.
+
