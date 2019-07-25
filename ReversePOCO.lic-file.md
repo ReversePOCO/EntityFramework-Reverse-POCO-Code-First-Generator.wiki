@@ -1,5 +1,7 @@
 The `ReversePOCO.lic` file is the licence file for the Reverse generator. You can open it with Notepad.
+
 Place this file in the root of your Documents folder: `%userprofile%\documents`
+
 Please do not change any text within the licence.
 
 There are five parts to the licence:
