@@ -1,7 +1,7 @@
 # Entity Framework Core
 If any of your tables uses the SQL HIERARCHYID type, please install the following package:
 
-`Install-Package Microsoft.SqlServer.Types`
+`Install-Package dotMorten.Microsoft.SqlServer.Types`
 
 # Entity Framework v6
 
