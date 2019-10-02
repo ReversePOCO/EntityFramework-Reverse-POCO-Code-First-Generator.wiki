@@ -4,7 +4,11 @@ You can specify the database type here, which can be one of:
 public enum DatabaseType
 {
     SqlServer,
-    SqlCe
+    SqlCe,
+    Plugin,     // See Settings.DatabaseReaderPlugin
+    MySql,      // Not yet implemented
+    PostgreSQL, // Not yet implemented
+    Oracle      // Not yet implemented
 }
 ```
 It drives which database reader is created, and therefore what SQL is used to read the database schema information.
@@ -15,27 +19,32 @@ You can specify the mustache template type to use here, which can be one of:
 public enum TemplateType
 {
     Ef6,
-    EfCore,
+    EfCore2,
+    EfCore3,
     FileBased
 }
 ```
 It drives which mustache template class is created, and therefore what mustache templates text is used to generate the code with. The `TemplateFactory.Create()` method is used to create the template.
 ```c#
-public static Template Create()
+public static class TemplateFactory
 {
-    switch (Settings.TemplateType)
+    public static Template Create()
     {
-        case TemplateType.Ef6:
-            return new TemplateEf6();
+        switch (Settings.TemplateType)
+        {
+            case TemplateType.Ef6:
+                return new TemplateEf6();
 
-        case TemplateType.EfCore:
-            return new TemplateEfCore();
+            case TemplateType.EfCore2:
+            case TemplateType.EfCore3:
+                return new TemplateEfCore();
 
-        case TemplateType.FileBased:
-            return new TemplateFileBased();
+            case TemplateType.FileBased:
+                return new TemplateFileBased();
 
-        default:
-            throw new ArgumentOutOfRangeException();
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
     }
 }
 ```
@@ -58,7 +67,7 @@ public enum GeneratorType
 ```
 It drives which generator class is created and goes hand in hand with which template is used as it is responsible for creating the data the template will use to generate the output code.
 * If TemplateType = Ef6, please use `GeneratorType.Ef6`
-* If TemplateType = EfCore, please use `GeneratorType.EfCore`
+* If TemplateType = EfCore2 or EfCore3, please use `GeneratorType.EfCore`
 * If TemplateType = FileBased, match whatever your template is trying to create: `GeneratorType.Ef6`, `GeneratorType.EfCore`, or `GeneratorType.Custom`. For `GeneratorType.Custom`, you will have to edit the `GeneratorCustom` class and fill in your own code for setting up the columns entity and configuration. Take a look at `GeneratorEf6` and `GeneratorEfCore` to see what's been done for those.
 
 ## Settings.FileManagerType
@@ -73,7 +82,7 @@ public enum FileManagerType
 ```
 It drives which file manager is used to create the files.
 * `FileManagerType.VisualStudio`. Use this for .NET 4.x projects. It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files from the Visual Studio project.
-* `FileManagerType.Custom`. use this for .NET Core projects. It will write the files directly. Visual Studio will automatically detect new files and include them in the project.
+* `FileManagerType.Custom`. Use this for .NET Core projects. It will write the files directly. Visual Studio will automatically detect new files and include them in the project.
 
     **Warning:** Files are not deleted if you alter the filter to remove files. You will have to delete the superfluous files manually.
 
