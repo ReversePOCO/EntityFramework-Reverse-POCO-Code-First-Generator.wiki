@@ -3,7 +3,9 @@ Filtering has changed from the old single Regex you got in version 2.
 In Version 3, you have much more control, and this makes it simpler to use.
 
 ## Multi context generation
-This does not use FilterSettings at all. Instead filters are read from a set of database tables which are [documented here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go). Please stop read this page and go there instead.
+This does not use FilterSettings at all. Instead filters are read from a set of database tables which are [documented here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go). 
+
+For multi-context filtering (Settings.GenerateSingleDbContext = false), please stop reading this page and go here instead: [Generating multiple database contexts in a single go](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go)
 
 ## Single context generation
 Gone are the days of a single do-it-all regex, you can now split them up into many smaller Regex's.
@@ -20,7 +22,7 @@ FilterSettings.IncludeTableValuedFunctions = false; // If true, for EF6 install 
 ```
 
 ### Schema filtering
-To include the only the schemas 'dbo' and 'events'
+To include only the schemas 'dbo' and 'events'
 ```c#
 FilterSettings.SchemaFilters.Add(new RegexIncludeFilter("^dbo$|^events$"));
 ```
