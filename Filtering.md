@@ -6,6 +6,9 @@ In Version 3, you have much more control, and this makes it simpler to use.
 This does not use FilterSettings at all. Instead filters are read from a set of database tables which are [documented here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go). Please stop read this page and go there instead.
 
 ## Single context generation
+Gone are the days of a single do-it-all regex, you can now split them up into many smaller Regex's.
+You can have as many as you like, and mix and match them.
+
 You now supply your filters via the `FilterSettings` static class. Your settings will then be passed to the `SingleDbContextFilter` to do the actual filtering.
 
 You can override any of the boolean flags in your <database>.tt file with any of the following. Below are the defaults:
