@@ -334,11 +334,6 @@ public class StoredProcReturnModel
 
 ### Usings.mustache
 This contains a mustache text used to convert the `List<string> usings` into code. There is no model class.
-```
-{{#each this}}
-using {{this}};{{#newline}}
-{{/each}}
-```
 
 ### Enums.mustache
 This contains a mustache text used to convert the model into code. The model is as follows:
@@ -383,6 +378,13 @@ public enum {{EnumName}}{{#newline}}
 {{/each}}
 {{/if}}
 }{{#newline}}
+```
+
+### Usings.mustache
+```
+{{#each this}}
+using {{this}};{{#newline}}
+{{/each}}
 ```
 
 ## Mustache tips
