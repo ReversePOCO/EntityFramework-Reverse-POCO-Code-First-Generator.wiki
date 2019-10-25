@@ -351,6 +351,8 @@ public class Enumeration
 ```
 
 # Examples
+Not all of the examples are listed here, just a few of the smallest ones to give you an idea of what they look like.
+
 ### Enums.mustache
 ```
 public enum {{EnumName}}{{#newline}}
