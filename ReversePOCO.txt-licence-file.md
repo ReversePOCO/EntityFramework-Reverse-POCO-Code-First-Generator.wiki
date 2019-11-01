@@ -14,3 +14,6 @@ There are five parts to the licence:
 1. **Licences**: This will state the number of licences purchased.
 1. **Valid until**: At the end of this date, the licence will expire. When purchasing a licence, an extra day is added to account for different time zones to be sure you get a full year as a minimum.
 1. **Signature**: This is a signed hash of the above five parts. This makes sure the above parts are unchanged.
+
+## Lost licence file
+If you licence has not expired, you can re-download your licence file from [The ReversePOCO.co.uk website](https://www.reversepoco.co.uk/Orders)
