@@ -19,10 +19,6 @@ the generated code to my liking.
 
 [Click here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/releases) to see what's new in this release.
 
-### Donation
-
-To make a donation via PayPal, [please click here](https://www.paypal.me/SJH37).
-
 ### Supported databases
 
 * SQL Server
