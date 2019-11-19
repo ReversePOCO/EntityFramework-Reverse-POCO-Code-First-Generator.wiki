@@ -15,4 +15,4 @@ Settings.UpdateColumn = delegate(Column column, Table table, List<EnumDefinition
 }
 ```
 
-Adding in attributes will require extra namespaces. These can be added to your `Settings.AdditionalNamespaces` array in your `<database>.tt' file.
+Adding in attributes will require extra namespaces. These can be added to your `Settings.AdditionalNamespaces` array in your `<database>.tt` file.
