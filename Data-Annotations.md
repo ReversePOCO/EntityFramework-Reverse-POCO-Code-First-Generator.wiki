@@ -1,4 +1,4 @@
-You can manually add data annotations using the column.Attributes list within `UpdateColumn` function. You can include custom attributes too.
+You can add data annotations using the column.Attributes list within `UpdateColumn` function. This can include custom attributes too.
 
 Example:
 
