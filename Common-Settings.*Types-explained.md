@@ -1,3 +1,21 @@
+## Recommended settings for .Net Core
+```c#
+Settings.DatabaseType     = DatabaseType.SqlServer;
+Settings.TemplateType     = TemplateType.EfCore3;
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.UseMappingTables = false; // EFCore does not yet support mapping tables
+Settings.FileManagerType  = FileManagerType.Custom;
+```
+
+## Recommended settings for .Net Framework
+```c#
+Settings.DatabaseType     = DatabaseType.SqlServer;
+Settings.TemplateType     = TemplateType.Ef6;
+Settings.GeneratorType    = GeneratorType.Ef6;
+Settings.UseMappingTables = true;
+Settings.FileManagerType  = FileManagerType.VisualStudio;
+```
+
 ## Settings.DatabaseType
 You can specify the database type here, which can be one of:
 ```c#
