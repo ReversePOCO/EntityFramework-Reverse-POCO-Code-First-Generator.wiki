@@ -1,9 +1,18 @@
-## Recommended settings for .Net Core
+## Recommended settings for .Net Core 3
 ```c#
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore3;
 Settings.GeneratorType    = GeneratorType.EfCore;
-Settings.UseMappingTables = false; // EFCore does not yet support mapping tables
+Settings.UseMappingTables = false; // EFCore3 does not yet support mapping tables
+Settings.FileManagerType  = FileManagerType.Custom;
+```
+
+## Recommended settings for .Net Core 2
+```c#
+Settings.DatabaseType     = DatabaseType.SqlServer;
+Settings.TemplateType     = TemplateType.EfCore2;
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.UseMappingTables = false; // EFCore2 will never support mapping tables
 Settings.FileManagerType  = FileManagerType.Custom;
 ```
 
