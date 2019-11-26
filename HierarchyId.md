@@ -1,11 +1,11 @@
-# Entity Framework Core
+# .Net Core
 If any of your tables uses the SQL HIERARCHYID type, please install the following package:
 
 `Install-Package dotMorten.Microsoft.SqlServer.Types`
 
 Please don't use the `Microsoft.SqlServer.Types` package as this is not yet compatible with .Net Core. [Read more here](https://github.com/dotnet/SqlClient/issues/30#issuecomment-459540715).
 
-# Entity Framework v6
+# EF 6
 
 If any of your tables uses the SQL HIERARCHYID type, please install the following package:
 
