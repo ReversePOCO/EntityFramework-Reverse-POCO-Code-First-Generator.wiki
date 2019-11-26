@@ -63,4 +63,4 @@ FilterSettings.StoredProcedureFilters.Add(new RegexIncludeFilter("^Order.*$"));
 You can also edit the `StoredProcedureFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
 
 ### Other customisations
-Table/column/etc renaming and other useful customisations are done by editing the functions within the SingleDbContextFilter class.
+Table/column/etc renaming and other useful customisations are done by editing the callback functions within your `<database>.tt` file.
