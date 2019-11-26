@@ -41,7 +41,8 @@ If your database changes, simply re-save the `<database>.tt` file. That's it.
 [Click here](https://github.com/sjh37/efreversepoco/wiki/Full-control-over-the-generated-code) to see a full list of features.
 
 ### To install and use this project:
-
+- .Net Core
+  * Use Nuget and install the relevant nuget package for your database, such as `Microsoft.EntityFrameworkCore.SqlServer`
 - EF 6
   * For Visual Studio 2012 & 2013, install Entity Framework 6 Tools
   [available here](http://www.microsoft.com/en-us/download/details.aspx?id=40762)
@@ -49,15 +50,13 @@ If your database changes, simply re-save the `<database>.tt` file. That's it.
   You only need to do this once.
   * Use Nuget and install EntityFramework.
   * Add a connect string to your app.config. Something like:
-```xml
-<connectionStrings>
-  <add name="MyDbContext"
-       providerName="System.Data.SqlClient"
-       connectionString="Data Source=(local);Initial Catalog=MyDatabase;Integrated Security=True;" />
-</connectionStrings>
-```
-- .NET Core
-  * Use Nuget and install the relevant nuget package for your database, such as `Microsoft.EntityFrameworkCore.SqlServer`
+    ```xml
+    <connectionStrings>
+      <add name="MyDbContext"
+           providerName="System.Data.SqlClient"
+           connectionString="Data Source=(local);Initial Catalog=MyDatabase;Integrated Security=True;" />
+    </connectionStrings>
+    ```
 
 * The connection string you use must have at least these privileges: `ddladmin`, `datareader` and `datawriter`.
   `ddladmin` is required for reading the default constraints.
@@ -66,7 +65,7 @@ If your database changes, simply re-save the `<database>.tt` file. That's it.
 * Select **EntityFramework Reverse POCO Generator**.
 * Give the file a name, such as `Database.tt` and click Add.
 
-- .NET Core
+- .Net Core
   * Edit the `Database.tt` file and specify the full connection string in `Settings.ConnectionString`. This is used by the generater to read your database schema and reverse engineer it.
   * Edit the `Database.tt` file and specify the connection string in `Settings.ConnectionStringName` which matches the ConnectionString key as specified in your `appsettings.json`, `app.config` or `web.config`.
 - EF 6
