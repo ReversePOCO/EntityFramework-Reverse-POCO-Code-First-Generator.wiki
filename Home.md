@@ -44,11 +44,7 @@ If your database changes, simply re-save the `<database>.tt` file. That's it.
 - .Net Core
   * Use Nuget and install the relevant nuget package for your database, such as `Microsoft.EntityFrameworkCore.SqlServer`
 - EF 6
-  * For Visual Studio 2012 & 2013, install Entity Framework 6 Tools
-  [available here](http://www.microsoft.com/en-us/download/details.aspx?id=40762)
-  This installs the required EF6.Utility.CS.ttinclude which is used for pluralisation
-  You only need to do this once.
-  * Use Nuget and install EntityFramework.
+  * Use Nuget and install `EntityFramework`.
   * Add a connect string to your app.config. Something like:
     ```xml
     <connectionStrings>
