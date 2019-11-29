@@ -41,32 +41,21 @@ If your database changes, simply re-save the `<database>.tt` file. That's it.
 [Click here](https://github.com/sjh37/efreversepoco/wiki/Full-control-over-the-generated-code) to see a full list of features.
 
 ### To install and use this project:
-- .Net Core
-  * Use Nuget and install the relevant nuget package for your database, such as `Microsoft.EntityFrameworkCore.SqlServer`
-- EF 6
-  * Use Nuget and install `EntityFramework`.
-  * Add a connect string to your app.config. Something like:
-    ```xml
-    <connectionStrings>
-      <add name="MyDbContext"
-           providerName="System.Data.SqlClient"
-           connectionString="Data Source=(local);Initial Catalog=MyDatabase;Integrated Security=True;" />
-    </connectionStrings>
-    ```
+* Use Nuget and install the relevant nuget package for your database.
+  - .Net Core: `install-package Microsoft.EntityFrameworkCore.SqlServer`
+  - EF 6: `install-package EntityFramework`
+* `Settings.ConnectionString` is mandatory in v3, so you need to provide the connection string from your app.config/web.config/appsettings.json file. This connection string is used by the generator to reverse engineer your database. It no longer opens reads your connection strings from *.config files.
 
-* The connection string you use must have at least these privileges: `ddladmin`, `datareader` and `datawriter`.
-  `ddladmin` is required for reading the default constraints.
+   For example:
+
+   Settings.ConnectionString = "Data Source=(local);Initial Catalog=Northwind;Integrated Security=True";
+* The `Settings.ConnectionString` string you use must have at least these privileges: `ddladmin`, `datareader` and `datawriter`. `ddladmin` is required for reading the default constraints.
 * In Visual Studio, right click project and select "add - new item".
 * Select Online, and search for **reverse poco**.
 * Select **EntityFramework Reverse POCO Generator**.
 * Give the file a name, such as `Database.tt` and click Add.
-
-- .Net Core
-  * Edit the `Database.tt` file and specify the full connection string in `Settings.ConnectionString`. This is used by the generater to read your database schema and reverse engineer it.
-  * Edit the `Database.tt` file and specify the connection string in `Settings.ConnectionStringName` which matches the ConnectionString key as specified in your `appsettings.json`, `app.config` or `web.config`.
-- EF 6
-  * Edit the `Database.tt` file and specify the connection string as "**MyDbContext**" which matches your name in `app.config`.
-
+* Edit the `Database.tt` file and specify the full connection string in `Settings.ConnectionString`. This is used by the generater to read your database schema and reverse engineer it.
+* Edit the `Database.tt` file and specify the connection string in `Settings.ConnectionStringName` which matches the ConnectionString key as specified in your `appsettings.json`, `app.config` or `web.config`.
 * Save the `Database.tt` file, which will now generate the `Database.cs` file. Every time you save your `Database.tt` file, the generator will run and reverse engineer your database.
 * There are many options you can use to customise the generated code. All of these settings are in the `Database.tt` files.
 
