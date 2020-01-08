@@ -33,13 +33,15 @@ In EF 6 these map to `Spatial.DbGeography` and `Spatial.DbGeometry`
 In EF.Core these map to `NetTopologySuite.Geometries.Point` and `NetTopologySuite.Geometries.Geometry`
 
 In order to use NetTopologySuite, please read [this article](https://docs.microsoft.com/en-us/ef/core/modeling/spatial) to install the correct NuGet package. For SQL Server this will be:
-#### EF.Core 2
-```
-Install-Package Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite -Version 2.2.6
-```
+
 #### EF.Core 3
 ```
 Install-Package Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite
+```
+
+#### EF.Core 2
+```
+Install-Package Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite -Version 2.2.6
 ```
 
 To enable mapping to spatial types via NetTopologySuite, call the UseNetTopologySuite method on the provider's DbContext options builder. For example, with SQL Server you'd call it like this:
