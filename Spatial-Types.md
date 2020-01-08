@@ -1,0 +1,42 @@
+## Disable use of spatial types
+To not use spatial types at all, set the following in your `<database>.tt` file:
+```c#
+Settings.DisableGeographyTypes = true;
+```
+
+## To use spatial types
+When using database `GEOGRAPHY` or `GEOMETRY` types, for example in SQL Server:
+
+```sql
+CREATE TABLE Example
+(
+    [Id] INT NOT NULL PRIMARY KEY,
+    GeographyType GEOGRAPHY NULL DEFAULT(CONVERT(GEOGRAPHY,'POINT (0 0)')),
+    GeometryType GEOMETRY NULL DEFAULT(GEOMETRY::STGeomFromText('LINESTRING (100 100, 20 180, 180 180)', 0))
+);
+```
+
+We need to map the `GEOGRAPHY` or `GEOMETRY` types to .Net CLR Types.
+
+### EF 6
+In EF 6 these map to `Spatial.DbGeography` and `Spatial.DbGeometry`
+
+### EF Core
+In EF.Core these map to `NetTopologySuite.Geometries.Point` and `NetTopologySuite.Geometries.Geometry`
+
+In order to use NetTopologySuite, please read [this article](https://docs.microsoft.com/en-us/ef/core/modeling/spatial) to install the correct NuGet package. For SQL Server this will be:
+```
+Install-Package Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite
+```
+
+## optionsBuilder.UseSqlServer
+To enable mapping to spatial types via NetTopologySuite, call the UseNetTopologySuite method on the provider's DbContext options builder. For example, with SQL Server you'd call it like this:
+
+```c#
+optionsBuilder.UseSqlServer(
+    @"Data Source=(local);Initial Catalog=YourDatabase;Integrated Security=True",
+    x => x.UseNetTopologySuite());
+```
+
+## More information
+Please read [this article](https://docs.microsoft.com/en-us/ef/core/modeling/spatial)
