@@ -1,5 +1,5 @@
 ## Disable use of spatial types
-To not use spatial types at all, set the following in your `<database>.tt` file:
+To not use spatial types at all, set the following in your `<database>.tt` file (approx line 85):
 ```c#
 Settings.DisableGeographyTypes = true;
 ```
