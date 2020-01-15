@@ -52,5 +52,8 @@ optionsBuilder.UseSqlServer(
     x => x.UseNetTopologySuite());
 ```
 
+## Stored Procedures
+If `Settings.DisableGeographyTypes = true;` and there is a stored procedure with either a spatial parameter, or a return type which is a spatial type, the stored procedure is not generated.
+
 ## More information
 Please read [this article](https://docs.microsoft.com/en-us/ef/core/modeling/spatial)
