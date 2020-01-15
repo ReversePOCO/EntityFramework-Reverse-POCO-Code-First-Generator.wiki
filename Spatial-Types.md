@@ -1,4 +1,4 @@
-## Generate spatial types
+## Generating code containing spatial types
 
 #### Enable spatial types
 Set the following in your `<database>.tt` file (approx line 85):
