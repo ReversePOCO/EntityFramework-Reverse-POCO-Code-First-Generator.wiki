@@ -7,11 +7,9 @@ Please don't use the `Microsoft.SqlServer.Types` package as this is not yet comp
 
 # EF 6
 
-If any of your tables uses the SQL HIERARCHYID type, please install the following package:
+Now natively supported.
 
-`Install-Package EntityFrameworkWithHierarchyId`
-
-Here is a demo of the AdventureWorks 2012 and 2014 databases which makes use of the HIERARCHYID type:
+Here is an old demo of the AdventureWorks 2012 and 2014 databases which makes use of the HIERARCHYID type within the NuGet Package `EntityFrameworkWithHierarchyId` (which is now not required anymore):
 [AdventureWorksDemo.zip](http://www.hicrest.net/AdventureWorksDemo.zip)
 
 ## Using both HeirarchyId and Table-valued functions
