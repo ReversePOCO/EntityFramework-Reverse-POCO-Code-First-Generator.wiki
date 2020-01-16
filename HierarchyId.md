@@ -7,7 +7,7 @@ Please don't use the `Microsoft.SqlServer.Types` package as this is not yet comp
 
 # EF 6
 
-Now natively supported in the latest version of `EntityFramework` NuGet package. However, if you have an older version installed then please install `Install-Package EntityFrameworkWithHierarchyId`
+Now natively supported in the latest version of `EntityFramework` NuGet package.
 
 Here is an old demo of the AdventureWorks 2012 and 2014 databases which makes use of the HIERARCHYID type within the NuGet Package `EntityFrameworkWithHierarchyId` (which is now not required anymore):
 [AdventureWorksDemo.zip](http://www.hicrest.net/AdventureWorksDemo.zip)
