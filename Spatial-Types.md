@@ -27,7 +27,7 @@ CREATE TABLE Example
 We need to map the `GEOGRAPHY` or `GEOMETRY` types to .NET CLR Types.
 
 ### EF 6
-In EF 6 these map to `Spatial.DbGeography` and `Spatial.DbGeometry`
+In EF 6 these map to `System.Data.Entity.Spatial.DbGeography` and `System.Data.Entity.Spatial.DbGeometry`
 
 ### EF Core
 In EF.Core these map to `NetTopologySuite.Geometries.Point` and `NetTopologySuite.Geometries.Geometry`
