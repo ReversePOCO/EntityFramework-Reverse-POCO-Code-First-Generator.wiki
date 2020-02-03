@@ -110,8 +110,4 @@ public enum FileManagerType
 It drives which file manager is used to create the files.
 * `FileManagerType.VisualStudio`. Use this for .NET 4.x projects. It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files from the Visual Studio project.
 * `FileManagerType.Custom`. Use this for .NET Core projects. It will write the files directly. Visual Studio will automatically detect new files and include them in the project.
-
-    **Warning:** Files are not deleted if you alter the filter to remove files. You will have to delete the superfluous files manually.
-
-    **Tip:** Before you alter the filters to exclude files, it is simpler to delete all the generated files before you save the `database.tt` file. That way you won't miss anything.
 * `FileManagerType.Null`. This is used for testing, and won't generate any output.
