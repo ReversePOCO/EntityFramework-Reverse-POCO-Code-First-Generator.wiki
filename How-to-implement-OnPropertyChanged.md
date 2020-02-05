@@ -31,3 +31,5 @@ Set:
     private {{WrapIfNullable}} _{{NameHumanCase}};{{#newline}}
     public {{#if OverrideModifier}}override {{/if}}{{WrapIfNullable}} {{NameHumanCase}} { get { return _{{NameHumanCase}}; } {{PrivateSetterForComputedColumns}}set { if(value != _{{NameHumanCase}}) { _{{NameHumanCase}} = value; OnPropertyChanged(); } } }{{PropertyInitialisers}}{{InlineComments}}{{#newline}}
 ```
+
+Save `EF.Reverse.POCO.v3.ttinclude`, then save `<database>.tt`
