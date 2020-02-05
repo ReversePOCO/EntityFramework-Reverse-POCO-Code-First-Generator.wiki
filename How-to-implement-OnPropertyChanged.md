@@ -1,44 +1,33 @@
-In EF.Reverse.POCO.Core.ttinclude line 1082, change
-
-from
+In `<database>.tt`, approx. line 246 set the table base class:
 ```c#
-Entity = string.Format(
-    "public {0}{1} {2} {{ get; {3}set; }}{4}{5}",
-    (OverrideModifier ? "override " : ""), WrapIfNullable(PropertyType, this), NameHumanCase, Settings.UsePrivateSetterForComputedColumns && IsComputed ? "private " : string.Empty, initialization, inlineComments
-);
+Settings.UpdateTable = delegate(Table table)
+{
+    table.BaseClasses = " : INotifyPropertyChanged";
+};
 ```
 
-to
-
+In `<database>.tt`, approx. line 96 set:
 ```c#
-Entity = string.Format(
-    "public {0}{1} {2} {{ get {{ return {2}; }} {3}set{{{2}=value;OnPropertyChanged(\"{2}\");}} }}{4}{5}",
-    (OverrideModifier ? "override " : ""), WrapIfNullable(PropertyType, this), NameHumanCase, Settings.UsePrivateSetterForComputedColumns && IsComputed ? "private " : string.Empty, initialization, inlineComments
-);
+Settings.AdditionalNamespaces = new List<string> { "System.ComponentModel" , "System.Runtime.CompilerServices" };
 ```
 
-Changes to `database.tt` :
+In `EF.Reverse.POCO.v3.ttinclude`, approx. line 14818 set:
 ```c#
-Settings.AdditionalNamespaces = new[] { "System.ComponentModel" };
-
-// Writes optional base classes
-Func<Table, string> WritePocoBaseClasses = t =>
+public string WriteInsideClassBody()
 {
-    return ": INotifyPropertyChanged";
-};
+    return "    public event PropertyChangedEventHandler PropertyChanged;" + Environment.NewLine +
+           "    protected virtual void OnPropertyChanged([CallerMemberName] string name = null)" + Environment.NewLine +
+           "    {" + Environment.NewLine +
+           "        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));" + Environment.NewLine +
+           "    }" + Environment.NewLine;
+}
+```
 
-
-// Writes any boilerplate stuff inside the POCO class
-Action<Table> WritePocoBaseClassBody = t =>
-{
-    WriteLine("        public event PropertyChangedEventHandler PropertyChanged;");
-    WriteLine(@"        protected void OnPropertyChanged(string name)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(name));
-        }
-    }");
-};
+In `EF.Reverse.POCO.v3.ttinclude`, approx. line (ef6 = 16199, efcore = 17411 )
+The placement is under the function `public override string Poco()`
+Search for `public {{#if OverrideModifier}}override {{/if}}{{WrapIfNullable}}` to find the right place.
+Set:
+```c#
+    private {{WrapIfNullable}} _{{NameHumanCase}};{{#newline}}
+    public {{#if OverrideModifier}}override {{/if}}{{WrapIfNullable}} {{NameHumanCase}} { get { return _{{NameHumanCase}}; } {{PrivateSetterForComputedColumns}}set { if(value != _{{NameHumanCase}}) { _{{NameHumanCase}} = value; OnPropertyChanged(); } } }{{PropertyInitialisers}}{{InlineComments}}{{#newline}}
 ```
