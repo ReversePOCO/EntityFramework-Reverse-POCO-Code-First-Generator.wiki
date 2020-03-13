@@ -32,7 +32,7 @@
     ```
 
 ## Creating a website?
-If you are creating a website then it's best not to use Lazy Loading as the database context is short lived (typically less than a second), can add many round-trips to the database, and you tend know up front what data you need for the view.
+If you are creating a website then it's best not to use Lazy Loading as the database context is short lived (typically less than a second), can add many round-trips to the database, and you tend to know up front what data you need for the view.
 
 Prefer to `.Include(p => p.Address)` your related entities to load them up front in a single database call.
 
