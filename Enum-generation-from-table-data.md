@@ -59,9 +59,9 @@ public enum DaysOfWeek
 
 public enum CarOptions
 {
-    SunRoof = 0x01,
-    Spoiler = 0x02,
-    FogLights = 0x04,
+    SunRoof       = 0x01,
+    Spoiler       = 0x02,
+    FogLights     = 0x04,
     TintedWindows = 0x08,
 }
 ```
