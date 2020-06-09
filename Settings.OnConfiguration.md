@@ -5,6 +5,12 @@ Normally the connection string is passed via Startup.ConfigureServices and IMyDb
 ```c#
 services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(Configuration.GetConnectionString("MyDbContext")));
+
+...
+
+// Scoped is usually what you need for a database context.
+// You get back the same database object within a request.
+services.AddScoped<IMyDbContext, MyDbContext>();
 ```
 
 or by manually choosing a connection string with:
@@ -78,4 +84,10 @@ This completely removes the `OnConfiguring` function altogether. This assumes IM
 ```c#
 services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(Configuration.GetConnectionString("MyDbContext")));
+
+...
+
+// Scoped is usually what you need for a database context.
+// You get back the same database object within a request.
+services.AddScoped<IMyDbContext, MyDbContext>();
 ```
