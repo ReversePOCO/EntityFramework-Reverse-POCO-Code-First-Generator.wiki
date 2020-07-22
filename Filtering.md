@@ -64,3 +64,30 @@ You can also edit the `StoredProcedureFilter.IsExcluded()` and `HasNameFilter.Is
 
 ### Other customisations
 Table/column/etc renaming and other useful customisations are done by editing the callback functions within your `<database>.tt` file.
+
+### Using your own functions to filter
+Create a new file called `Filters.ttinclude`. In that file we are going to add an example table filter to filter out any tables with 'order' in the name. Add the following code to that file (don't miss out the + on line 1):
+```c#
+<#+
+public class MyTableFilter : IFilterType<Table>
+{
+    public bool IsExcluded(Table t)
+    {
+        return t.DbName.ToLowerInvariant().Contains("order");
+    }
+}
+#>
+```
+
+In your `<database>.tt` settings file, add line 2 so the the top of your file looks like:
+```c#
+<#@ include file="EF.Reverse.POCO.v3.ttinclude" #>
+<#@ include file="Filters.ttinclude" #>
+```
+
+In your `<database>.tt` settings file, add a line below `FilterSettings.AddDefaults();`
+```c#
+    FilterSettings.TableFilters.Add(new MyTableFilter());
+```
+
+Save your `<database>.tt` settings file.
