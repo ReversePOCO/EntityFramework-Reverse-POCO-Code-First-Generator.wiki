@@ -133,4 +133,4 @@ For example, the .csproj file would not list all the files in your project. It m
 #### Which to use...
 Use notepad and take a look at the `.csproj` file. If it **does not** list all the files in your project, then use `FileManagerType.Custom`, if it **does** then use `FileManagerType.VisualStudio`.
 
-Using `FileManagerType.VisualStudio` on a project in Visual Studio where the project type does not list any files (.NET Core projects) confuses Visual Studio. The generator is telling Visual Studio to add/remove files from its project file, and no files are listed in the project file in the first place.
+Using `FileManagerType.VisualStudio` on a project in Visual Studio where the project type does not list any files (.NET Core projects) confuses Visual Studio. The generator is telling Visual Studio to add/remove files from its project file, and no files are listed in the project file in the first place. In early versions of Visual Studio 2017/2019 this used to be a problem, however this is no longer the case and now works ok.
