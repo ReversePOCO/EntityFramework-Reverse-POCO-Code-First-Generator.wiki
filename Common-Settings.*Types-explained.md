@@ -117,12 +117,12 @@ It all boils down to how you want the generator to interact with Visual Studio.
 
 #### Settings.FileManagerType = FileManagerType.VisualStudio
 It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files from the Visual Studio project. This is how version 2 of the generator worked. It instructs Visual Studio which files to add/remove from the project. _Visual Studio does not like this if you are using a .NET Core project as the files are not listed in the `.csproj` file._
-For example, the .csproj file could contain:
+For example, the .csproj file would list your project files with `Compile Includes` such as:
 ```xml
 <ItemGroup>
   <Compile Include="AssemblyHelper.cs" />
-  <Compile Include="EfrpgVersion.cs" />
-  <Compile Include="FileManagement\VisualStudioFileManager.cs" />
+  <Compile Include="Extensions.cs" />
+  <Compile Include="OrderManagement\OrderValidator.cs" />
   ...
 ```
 
