@@ -111,3 +111,26 @@ It drives which file manager is used to create the files.
 * `FileManagerType.VisualStudio`. Use this for .NET 4.x projects. It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files from the Visual Studio project.
 * `FileManagerType.Custom`. Use this for .NET Core projects. It will write the files directly. Visual Studio will automatically detect new files and include them in the project.
 * `FileManagerType.Null`. This is used for testing, and won't generate any output.
+
+### Not sure which setting to use?
+It all boils down to how you want the generator to interact with Visual Studio.
+
+#### Settings.FileManagerType = FileManagerType.VisualStudio
+It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files from the Visual Studio project. This is how version 2 of the generator worked. It instructs Visual Studio which files to add/remove from the project. _Visual Studio does not like this if you are using a .NET Core project as the files are not listed in the `.csproj` file._
+For example, the .csproj file could contain:
+```xml
+<ItemGroup>
+  <Compile Include="AssemblyHelper.cs" />
+  <Compile Include="EfrpgVersion.cs" />
+  <Compile Include="FileManagement\VisualStudioFileManager.cs" />
+  ...
+```
+
+#### Settings.FileManagerType = FileManagerType.Custom
+Use this for .NET Core projects. It will write the files directly to the file system, and not control Visual Studio at all. `EF6.Utility.CS.ttinclude` is not used either. Visual Studio will automatically detect new files being present in the folder and include them in the project. The projects `.csproj` does not include the files in the project. Visual Studio is basically working on a folder with a collection of files and sub-folders in it.
+For example, the .csproj file would not list all the files in your project. It may list a few sub-folders, but not list any of the files in those either.
+
+#### Which to use...
+Use notepad and take a look at the `.csproj` file. If it **does not** list all the files in your project, then use `FileManagerType.Custom`, if it **does** then use `FileManagerType.VisualStudio`.
+
+Using `FileManagerType.VisualStudio` on a project in Visual Studio where the project type does not list any files (.NET Core projects) confuses Visual Studio. The generator is telling Visual Studio to add/remove files from its project file, and no files are listed in the project file in the first place.
