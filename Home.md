@@ -7,7 +7,7 @@
 ### Watch a short video clip (no audio)
 [efcore-first-run.mp4](https://reversepocostorage.blob.core.windows.net/public-file-share/efcore-first-run.mp4)
 
-### To remove the trail restrictions you will need a licence key
+### To remove the trail restrictions you will require a licence key
 Free to academics (you need a .edu or a .ac email address), not free for commercial use.
 
 Go to the [ReversePOCO](https://www.reversepoco.co.uk) website to obtain your licence key.
