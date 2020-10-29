@@ -112,6 +112,8 @@ It drives which file manager is used to create the files.
 * `FileManagerType.Custom`. Use this for .NET Core projects. It will write the files directly. Visual Studio will automatically detect new files and include them in the project.
 * `FileManagerType.Null`. This is used for testing, and won't generate any output.
 
+If you delete tables from your datbase and you are using `FileManagerType.Custom`, then you have to manually remove the tables yourself from your project.
+
 ### Not sure which Settings.FileManagerType to use?
 It all boils down to how you want the generator to interact with Visual Studio.
 
