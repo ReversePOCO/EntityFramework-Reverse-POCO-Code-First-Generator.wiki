@@ -1,5 +1,5 @@
 You can specify the following:
-* Which database you are generating for: SqlServer, SqlCe. More to come.
+* Which database you are generating for: SqlServer, PostgreSQL, SqlCE. More to come.
 * Which {{mustache}} templates to use: Ef6, EfCore2, EfCore3, FileBased.
 * Generator type: Ef6, EfCore, Custom.
 * Ability to control usage of mapping tables.
