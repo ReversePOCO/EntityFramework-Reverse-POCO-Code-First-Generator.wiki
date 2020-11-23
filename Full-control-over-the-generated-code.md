@@ -5,7 +5,7 @@ You can specify the following:
 * Which name to give your DbContext class.
 * Which name to give your DbContext interface.
 * What namespace you would like to use.
-* Generate FakeDbContext and FakeDbSet classes adding for easy unit testing.
+* Generate FakeDbContext for easy unit testing.
 * Ability to control exactly what is generated. Such as POCO classes, DB Context, DB Context interface, POCO Configuration/Mapping classes, Stored procedures and Enums. This is required for enterprise software where different parts of the configuration can exist in different folders or projects.
 * Ability to filter tables, columns, views, stored procedures, table valued functions and scalar valued functions to just the minimum set you require. This is key to having a fast EntityFramework.
 * Create enumerations from database tables.
