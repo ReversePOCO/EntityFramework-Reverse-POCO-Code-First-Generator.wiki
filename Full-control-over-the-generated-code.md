@@ -2,9 +2,9 @@ You can specify the following:
 * Which database you are reverse engineering: SqlServer, PostgreSQL, SqlCE. More to come.
 * Ability to filter tables, columns, views, stored procedures, table valued functions and scalar valued functions to just the minimum set you require. This is key to having a fast EntityFramework.
 * Create enumerations from database tables.
-* Which {{mustache}} templates to use: Ef6, EfCore2, EfCore3, FileBased (your own templates).
+* Which {{mustache}} templates to use: Ef6, EfCore2, EfCore3, EfCore5, FileBased (your own templates).
 * Generate separate files, or a single file.
-* Ability to control exactly what is generated. Such as POCO classes, DB Context, DB Context interface, POCO Configuration/Mapping classes, Stored procedures and Enums. This is required for enterprise software where different parts of the configuration can exist in different folders or projects.
+* Ability to control exactly what is generated. Such as POCO classes, DbContext, DbContext interface, POCO Configuration/Mapping classes, Stored procedures and Enums. This is required for enterprise software where different parts of the configuration can exist in different folders or projects.
 * Which name to give your DbContext class.
 * Which name to give your DbContext interface.
 * What namespace you would like to use.
