@@ -1,5 +1,5 @@
 ## GAC Installation
-The PostgreSQL `npgsql.dll` file needs to be installed into the GAC.
+The generator is a T4 template that runs externally to your project, and therefore cannot make use of any nuget packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the PostgreSQL `npgsql.dll` file needs to be installed into the GAC to make it accessible to the generator.
 
 Visit [https://github.com/npgsql/npgsql/releases](https://github.com/npgsql/npgsql/releases) and download the latest MSI installer by looking into the assets of a release. The latest one with an MSI installer is currently [v4.1.8](https://github.com/npgsql/npgsql/releases/tag/v4.1.8)
 
