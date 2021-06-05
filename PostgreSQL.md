@@ -20,7 +20,7 @@ cd C:\Users\[user]\.nuget\packages\npgsql\4.1.3.1\lib\net461
 gacutil.exe /i Npgsql.dll
 ```
 
-Notice I am using the `.NET 4.6.1` version because the generator runs as a T4 template using .NET, and not a .NET Core template.
+Notice I am using the `.NET 4.6.1` version because the generator runs as a T4 template using .NET, and not a .NET Core template. It does not matter if you are generating code for .NET or .NET Core, the generator is run outside of your project as a .NET program.
 
 Looking at which version I have installed with `gacutil /l npgsql` shows the following:
 ```
