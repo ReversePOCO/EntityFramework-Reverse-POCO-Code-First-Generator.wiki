@@ -22,7 +22,7 @@ The Global Assembly Cache contains the following assemblies:
 Number of items = 1
 ```
 
-Which means I have v4.1.3 installed, so I am a little out of date, but it works fine for reverse generation.
+Which means I have v4.1.3 installed.
 
 ## machine.config
 In both
