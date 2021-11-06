@@ -5,7 +5,7 @@ Visit [https://github.com/npgsql/npgsql/releases](https://github.com/npgsql/npgs
 
 Tick the box on the installer to automatically install this into the GAC. If you missed it, you can manually install npgsql into the global assembly cache (GAC). Run the following command:
 ```
-cd C:\Users\[user]\.nuget\packages\npgsql\4.1.3.1\lib\net461
+cd C:\Users\[user]\.nuget\packages\npgsql\4.1.3.0\lib\net461
 gacutil.exe /i Npgsql.dll
 ```
 
