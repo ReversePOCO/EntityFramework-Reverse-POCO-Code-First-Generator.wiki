@@ -3,7 +3,7 @@ The generator is a T4 template that runs externally to your project, and therefo
 
 Visit [https://github.com/npgsql/npgsql/releases](https://github.com/npgsql/npgsql/releases) and download the latest MSI installer by looking into the assets of a release. The latest one with an MSI installer is currently [v4.1.8](https://github.com/npgsql/npgsql/releases/tag/v4.1.8)
 
-To install npgsql into the global assembly cache (GAC) I ran the following command:
+Tick the box to automatically install this into the GAC. If you missed it, you can manually install npgsql into the global assembly cache (GAC). Run the following command:
 ```
 cd C:\Users\[user]\.nuget\packages\npgsql\4.1.3.1\lib\net461
 gacutil.exe /i Npgsql.dll
