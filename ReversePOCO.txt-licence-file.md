@@ -16,4 +16,4 @@ There are five parts to the licence:
 1. **Signature**: This is a signed hash of the above five parts. This makes sure the above parts are unchanged.
 
 ## Lost licence file
-If you licence has not expired, you can re-download your licence file from the [ReversePOCO.co.uk](https://www.reversepoco.co.uk/Orders) website.
+If you licence has not expired, you can re-download your licence file from the [ReversePOCO.co.uk](https://www.reversepoco.co.uk/Orders) website and viewing your order.
