@@ -1,10 +1,10 @@
 You can specify the following:
-* Create enumerations from database tables.
 * Filter tables, columns, views, stored procedures, table valued functions and scalar valued functions to just the minimum set you require. This is key to having a fast EntityFramework.
 * Generate FakeDbContext for easy unit testing.
 * Rename tables, columns and stored procedures in your db context.
 * Generate separate files, or a single file.
-* Generator type: Ef6, EfCore 2,3,5, or Custom.
+* Generator type: Ef6, EfCore 2, EfCore 3, EfCore 5, or Custom.
+* Create enumerations from database tables.
 * Which database you are reverse engineering: SqlServer, PostgreSQL, SqlCE...
 * Which name to give your DbContext class.
 * Which name to give your DbContext interface.
