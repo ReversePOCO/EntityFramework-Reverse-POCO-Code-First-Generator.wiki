@@ -1,4 +1,4 @@
-## .NET 5 & .NET 6
+## .NET 5 & 6
 If any of your tables uses the SQL HIERARCHYID type, please install the following package:
 
 `Install-Package EntityFrameworkCore.SqlServer.HierarchyId`
