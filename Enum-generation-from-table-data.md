@@ -81,7 +81,7 @@ public static Action<Table> AddEnum = delegate (Table table)
 {
     if (table.HasPrimaryKey && table.PrimaryKeys.Count() == 1 && table.Columns.Any(x => x.PropertyType == "string"))
     {
-        // Example to choose tables with a certain naming conventions for enums
+        // Example to choose tables with a certain naming conventions for enums. Please use your own conventions.
         if (table.NameHumanCase.StartsWith("Enum", StringComparison.InvariantCultureIgnoreCase) ||
             table.NameHumanCase.EndsWith  ("Enum", StringComparison.InvariantCultureIgnoreCase))
         {
