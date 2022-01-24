@@ -1,3 +1,7 @@
+# There are two ways to do this
+
+## 1. Manual way
+
 ### Given the following tables
 
 ```sql
@@ -64,4 +68,79 @@ public enum CarOptions
     FogLights     = 0x04,
     TintedWindows = 0x08,
 }
+```
+
+## 2. Programtic way
+This came about by request [739](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/739).
+
+This can create the enumerations from database tables during the reverse engineering process.
+It is done via the AddEnum callback. In order to use the AddEnum function, `Settings.ElementsToGenerate` must contain both `Elements.Poco` and `Elements.Enum` elements.
+
+```c#
+public static Action<Table> AddEnum = delegate (Table table)
+{
+    if (table.HasPrimaryKey && table.PrimaryKeys.Count() == 1 && table.Columns.Any(x => x.PropertyType == "string"))
+    {
+        // Example to choose tables with a certain naming conventions for enums
+        if (table.NameHumanCase.StartsWith("Enum", StringComparison.InvariantCultureIgnoreCase) ||
+            table.NameHumanCase.EndsWith  ("Enum", StringComparison.InvariantCultureIgnoreCase))
+        {
+            try
+            {
+                Enumerations.Add(new EnumerationSettings
+                {
+                    Name       = table.NameHumanCase.Replace("Enum", "") + "Enum",
+                    Table      = table.Schema.DbName + "." + table.DbName,
+                    NameField  = table.Columns.First(x => x.PropertyType == "string").DbName, // Or specify your own
+                    ValueField = table.PrimaryKeys.Single().DbName // Or specify your own
+                });
+
+                // This will cause this table to not be reverse engineered.
+                // This means it was only required to generate an enum and can now be removed.
+                table.RemoveTable = true; // Remove this line if you want to keep it in your dbContext.
+            }
+            catch
+            {
+                // Swallow exception
+            }
+        }
+    }
+};
+```
+
+The above will take a tables primary key as the value of the enum, and the name field will becore the first property that is a string. If this is not what you want then alter the function to suit your needs.
+
+For example in case [739](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/739), to identify enum tables by naming conventions for example it may start with `REF_` or end in `_LUT`. The PK of this table would be enum value and the table always has `Name` column which is the enum name.
+
+The code above would become:
+
+```c#
+public static Action<Table> AddEnum = delegate (Table table)
+{
+    if (table.HasPrimaryKey && table.PrimaryKeys.Count() == 1 && table.Columns.Any(x => x.PropertyType == "string"))
+    {
+        if (table.NameHumanCase.StartsWith("REF_", StringComparison.InvariantCultureIgnoreCase) ||
+            table.NameHumanCase.EndsWith  ("_LUT", StringComparison.InvariantCultureIgnoreCase))
+        {
+            try
+            {
+                Enumerations.Add(new EnumerationSettings
+                {
+                    Name       = table.NameHumanCase.Replace("REF_","").Replace("_LUT","") + "Enum",
+                    Table      = table.Schema.DbName + "." + table.DbName,
+                    NameField  = table.Columns.First(x => x.PropertyType == "string").DbName,
+                    ValueField = "Name"
+                });
+
+                // This will cause this table to not be reverse engineered.
+                // This means it was only required to generate an enum and can now be removed.
+                table.RemoveTable = true; // Remove this line if you want to keep it in your dbContext.
+            }
+            catch
+            {
+                // Swallow exception
+            }
+        }
+    }
+};
 ```
