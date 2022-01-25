@@ -15,6 +15,22 @@ var optionsBuilder = new DbContextOptionsBuilder<TestDbContext>()
 using var db = new TestDbContext(optionsBuilder.Options);
 ```
 
+Another example using a connection string from a `ConfigurationBuilder`:
+```c#
+var configuration = new ConfigurationBuilder()
+    .AddJsonFile("appsettings.json", false, false)
+    .Build();
+
+var conn = configuration.GetConnectionString("EfCoreDatabase");
+
+var optionsBuilder = new DbContextOptionsBuilder<EfCoreDbContext>()
+    .UseSqlServer(conn, x => x
+        .UseNetTopologySuite()
+        .UseHierarchyId());
+
+using var db = new EfCoreDbContext(optionsBuilder.Options);
+```
+
 ## .NET Core 2 & 3
 If any of your tables uses the SQL HIERARCHYID type, please install the following package:
 
