@@ -70,7 +70,7 @@ public enum CarOptions
 }
 ```
 
-## 2. Programtic way
+## 2. Programmatic way
 
 This can create the enumerations from database tables during the reverse engineering process.
 It is done via the AddEnum callback. In order to use the AddEnum function, `Settings.ElementsToGenerate` must contain both `Elements.Poco` and `Elements.Enum` elements.
