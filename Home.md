@@ -47,6 +47,7 @@ If your database changes, simply re-save the `<database>.tt` file. That's it.
 [Click here](https://github.com/sjh37/efreversepoco/wiki/Full-control-over-the-generated-code) to see a full list of features.
 
 ### To install and use this project:
+* There is a dependancy on `EF6.Utility.CS.ttinclude` which is included during VisualStudio installation if you select the component `Microsoft.VisualStudio.Component.EntityFramework`, which can be selected from the list of optional packages under the "ASP.NET and web development" workload, and is listed as "Entity Framework 6 tools".
 * Use Nuget and install the relevant nuget package for your database.
   - .Net Core: `install-package Microsoft.EntityFrameworkCore.SqlServer`
   - EF 6: `install-package EntityFramework`
