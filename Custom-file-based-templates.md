@@ -51,6 +51,9 @@ This contains the usings required for the database context interface.
 * [DatabaseContextUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/DatabaseContextUsings.txt)
 This contains the usings required for the database context.
 
+* [EnumUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/EnumUsings.txt)
+This contains the usings required for the enumerations.
+
 * [DatabaseContextFactoryUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/DatabaseContextFactoryUsings.txt)
 This contains the usings required for the database context factory.
 
