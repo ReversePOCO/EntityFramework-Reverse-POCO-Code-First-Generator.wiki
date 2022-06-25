@@ -18,14 +18,14 @@ Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
 
 Settings.Root is set to the full path where your `<database.tt>` file exists.
 
-## EF6 templates
-EF6 template files can be [downloaded here](https://reversepocostorage.blob.core.windows.net/public-file-share/Efrpg_Ef6_Templates.zip).
+## Templates
+The latest template files can be [found here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/tree/master/_File%20based%20templates).
 
 ## Multi-context generation
 If you are using the multi-context generation (`Settings.GenerateSingleDbContext = false`), then please
 [read this.](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go#custom-file-based-templates)
 
-# Required template files
+## Required template files
 The templates use a mixture of plain text files for a list of Usings to place at the top of the generated code, and a mustache template file. The {{Mustache}} template documentation is available at [github.com/jehugaleahsa/mustache-sharp](https://github.com/jehugaleahsa/mustache-sharp)
 For examples of usage, take a look at the `TemplateEf6` and `TemplateEfCore` classes.
 
@@ -33,18 +33,44 @@ Each template is passed in a data model to convert into code. This model is crea
 
 Thanks to the awesome work by Travis Parks and Keith Williams for the Mustache# for .NET Core library which is available at [github.com/SunBrandingSolutions/mustache-sharp](https://github.com/SunBrandingSolutions/mustache-sharp)
 
-### DatabaseContextInterfaceUsings.txt
-This contains the usings required for the database context interface. Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System
-System.Collections.Generic
-System.Data.Entity
-System.Data.Entity.Infrastructure
-System.Data.Entity.Validation
-System.Linq
-System.Threading
-System.Threading.Tasks
-```
+## Template types
+These fall into two types:
+
+* `txt` files - These contain the usings required for the template. Place each using namespace on a separate line, no `using` or semi-colon `;`. For example:
+    ```
+    System
+    System.Data
+    System.Linq
+    ```
+* `mustache` files - These contain the mustache template text used to convert the passed in model into code.
+
+## Text files
+
+* [DatabaseContextInterfaceUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/DatabaseContextInterfaceUsings.txt)
+This contains the usings required for the database context interface.
+
+* [DatabaseContextUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/DatabaseContextUsings.txt)
+This contains the usings required for the database context.
+
+* [DatabaseContextFactoryUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/DatabaseContextFactoryUsings.txt)
+This contains the usings required for the database context factory.
+
+* [FakeDatabaseContextUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/FakeDatabaseContextUsings.txt)
+This contains the usings required for the fake database context.
+
+* [FakeDbSetUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/FakeDbSetUsings.txt)
+This contains the usings required for the fake DbSet.
+
+* [PocoUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/PocoUsings.txt)
+This contains the usings required for the plain old class objects (POCO's).
+
+* [PocoConfigurationUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/PocoConfigurationUsings.txt)
+This contains the usings required for the Poco configuration. 
+
+* [StoredProcReturnModelUsings.txt](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/_File%20based%20templates/Templates.EFCore6/StoredProcReturnModelUsings.txt)
+This contains the usings required for the stored procedure return models.
+
+## Mustache files
 
 ### DatabaseContextInterface.mustache
 This contains a mustache text used to convert the model into code. The model is as follows:
@@ -65,24 +91,6 @@ public class InterfaceModel
     public bool hasTableValuedFunctions                                  { get; set; }
     public bool hasScalarValuedFunctions                                 { get; set; }
 }
-```
-
-### DatabaseContextUsings.txt
-This contains the usings required for the database context. Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System
-System.Collections.Generic
-System.ComponentModel.DataAnnotations.Schema
-System.Data
-System.Data.Common
-System.Data.Entity
-System.Data.Entity.Core.Objects
-System.Data.Entity.Infrastructure
-System.Data.Entity.Infrastructure.Annotations
-System.Data.SqlClient
-System.Data.SqlTypes
-System.Linq
-System.Threading.Tasks
 ```
 
 ### DatabaseContext.mustache
@@ -113,23 +121,25 @@ public class ContextModel
     public bool addSaveChanges                                           { get; set; }
     public List<TableValuedFunctionsTemplateData> tableValuedFunctions   { get; set; }
     public List<ScalarValuedFunctionsTemplateData> scalarValuedFunctions { get; set; }
+    public List<RawSequence> Sequences                                   { get; set; }
+    public bool hasSequences                                             { get; set; }
     public bool hasTableValuedFunctions                                  { get; set; }
     public bool hasScalarValuedFunctions                                 { get; set; }
     public string ConnectionString                                       { get; set; }
+    public string ConnectionStringName                                   { get; set; }
+    public string ConnectionStringActions                                { get; set; }
     public bool IncludeObjectContextConstructor                          { get; set; }
     public string QueryString                                            { get; set; }
     public string FromSql                                                { get; set; }
     public string ExecuteSqlCommand                                      { get; set; }
     public string StoredProcModelBuilderCommand                          { get; set; }
     public string StoredProcModelBuilderPostCommand                      { get; set; }
+    public bool OnConfigurationUsesConfiguration                         { get; set; }
+    public bool OnConfigurationUsesConnectionString                      { get; set; }
+    public string DefaultSchema                                          { get; set; }
+    public string UseDatabaseProvider                                    { get; set; }
+    public string SqlParameter                                           { get; set; }
 }
-```
-
-### DatabaseContextFactoryUsings.txt
-This contains the usings required for the database context factory. Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System;
-System.Data.Entity.Infrastructure;
 ```
 
 ### DatabaseContextFactory.mustache
@@ -140,19 +150,6 @@ public class FactoryModel
     public string classModifier { get; set; }
     public string contextName   { get; set; }
 }
-```
-
-### FakeDatabaseContextUsings.txt
-This contains the usings required for the fake database context. Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System
-System.Collections.Generic
-System.Data.Entity
-System.Data.Entity.Infrastructure
-System.Data.Entity.Validation
-System.Linq
-System.Threading
-System.Threading.Tasks
 ```
 
 ### FakeDatabaseContext.mustache
@@ -175,22 +172,6 @@ public class FakeContextModel
 }
 ```
 
-### FakeDbSetUsings.txt
-This contains the usings required for the fake DbSet. Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System
-System.Collections
-System.Collections.Generic
-System.Collections.ObjectModel
-System.Data.Entity
-System.Data.Entity.Infrastructure
-System.Linq
-System.Linq.Expressions
-System.Reflection
-System.Threading
-System.Threading.Tasks
-```
-
 ### FakeDbSet.mustache
 This contains a mustache text used to convert the model into code. The model is as follows:
 ```c#
@@ -198,19 +179,7 @@ public class FakeDbSetModel
 {
     public string DbContextClassModifiers { get; set; }
     public bool DbContextClassIsPartial   { get; set; }
-    public bool IsEfCore2                 { get; set; }
-    public bool IsEfCore3                 { get; set; }
 }
-```
-
-### PocoUsings.txt
-This contains the usings required for the plain old class objects (POCO's). Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System
-System.Collections.Generic
-System.Data.Entity.Infrastructure
-System.Threading
-System.Threading.Tasks
 ```
 
 ### Poco.mustache
@@ -218,6 +187,7 @@ This contains a mustache text used to convert the model into code. The model is 
 ```c#
 public class PocoModel
 {
+    public bool UseHasNoKey                                                   { get; set; }
     public bool HasNoPrimaryKey                                               { get; set; }
     public string Name                                                        { get; set; }
     public string NameHumanCaseWithSuffix                                     { get; set; }
@@ -237,6 +207,7 @@ public class PocoModel
     public List<PocoColumnsWithDefaultsModel> ColumnsWithDefaults             { get; set; }
     public List<string> ReverseNavigationCtor                                 { get; set; }
     public bool EntityClassesArePartial                                       { get; set; }
+    public bool HasHierarchyId                                                { get; set; }
 }
 
 public class PocoColumnModel
@@ -258,6 +229,7 @@ public class PocoReverseNavigationPropertyModel
     public bool ReverseNavHasComment                            { get; set; }
     public string ReverseNavComment                             { get; set; }
     public string[] AdditionalReverseNavigationsDataAnnotations { get; set; }
+    public string[] AdditionalDataAnnotations                   { get; set; }
     public string Definition                                    { get; set; }
 }
 
@@ -275,16 +247,6 @@ public class PocoColumnsWithDefaultsModel
     public string NameHumanCase { get; set; }
     public string Default       { get; set; }
 }
-```
-
-### PocoConfigurationUsings.txt
-This contains the usings required for the Poco configuration. Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System
-System.Collections.Generic
-System.Data.Entity.Infrastructure
-System.Threading
-System.Threading.Tasks
 ```
 
 ### PocoConfiguration.mustache
@@ -309,14 +271,10 @@ public class PocoConfigurationModel
     public List<string> Indexes                                               { get; set; }
     public bool HasIndexes                                                    { get; set; }
     public bool ConfigurationClassesArePartial                                { get; set; }
+    public bool UseHasNoKey                                                   { get; set; }
+    public string ToTableOrView                                               { get; set; }
+    public bool UsesDictionary                                                { get; set; }
 }
-```
-
-### StoredProcReturnModelUsings.txt
-This contains the usings required for the stored procedure return models. Place each using namespace on a separate line, no `using` or `;`. For example:
-```
-System
-System.Collections.Generic
 ```
 
 ### StoredProcReturnModels.mustache
@@ -350,9 +308,15 @@ Not all of the examples are listed here, just a few of the smallest ones to give
 
 ### Enums.mustache
 ```
+{{#each EnumAttributes}}
+{{this}}{{#newline}}
+{{/each}}
 public enum {{EnumName}}{{#newline}}
 {{{#newline}}
 {{#each Items}}
+{{#each Attributes}}
+    {{this}}{{#newline}}
+{{/each}}
     {{Key}} = {{Value}},{{#newline}}
 {{/each}}
 }{{#newline}}
