@@ -1,14 +1,22 @@
-It's easy to add additional manually created models/entities to your Reverse POCO generated DbContext. In your `<database>.tt` file, set
+It's easy to add other manually created models/entities to your Reverse POCO-generated DbContext.
+
+Download a Visual Studio solution example: [MixOfReversePocoAndManualEntities.zip](https://reversepocostorage.blob.core.windows.net/public-file-share/MixOfReversePocoAndManualEntities.zip)
+
+Some entities are generated, and some are manually written. All entities end up in the same database context, allowing Reverse POCO to overwrite its database context without losing any changes in your partial database context, which extends it with your own entities.
+
+How to do it:
+
+In your `<database>.tt` file, set
 
 ```cs
 Settings.DbContextClassModifiers     = "public partial";
 Settings.DbContextInterfaceModifiers = "public partial";
 ```
 
-This will generate a db context like:
+The above will generate a database context like:
 
 ```cs
-// Generated db context interface
+// Generated database context interface
 public partial interface IMyDbContext : IDisposable
 {
     ...
@@ -44,7 +52,7 @@ public partial class MyDbContext : DbContext, IMyDbContext
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 ```
 
-This will allow you to add more functionality to your `MyDbContext` class and your interface class `IMyDbContext` in a separate file that is not generated:
+Having `partial` will allow you to add more functionality to your `MyDbContext` class and your interface class `IMyDbContext` in a separate file. Such as:
 
 ```cs
 public partial interface IMyDbContext
