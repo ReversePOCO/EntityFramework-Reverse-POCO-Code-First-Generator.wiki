@@ -1,6 +1,6 @@
 It's easy to add other manually created models/entities to your Reverse POCO-generated DbContext.
 
-Download a Visual Studio solution example: [MixOfReversePocoAndManualEntities.zip](https://reversepocostorage.blob.core.windows.net/public-file-share/MixOfReversePocoAndManualEntities.zip)
+Download an example solution: [MixOfReversePocoAndManualEntities.zip](https://reversepocostorage.blob.core.windows.net/public-file-share/MixOfReversePocoAndManualEntities.zip)
 
 Some entities are generated, and some are manually written. All entities end up in the same database context, allowing Reverse POCO to overwrite its database context without losing any changes in your partial database context, which extends it with your own entities.
 
