@@ -1,4 +1,4 @@
-# Oracle support is still under development
+### Please note that Oracle support is still under development
 
 ## GAC Installation
 The generator is a T4 template that runs externally to your project and therefore cannot make use of any NuGet packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the Oracle `Oracle.ManagedDataAccess.dll` file needs to be installed into the GAC to make it accessible to the generator.
