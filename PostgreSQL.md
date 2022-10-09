@@ -1,5 +1,5 @@
 ## GAC Installation
-The generator is a T4 template that runs externally to your project, and therefore cannot make use of any nuget packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the PostgreSQL `npgsql.dll` file needs to be installed into the GAC to make it accessible to the generator.
+The generator is a T4 template that runs externally to your project and therefore cannot make use of any NuGet packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the PostgreSQL `npgsql.dll` file needs to be installed into the GAC to make it accessible to the generator.
 
 Visit [https://github.com/npgsql/npgsql/releases](https://github.com/npgsql/npgsql/releases) and download the latest MSI installer by looking into the assets of a release. The latest one with an MSI installer is currently [v4.1.8](https://github.com/npgsql/npgsql/releases/tag/v4.1.8)
 
@@ -44,7 +44,7 @@ I modified both. However to find the exact one which is used by the generator, i
 ```cs
 fileManagement.WriteLine("// " + System.Runtime.InteropServices.RuntimeEnvironment.SystemConfigurationFile);
 ```
-Save the `<database>.tt` and inspect the first line in generated output. I have the following listed:
+Save the `<database>.tt` and inspect the first line in the generated output. I have the following listed:
 ```cs
 // C:\Windows\Microsoft.NET\Framework\v4.0.30319\config\machine.config
 ```
