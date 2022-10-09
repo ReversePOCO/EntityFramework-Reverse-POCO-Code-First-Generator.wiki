@@ -48,7 +48,7 @@ fileManagement.WriteLine("// " + System.Runtime.InteropServices.RuntimeEnvironme
 ```
 Save the `<database>.tt` and inspect the first line in the generated output. I have the following listed:
 ```cs
-// C:\Windows\Microsoft.NET\Framework\v4.0.30319\config\machine.config
+// C:\Windows\Microsoft.NET\Framework64\v4.0.30319\config\machine.config
 ```
 So that is the exact file the generator will use, and is the one that is required to have the above `ODP.NET, Managed Driver` XML added.
 
