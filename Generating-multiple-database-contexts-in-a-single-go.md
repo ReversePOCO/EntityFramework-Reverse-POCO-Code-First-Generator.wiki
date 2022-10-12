@@ -1,13 +1,13 @@
 This is an Enterprise feature which is new v3.
 
-This will read in the filter and setting requirements from a database table, and will have the ability to generate many db contexts, poco, etc all in a single go.
-The database is read just once, and many (can be 100's) database contexts are generated, with just the specific tables, columns and stored procs you want in each db context, each within its own namespace.
+This will read in the filter and setting requirements from a database table and will have the ability to generate many DB contexts, poco, etc all in a single go.
+The database is read just once, and many (can be 100's) database contexts are generated, with just the specific tables, columns and stored procs you want in each DB context, each within its own namespace.
 
-This is ideal if you have high security requirements as you don’t want any website/api/microservice with the capability to query extra tables or columns than strictly necessary.
+This is ideal if you have high-security requirements as you don’t want any website/API/microservice with the capability to query extra tables or columns than is strictly necessary.
 
 Firstly, you need to create the multi-context settings tables. Run the following SQL script on SQL Server: [MultiContextSettings.sql](https://gist.github.com/sjh37/b31a1ad13918c23206aa1ba22fc9f744)
 
-In that script there are examples of how to insert data into the multi-context settings tables.
+In that script, there are examples of how to insert data into the multi-context settings tables.
 
 Only the exact tables, columns, stored procedures, functions and enumerations as specified in the multi-context settings tables are generated. All others are excluded.
 
@@ -52,7 +52,7 @@ Here is an example of a complete `<database>.tt` you need for multi-context gene
 If you are generating multiple contexts which contain the same table name(s), I would recommend setting `Settings.GenerateSeparateFiles = false;` as this will prevent overwriting of poco classes by the different contexts.
 
 ### Custom attributes on columns
-Use a tilda `~` delimited list of attributes to add to a poco property.
+Use a Tilda `~` delimited list of attributes to add to a poco property.
 You can change the delimiter by changing `MultiContextColumnAttributeDelimiter = '~';`
 Example:
 ```sql
@@ -76,7 +76,7 @@ public int Dollar { get; set; } // $ (Primary key)
 public int? Pound { get; set; } // £
 ```
 
-### Custom file based templates
+### Custom file-based templates
 This is activated if `Settings.TemplateType = TemplateType.FileBased;`
 You can provide a default template folder for your context by setting:
 ```c#
@@ -97,11 +97,11 @@ SET    TemplatePath = 'C:\\path_to_different_templates'
 WHERE  [Name] = 'name_of_your_context'
 ```
 
-Example, having:
+For example, having:
 ```c#
 Settings.TemplateFolder = "c:\\test";
 ```
-And 3 db contexts, with two having `TemplatePath = NULL`, and one having:
+And 3 DB contexts, with two having `TemplatePath = NULL`, and one having:
 ```sql
 UPDATE MultiContext.Context
 SET    TemplatePath = 'C:\\java_templates'
@@ -110,9 +110,9 @@ WHERE  [Name] = 'Java'
 Contexts one and two will use templates from `c:\test`, and template three "Java" will use templates from `C:\java_template\`. Very useful if you want to generate custom classes, and have set `Settings.ElementsToGenerate = Elements.Poco;`
 
 ### Extra columns for custom processing
-The multi-context setting tables found in [MultiContextSettings.sql](https://gist.github.com/sjh37/b31a1ad13918c23206aa1ba22fc9f744) can include extra columns for custom processing. All columns are read in and stored in a dictionary for you to use. To process this data, edit the bottom of MultiContextFilter.UpdateColumn() function, here I have included some example code you can uncomment out and use. In the following example, I am simply updating the columns ExtendedProperty so it gets output in a summary block, however you could do all sorts of things to the column, such as mark it as hidden, etc:
+The multi-context setting tables found in [MultiContextSettings.sql](https://gist.github.com/sjh37/b31a1ad13918c23206aa1ba22fc9f744) can include extra columns for custom processing. All columns are read in and stored in a dictionary for you to use. To process this data, edit the bottom of MultiContextFilter.UpdateColumn() function, here I have included some example code you can uncomment out and use. In the following example, I am simply updating the column ExtendedProperty so it gets output in a summary block, however, you could do all sorts of things to the column, such as mark it as hidden, etc:
 
-By running the following sql in your settings db:
+By running the following SQL in your settings DB:
 ```sql
 ALTER TABLE MultiContext.[Column] ADD Test VARCHAR(10) NULL;
 ALTER TABLE MultiContext.[Column] ADD DummyInt int NULL;
