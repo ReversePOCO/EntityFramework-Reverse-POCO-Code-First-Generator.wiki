@@ -29,7 +29,7 @@ In both
  - `c:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config`
  - `c:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config` 
 
-at approximately line 168 I have the following `<system.data>` xml where you will see the **ODP.NET, Managed Driver** has been added
+at approximately line 168 I have the following `<system.data>` XML where you will see the **ODP.NET, Managed Driver** has been added
 
 ```xml
 <system.data>
