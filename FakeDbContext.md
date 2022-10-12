@@ -1,6 +1,7 @@
-FakeDbContext inherits from the base class of your DbContext, and can be used in unit tests instead of your real DbContext.
+FakeDbContext inherits from the base class of your DbContext and can be used in unit tests instead of your real DbContext.
 
-If you create a repository class with a simple Count() and Find() functions you want to test:
+If you create a repository class with simple `Count()` and `Find()` functions you want to test:
+
 ```c#
 public class CustomersRepository : ICustomersRepository
 {
@@ -91,4 +92,4 @@ This is an alternative to the above FakeDbContext.
 
 This database provider allows Entity Framework Core to be used with an in-memory database. This can be useful for testing, although the SQLite provider in in-memory mode may be a more appropriate test replacement for relational databases. Further info: [EF Core In-Memory Database Provider](https://docs.microsoft.com/en-us/ef/core/providers/in-memory/?tabs=dotnet-core-cli)
 
-For full instructions and examples in how to the in memory provider, please read [Testing with InMemory](https://docs.microsoft.com/en-us/ef/core/miscellaneous/testing/in-memory) 
+For full instructions and examples on how to the in-memory provider, please read [Testing with InMemory](https://docs.microsoft.com/en-us/ef/core/miscellaneous/testing/in-memory) 
