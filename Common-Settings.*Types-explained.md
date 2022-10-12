@@ -60,7 +60,7 @@ public enum TemplateType
     FileBased
 }
 ```
-It drives which mustache template class is created, and therefore what mustache templates text is used to generate the code with. The `TemplateFactory.Create()` method is used to create the template.
+It drives which mustache template class is created, and therefore what mustache templates text is used to generate the code. The `TemplateFactory.Create()` method is used to create the template.
 ```c#
 public static class TemplateFactory
 {
@@ -84,12 +84,12 @@ public static class TemplateFactory
     }
 }
 ```
-You could modify the mustache strings in `TemplateEf6`, or `TemplateEfCore`, however these would be lost if you were to update the generator with a new version. You may be better off keeping your own mustache files in a folder within your project somewhere. In which case you can specify:
+You could modify the mustache strings in `TemplateEf6`, or `TemplateEfCore`, however, these would be lost if you were to update the generator with a new version. You may be better off keeping your own mustache files in a folder within your project somewhere. In which case you can specify:
 ```c#
 Settings.TemplateType = TemplateType.FileBased;
 Settings.TemplateFolder = "c:\\path_to_your_templates";
 ```
-Please read [Custom file based templates](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Custom-file-based-templates) for more info.
+Please read [Custom file-based templates](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Custom-file-based-templates) for more info.
 
 ## Settings.GeneratorType
 You can specify the generator type here, which can be one of:
@@ -104,7 +104,7 @@ public enum GeneratorType
 It drives which generator class is created and goes hand in hand with which template is used as it is responsible for creating the data the template will use to generate the output code.
 * If TemplateType = Ef6, please use `GeneratorType.Ef6`
 * If TemplateType = EfCore2 or EfCore3, please use `GeneratorType.EfCore`
-* If TemplateType = FileBased, match whatever your template is trying to create: `GeneratorType.Ef6`, `GeneratorType.EfCore`, or `GeneratorType.Custom`. For `GeneratorType.Custom`, you will have to edit the `GeneratorCustom` class and fill in your own code for setting up the columns entity and configuration. Take a look at `GeneratorEf6` and `GeneratorEfCore` to see what's been done for those.
+* If TemplateType = FileBased, match whatever your template is trying to create: `GeneratorType.Ef6`, `GeneratorType.EfCore`, or `GeneratorType.Custom`. For `GeneratorType.Custom`, you will have to edit the `GeneratorCustom` class and fill in your own code for setting up the column's entity and configuration. Take a look at `GeneratorEf6` and `GeneratorEfCore` to see what's been done for those.
 
 ## Settings.FileManagerType
 You can specify the file manager type here, which can be one of:
@@ -127,7 +127,7 @@ If you delete tables from your database and you are using `FileManagerType.Custo
 It all boils down to how you want the generator to interact with Visual Studio.
 
 #### Settings.FileManagerType = FileManagerType.VisualStudio
-It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files from the Visual Studio project. This is how version 2 of the generator worked. It instructs Visual Studio which files to add/remove from the project. _Visual Studio does not like this if you are using a .NET Core project as the files are not listed in the `.csproj` file._
+It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files from the Visual Studio project. This is how version 2 of the generator worked. It instructs Visual Studio on which files to add/remove from the project. _Visual Studio does not like this if you are using a .NET Core project as the files are not listed in the `.csproj` file._
 For example, the .csproj file would list your project files with `Compile Includes` such as:
 ```xml
 <ItemGroup>
@@ -144,4 +144,4 @@ For example, the .csproj file would not list all the files in your project. It m
 #### Which to use...
 Use notepad and take a look at the `.csproj` file. If it **does not** list all the files in your project, then use `FileManagerType.Custom`, if it **does** then use `FileManagerType.VisualStudio`.
 
-Using `FileManagerType.VisualStudio` on a project in Visual Studio where the project type does not list any files (.NET Core projects) confuses Visual Studio. The generator is telling Visual Studio to add/remove files from its project file, and no files are listed in the project file in the first place. In early versions of Visual Studio 2017/2019 this used to be a problem, however this is no longer the case and now works ok.
+Using `FileManagerType.VisualStudio` on a project in Visual Studio where the project type does not list any files (.NET Core projects) confuses Visual Studio. The generator is telling Visual Studio to add/remove files from its project file, and no files are listed in the project file in the first place. In early versions of Visual Studio 2017/2019, this used to be a problem, however, this is no longer the case and now works ok.
