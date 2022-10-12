@@ -80,7 +80,7 @@ public static Action<Table> AddEnum = delegate (Table table)
 {
     if (table.HasPrimaryKey && table.PrimaryKeys.Count() == 1 && table.Columns.Any(x => x.PropertyType == "string"))
     {
-        // Example to choose tables with a certain naming conventions for enums. Please use your own conventions.
+        // Example: choosing tables with certain naming conventions for enums. Please use your own conventions.
         if (table.NameHumanCase.StartsWith("Enum", StringComparison.InvariantCultureIgnoreCase) ||
             table.NameHumanCase.EndsWith  ("Enum", StringComparison.InvariantCultureIgnoreCase))
         {
@@ -94,7 +94,7 @@ public static Action<Table> AddEnum = delegate (Table table)
                     ValueField = table.PrimaryKeys.Single().DbName // Or specify your own
                 });
 
-                // This will cause this table to not be reverse engineered.
+                // This will cause this table to not be reverse-engineered.
                 // This means it was only required to generate an enum and can now be removed.
                 table.RemoveTable = true; // Remove this line if you want to keep it in your dbContext.
             }
@@ -107,9 +107,9 @@ public static Action<Table> AddEnum = delegate (Table table)
 };
 ```
 
-The above will take a tables primary key as the value of the enum, and the name field will becore the first property that is a string. If this is not what you want then alter the function to suit your needs.
+The above will take a primary key as the value of the enum, and the name field will become the first property that is a string. If this is not what you want then alter the function to suit your needs.
 
-For example in case [739](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/739), to identify enum tables by naming conventions for example it may start with `REF_` or end in `_LUT`. The PK of this table would be enum value and the table always has `Name` column which is the enum name.
+For example in case [739](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/739), to identify enum tables by naming conventions for example it may start with `REF_` or end in `_LUT`. The PK of this table would be the enum value and the table always has `Name` column which is the enum name.
 
 The code above would become:
 
@@ -131,7 +131,7 @@ public static Action<Table> AddEnum = delegate (Table table)
                     ValueField = "Name"
                 });
 
-                // This will cause this table to not be reverse engineered.
+                // This will cause this table to not be reverse-engineered.
                 // This means it was only required to generate an enum and can now be removed.
                 table.RemoveTable = true; // Remove this line if you want to keep it in your dbContext.
             }
