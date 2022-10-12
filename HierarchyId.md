@@ -6,7 +6,7 @@ If any of your tables use the SQL `HIERARCHYID` type, please install the followi
 Also include the `.UseHierarchyId()` in your connection string options:
 ```c#
 var optionsBuilder = new DbContextOptionsBuilder<TestDbContext>()
-    .UseSqlServer(@"Data Source=(local);Initial Catalog=test;Integrated Security=True",
+    .UseSqlServer(@"Data Source=(local);Initial Catalog=test;Integrated Security=True;Encrypt=false;TrustServerCertificate=true",
         x => x
             .UseNetTopologySuite()
             .UseHierarchyId() // <<--- Add this
