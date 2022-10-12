@@ -179,7 +179,7 @@ WHERE @@ROWCOUNT = 1 AND [Id] = 9;
 
 ## Conclusion
 
-* `.ValueGeneratedOnAddOrUpdate()` is not the right option to choose because it does not check the version during an update. However it allows a row to be inserted.
+* `.ValueGeneratedOnAddOrUpdate()` is not the right option to choose because it does not check the version during an update. However, it allows a row to be inserted.
 * `.IsRowVersion()` works correctly for both `ROWVERSION` and `TIMESTAMP` columns types.
 * `.IsConcurrencyToken()` works for the insert, but does not read back the latest value for the `ROWVERSION` / `TIMESTAMP`.
 
