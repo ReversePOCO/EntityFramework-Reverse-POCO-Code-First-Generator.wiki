@@ -32,11 +32,11 @@
     ```
 
 ## Creating a website?
-If you are creating a website then it's best not to use Lazy Loading as the database context is short lived (typically less than a second), can add many round-trips to the database, and you tend to know up front what data you need for the view.
+If you are creating a website then it's best not to use Lazy Loading as the database context is short-lived (typically less than a second), can add many round-trips to the database, and you tend to know up front what data you need for the view.
 
 Prefer to `.Include(p => p.Address)` your related entities to load them up front in a single database call.
 
-If you want to stay with lazy loading, that's completely fine, so long as you are aware of the extra round-trips to the database. Further reading [here](https://wildermuth.com/2018/07/28/Avoid-Lazy-Loading-in-ASP-NET).
+If you want to stay with lazy loading, that's completely fine, so long as you are aware of the extra round trips to the database. Further reading [here](https://wildermuth.com/2018/07/28/Avoid-Lazy-Loading-in-ASP-NET).
 
 ## Serializing your entities?
 Lazy loading and serialization don’t mix well, and if you aren’t careful you can end up querying for your entire database just because lazy loading is enabled.
