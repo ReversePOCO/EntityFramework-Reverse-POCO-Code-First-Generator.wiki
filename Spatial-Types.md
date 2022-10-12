@@ -61,7 +61,7 @@ To enable mapping to spatial types via NetTopologySuite, call the UseNetTopology
 
 ```c#
 optionsBuilder.UseSqlServer(
-    @"Data Source=(local);Initial Catalog=YourDatabase;Integrated Security=True",
+    @"Data Source=(local);Initial Catalog=YourDatabase;Integrated Security=True;Encrypt=false;TrustServerCertificate=true",
     x => x.UseNetTopologySuite());
 ```
 
