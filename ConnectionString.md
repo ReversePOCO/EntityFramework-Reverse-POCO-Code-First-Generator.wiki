@@ -1,6 +1,6 @@
 ## Using an Environment variable
 
-Sometimes you don't have a local database and only use a cloud database and want to keep the connection string out of your code. In this case I would recommend using an environment variable.
+Sometimes you don't have a local database and only use a cloud database and want to keep the connection string out of your code. In this case, I would recommend using an environment variable.
 
 For example, here is one I set as `aa` in the User variables:
 
