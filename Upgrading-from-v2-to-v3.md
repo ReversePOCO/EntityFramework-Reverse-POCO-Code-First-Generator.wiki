@@ -31,15 +31,15 @@ If you have an existing database v2 file called `Hello.tt` and you wish to upgra
 
 4. Now you know what you did in v2, it's easy to do the same changes to your v3 file.
 - `Settings.ConnectionStringName = "Hello"` This is the same, so bring that in.
-- `Settings.ConnectionString` is mandatory in v3, so you need to provide the 'Hello' connection string from your app.config/web.config/appsettings.json file. This connection string is used by the generator to reverse engineer your database. It no longer opens reads your connection strings from *.config files.
+- `Settings.ConnectionString` is mandatory in v3, so you need to provide the 'Hello' connection string from your app.config/web.config/appsettings.json file. This connection string is used by the generator to reverse-engineer your database. It no longer obtains your connection strings from *.config files.
 
    For example:
 
    Settings.ConnectionString = "Data Source=(local);Initial Catalog=Hello;Integrated Security=True";
 
 - Most settings are similar (apart from filtering), so bring those in.
-- Filtering has been enhanced in v3. Gone are the days of a single do-it-all regex, you can now split them up into many smaller Regex's. You can have as many as you like, and mix and match them. In fact I have a separate document just for that [Filtering documentation](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Filtering).
+- Filtering has been enhanced in v3. Gone are the days of a single do-it-all regex, you can now split them up into much smaller regexes. You can have as many as you like, and mix and match them. In fact, I have a separate document just for that [Filtering documentation](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Filtering).
 
-   You can still have a single regex in v3, so it's easy enough to bring in your old single Regex's into v3.
+   You can still have a single regex in v3, so it's easy enough to bring in your old single Regex into v3.
 
    If you had `Settings.TableFilterInclude = new Regex(".*[Bb]illing.*");`, this would become `FilterSettings.TableFilters.Add(new RegexIncludeFilter(".*[Bb]illing.*"));`
