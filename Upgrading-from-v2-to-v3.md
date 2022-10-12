@@ -35,7 +35,7 @@ If you have an existing database v2 file called `Hello.tt` and you wish to upgra
 
    For example:
 
-   Settings.ConnectionString = "Data Source=(local);Initial Catalog=Hello;Integrated Security=True";
+   Settings.ConnectionString = "Data Source=(local);Initial Catalog=Hello;Integrated Security=True;Encrypt=false;TrustServerCertificate=true";
 
 - Most settings are similar (apart from filtering), so bring those in.
 - Filtering has been enhanced in v3. Gone are the days of a single do-it-all regex, you can now split them up into much smaller regexes. You can have as many as you like, and mix and match them. In fact, I have a separate document just for that [Filtering documentation](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Filtering).
