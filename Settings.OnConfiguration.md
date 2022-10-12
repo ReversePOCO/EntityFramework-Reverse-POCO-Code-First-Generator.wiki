@@ -17,11 +17,11 @@ or by manually choosing a connection string with:
 
 ```c#
 var optionsBuilder = new DbContextOptionsBuilder<MyDbContext>();
-optionsBuilder.UseSqlServer("Data Source=(local);Initial Catalog=Northwind;Integrated Security=True");
+optionsBuilder.UseSqlServer("Data Source=(local);Initial Catalog=Northwind;Integrated Security=True;Encrypt=false;TrustServerCertificate=true");
 var db = new MyDbContext(optionsBuilder.Options);
 ```
 
-or by passing in an IConfiguration via a constructor of the dbcontext:
+or by passing in an IConfiguration via a constructor of the DB context:
 
 ```c#
 private readonly IConfiguration _configuration;
@@ -72,7 +72,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 {
     if (!optionsBuilder.IsConfigured)
     {
-        optionsBuilder.UseSqlServer(@"Data Source=(local);Initial Catalog=Northwind;Integrated Security=True");
+        optionsBuilder.UseSqlServer(@"Data Source=(local);Initial Catalog=Northwind;Integrated Security=True;Encrypt=false;TrustServerCertificate=true");
     }
 }
 ```
@@ -80,7 +80,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 The above connection string is taken from your setting of Settings.ConnectionString.
 
 ### Settings.OnConfiguration = OnConfiguration.Omit
-This completely removes the `OnConfiguring` function altogether. This assumes IMyDbContext is dependency injected into your controllers / services / classes, and that you have setup your connection using:
+This completely removes the `OnConfiguring` function altogether. This assumes IMyDbContext is dependency injected into your controllers/services/classes, and that you have set up your connection using:
 ```c#
 services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(Configuration.GetConnectionString("MyDbContext")));
