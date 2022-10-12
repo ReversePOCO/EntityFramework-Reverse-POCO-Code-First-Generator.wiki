@@ -1,11 +1,11 @@
 You can specify the following:
-* Filter tables, columns, views, stored procedures, table valued functions and scalar valued functions to just the minimum set you require. This is key to having a fast EntityFramework.
+* Filter tables, columns, views, stored procedures, table-valued functions and scalar-valued functions to just the minimum set you require. This is key to having a fast EntityFramework.
 * Generate FakeDbContext for easy unit testing.
-* Rename tables, columns and stored procedures in your db context.
-* Generate separate files, or a single file.
+* Rename tables, columns and stored procedures in your DB context.
+* Generate separate files or a single file.
 * Generator type: Ef6, EfCore 2 to 6, or your own custom.
 * Create enumerations from database tables.
-* Which database you are reverse engineering: SqlServer, PostgreSQL, SqlCE...
+* Which database you are reverse engineering: SqlServer, PostgreSQL, or SqlCE...
 * Which name to give your DbContext class.
 * Which name to give your DbContext interface.
 * What namespace you would like to use.
@@ -16,11 +16,11 @@ You can specify the following:
 * Ability to perform column renaming.
 * Ability to perform stored procedure renaming.
 * Supports English Pluralisation and the ability to provide your own custom Pluralisation service.
-* Includes support for custom pluralisation dictionaries to override singular/pluralisation of words that are not support by the main pluralisation service.
+* Includes support for custom pluralisation dictionaries to override singular/pluralisation of words that are not supported by the main pluralisation service.
 * Which {{mustache}} templates to use: Ef6, EfCore2, EfCore3, EfCore5, FileBased (your own templates).
 * Ability to control exactly what is generated. Such as POCO classes, DbContext, DbContext interface, POCO Configuration/Mapping classes, Stored procedures and Enums. This is required for enterprise software where different parts of the configuration can exist in different folders or projects.
 * Ability to control usage of mapping tables.
-* Which connection string to use for reverse generator.
+* Which connection string to use for the generator.
 * Which connection string name to use from your app.config/web.config/appsettings.json.
 * Additional base interfaces for your DB context interface. E.g. IDisposable
 * Which base classes for the DB context. E.g. for ASP.NET Identity use `IdentityDbContext<ApplicationUser>`
@@ -30,16 +30,16 @@ You can specify the following:
 * Optionally use PascalCase. This will rename the tables & fields to use PascalCase. If not, then table & field names will be left alone.
 * Ability to make use of C# 6 property initialisers to set defaults.
 * Ability to mark all navigation properties as virtual or not, to support or disable EF Lazy Loading feature.
-* Optionally include comments. This will add the non PascalCased names of fields, primary keys and foreign keys as comments.
+* Optionally include comments. This will add the non-PascalCased names of fields, primary keys and foreign keys as comments.
 * Optionally include extended properties as comments. You can also specify if they should appear in a summary block above the field, or at the end of the field. An extended property is the description field in a SQL Server database.
 * Optionally include comments describing connection settings used to generate the files.
 * Ability to disable geography types. This turns off use of DbGeography and DbGeometry as OData doesn't support entities with geometry/geography types.
-* What the collection type for navigation properties. `List` (default), `ObservableCollection` for example.
-* What nullable shorthand you prefer.  T? or Nullable<T>
+* What collection type to use for navigation properties. `List` (default), `ObservableCollection` for example.
+* What nullable shorthand to use.  `T?` or `Nullable<T>`
 * Ability to specify a default IDbContextFactory<DbContextName> implementation for easy dependency injection.
 * Ability to include the flag "OPTION (QUERYTRACEON 9481)" for use with SQL Server 2014 (SQL Server 2014 had a fault with its new query plan optimisation).
 * Control the use of the [GeneratedCode] attribute.
-* Control use of private setters for computed columns.
+* Control the use of private setters for computed columns.
 * Ability to specify additional namespaces to include in the generated code.
 * Ability to suppress placing the generated code in a #region.
 * Ability to suppress the writing of a namespace.
