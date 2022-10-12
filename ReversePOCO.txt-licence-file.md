@@ -1,7 +1,8 @@
 The `ReversePOCO.txt` file is the licence file for the Reverse generator. You can open it with Notepad.
 
 Place this file in the root of your Documents folder: `%userprofile%\documents`
-If you have moved the default location of your documents folder, say to OneDrive, check the generated `<database>.cs` file directly under your `<database>.tt` file. That will show the exact folder to place your licence file.
+
+If you have moved the default location of your documents folder, say to OneDrive, please check the generated `<database>.cs` file directly under your `<database>.tt` file as that will show the exact folder to place your licence file.
 
 Name this file `ReversePOCO.txt`
 
