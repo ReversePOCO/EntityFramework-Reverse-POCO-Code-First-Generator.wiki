@@ -3,21 +3,18 @@ You can specify the following:
 * Generate FakeDbContext for easy unit testing.
 * Rename tables, columns and stored procedures in your DB context.
 * Generate separate files or a single file.
-* Generator type: Ef6, EfCore 2 to 6, or your own custom.
+* Generator type: Ef6, EfCore 2 to 6, or your own custom variation.
 * Create enumerations from database tables.
 * Which database you are reverse engineering: SqlServer, PostgreSQL, or SqlCE...
-* Which name to give your DbContext class.
-* Which name to give your DbContext interface.
+* Which name to give your DbContext class & interface.
 * What namespace you would like to use.
 * Supports multiple result sets from stored procedures.
 * Supports cross-database synonym tables.
 * Control if the schema name is prepended to the table name. This stops name conflicts if the same table name is used in different schemas
 * Ability to perform table renaming. Such as removing a prefix or certain characters from all the tables. Such as tblOrders to Orders, Shipments_AB to Shipments, etc.
-* Ability to perform column renaming.
-* Ability to perform stored procedure renaming.
 * Supports English Pluralisation and the ability to provide your own custom Pluralisation service.
 * Includes support for custom pluralisation dictionaries to override singular/pluralisation of words that are not supported by the main pluralisation service.
-* Which {{mustache}} templates to use: Ef6, EfCore2, EfCore3, EfCore5, FileBased (your own templates).
+* Which `{{mustache}}` templates to use: Ef6, EfCore2, EfCore3, EfCore5, EfCore6, or your own FileBased templates.
 * Ability to control exactly what is generated. Such as POCO classes, DbContext, DbContext interface, POCO Configuration/Mapping classes, Stored procedures and Enums. This is required for enterprise software where different parts of the configuration can exist in different folders or projects.
 * Ability to control usage of mapping tables.
 * Which connection string to use for the generator.
