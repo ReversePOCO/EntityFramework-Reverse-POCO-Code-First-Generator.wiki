@@ -1,5 +1,5 @@
 ## Download example
-Here is a small [EFCore7 console application](https://reversepocostorage.blob.core.windows.net/public-file-share/ConnectionStringDemo.zip) using `Settings.OnConfiguration = OnConfiguration.Configuration;` and loading its connection string from `appsettings.{environment}.json`
+Here is a small [EFCore7 console application](https://reversepocostorage.blob.core.windows.net/public-file-share/ConnectionStringDemo.zip) using `Settings.OnConfiguration = OnConfiguration.Configuration;` and loading its connection string from `appsettings.{environment}.json` during runtime.
 
 ## Intro
 This setting has no effect on EF 6. It is only used for EF Core.
