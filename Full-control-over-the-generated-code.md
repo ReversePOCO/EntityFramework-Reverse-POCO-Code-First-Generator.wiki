@@ -25,16 +25,17 @@ You can specify the following:
 * Customize the name of the configuration classes. "Configuration", "Mapping", "Map", etc. This is appended to the POCO class name to configure the mappings.
 * Ability to make classes partial.
 * Optionally use PascalCase. This will rename the tables & fields to use PascalCase. If not, then table & field names will be left alone.
-* Ability to make use of C# 6 property initialisers to set defaults.
+* Ability to use C# 6 property initialisers to set defaults.
 * Ability to mark all navigation properties as virtual or not, to support or disable EF Lazy Loading feature.
 * Optionally include comments. This will add the non-PascalCased names of fields, primary keys and foreign keys as comments.
 * Optionally include extended properties as comments. You can also specify if they should appear in a summary block above the field, or at the end of the field. An extended property is the description field in a SQL Server database.
 * Optionally include comments describing connection settings used to generate the files.
-* Ability to disable geography types. This turns off use of DbGeography and DbGeometry as OData doesn't support entities with geometry/geography types.
+* Optionally include field name constants in your POCO's that match your properties. [#741](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/741)
+* Ability to disable geography types. This turns off DbGeography and DbGeometry as OData doesn't support entities with geometry/geography types.
 * What collection type to use for navigation properties. `List` (default), `ObservableCollection` for example.
 * What nullable shorthand to use.  `T?` or `Nullable<T>`
 * Ability to specify a default IDbContextFactory<DbContextName> implementation for easy dependency injection.
-* Ability to include the flag "OPTION (QUERYTRACEON 9481)" for use with SQL Server 2014 (SQL Server 2014 had a fault with its new query plan optimisation).
+* Ability to include the flag "OPTION (QUERYTRACEON 9481)" for use with SQL Server 2014 (SQL Server 2014 had a faulty query plan optimisation).
 * Control the use of the [GeneratedCode] attribute.
 * Control the use of private setters for computed columns.
 * Ability to specify additional namespaces to include in the generated code.
