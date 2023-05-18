@@ -1,5 +1,7 @@
 ## EntityFramework Reverse POCO Code First Generator
 
+This generator creates code like an expert reverse-engineered your database and created the code for you. Perfectly.
+
 Reverse engineers an existing database and generates Entity Framework Code
 First Poco classes, Configuration mappings, Enumerations, DbContext, FakeDbContext (for easy unit testing) and calling Stored procedures and table-valued functions.
 
