@@ -9,12 +9,12 @@ First Poco classes, Configuration mappings, Enumerations, DbContext, FakeDbConte
 * Downloadable VSIX installer from the [visual studio gallery](https://marketplace.visualstudio.com/items?itemName=SimonHughes.EntityFrameworkReversePOCOGenerator).
 * Watch the v2 in-depth course at [pluralsight](https://app.pluralsight.com/library/courses/code-first-entity-framework-legacy-databases/table-of-contents) ![logo](http://www.simonhughes.co.uk/pluralsight-logo-tiny.png) I cover everything the v2 generator can do, and show you step-by-step how to reverse engineer your database properly.
 
-Please note, this is not the Microsoft reverse generator.
+Please note this is not the Microsoft reverse generator.
 This generator creates code as if you reverse-engineered a database and lovingly created the code by hand. 
 It also allows you to customise the generated code to your liking.
 
 ### Give a Star! :star:
-If you like or are using this project please give it a star. Thanks!
+If you like or are using this project, please give it a star. Thanks!
 
 ### Watch a short video clip (no audio)
 [![Watch the video](https://reversepocostorage.blob.core.windows.net/public-file-share/efcore-first-run.jpg)](https://reversepocostorage.blob.core.windows.net/public-file-share/efcore-first-run.mp4)
@@ -22,7 +22,7 @@ If you like or are using this project please give it a star. Thanks!
 ### To remove trial limitations, you will require a licence key
 Free to academics (you need a .edu or a .ac email address), not free for commercial use.
 
-Go to the [ReversePOCO](https://www.reversepoco.co.uk) website to obtain your licence key.
+Go to the [ReversePOCO](https://www.reversepoco.co.uk) website for your licence key.
 
 ### Upgrading v2 to v3
 Please read the [Upgrading documentation](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Upgrading-from-v2-to-v3)
@@ -59,7 +59,7 @@ If your database changes, re-save the `<database>.tt` file. That's it.
 
    Settings.ConnectionString = "Data Source=(local);Initial Catalog=Northwind;Integrated Security=True;Encrypt=false;TrustServerCertificate=true";
 * The `Settings.ConnectionString` string you use must have at least these privileges: `ddladmin`, `datareader` and `datawriter`. `ddladmin` is required for reading the default constraints.
-* In Visual Studio, right-click project and select "add - new item".
+* In Visual Studio, right-click the project and select "add - new item".
 * Select Online, and search for **reverse poco**.
 * Select **EntityFramework Reverse POCO Generator**.
 * Give the file a name, such as `Database.tt` and click Add.
@@ -81,7 +81,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){{#
 }{{#newline}}{{#newline}}
 ```
 
-`Settings.ConnectionStringName` Not used by the generator, but is placed into the generated DbContext constructor via a call to `Settings.DefaultConstructorArgument`.
+`Settings.ConnectionStringName` is Not used by the generator but is placed into the generated DbContext constructor via a call to `Settings.DefaultConstructorArgument`.
 
 ```c#
 public {{DbContextName}}(){{#newline}}
@@ -105,10 +105,10 @@ Have a read of [https://github.com/blog/1943-how-to-write-the-perfect-pull-reque
 
 My requirements are simple:
 
-1. Always keep the changes to a **minimum**, so I can see **exactly** what's changed in regard to the pull request. I.e. No whitespace tidy-up, etc.
+1. Always keep the changes to a **minimum**, so I can see **exactly** what's changed regarding the pull request. I.e. No whitespace tidy-up, etc.
 2. No tabs, only spaces (4).
 3. Edit the Generator C# project, as this is what is used to create the `EF.Reverse.POCO.v3.ttinclude` file. This repository includes the `BuildTT` project which creates the `EF.Reverse.POCO.v3.ttinclude` from the `Generator` C# project.
-4. Don't be tempted to do a few different enhancements in one pull request. Have **one** pull request for **one** bug fix / enhancement.
+4. Don't be tempted to do a few different enhancements in one pull request. Have **one** pull request for **one** bug fix/enhancement.
 
 Regards,
 Simon Hughes
