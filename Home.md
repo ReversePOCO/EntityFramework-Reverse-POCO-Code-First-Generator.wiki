@@ -107,7 +107,7 @@ My requirements are simple:
 
 1. Always keep the changes to a **minimum**, so I can see **exactly** what's changed regarding the pull request. I.e. No whitespace tidy-up, etc.
 2. No tabs, only spaces (4).
-3. Edit the Generator C# project, as this is what is used to create the `EF.Reverse.POCO.v3.ttinclude` file. This repository includes the `BuildTT` project which creates the `EF.Reverse.POCO.v3.ttinclude` from the `Generator` C# project.
+3. Edit the Generator C# project, as this is used to create the `EF.Reverse.POCO.v3.ttinclude` file. This repository includes the `BuildTT` project which creates the `EF.Reverse.POCO.v3.ttinclude` from the `Generator` C# project.
 4. Don't be tempted to do a few different enhancements in one pull request. Have **one** pull request for **one** bug fix/enhancement.
 
 Regards,
