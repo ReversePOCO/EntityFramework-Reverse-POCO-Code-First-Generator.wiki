@@ -35,6 +35,7 @@ Please read the [Upgrading documentation](https://github.com/sjh37/EntityFramewo
 
 * SQL Server
 * SQL Server Compact 3.5 and 4.0
+* SQLite
 * PostgreSQL
 * Coming soon: Oracle, MySQL
 
