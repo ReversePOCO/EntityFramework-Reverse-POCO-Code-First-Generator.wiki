@@ -1,3 +1,5 @@
+The generator is a T4 template that runs externally to your project and therefore cannot use any NuGet packages you have installed into your project. Therefore the SQLite3 provider has to be registered externally to your project.
+
 ## machine.config
 In both
  - `c:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config`
