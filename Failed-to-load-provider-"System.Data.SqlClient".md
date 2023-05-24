@@ -12,5 +12,4 @@ to
 _generationEnvironment = type.GetProperty("GenerationEnvironment");
 ```
 
-Failing that, open `c:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config`. It should contain an entry for "system.data.sqlclient".
-Open the Visual Studio Installer and try a repair.
+If you still get the error, open the Visual Studio Installer and perform a repair.
