@@ -1,7 +1,7 @@
-### Upgrading to Visual Studio 17.6 breaks the generator for `GeneratorType.Ef6`
+### Upgrading to Visual Studio 17.6 breaks the generator for `FileManagerType.VisualStudio`
 
 #### Quick fix
-If you are generating the files into a single .cs file (`Settings.GenerateSeparateFiles = false`) or your project .csproj is an SDK style, you can set `Settings.GeneratorType = GeneratorType.EfCore;` This bypasses the `EF6.Utility.CS.ttinclude` file management.
+If you are generating the files into a single .cs file (`Settings.GenerateSeparateFiles = false`) or your project .csproj is an SDK style, you can set `Settings.FileManagerType = FileManagerType.EfCore;` This bypasses the `EF6.Utility.CS.ttinclude` file management.
 
 #### Permanent fix
 Start Notepad in administrator mode, and open the file (substituting **Community** for **Professional** or **Enterprise** depending on your version):
