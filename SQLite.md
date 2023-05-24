@@ -1,4 +1,4 @@
-The generator is a T4 template that runs externally to your project and therefore cannot use any NuGet packages you have installed into your project. Therefore the SQLite3 provider has to be registered externally to your project.
+The generator is a T4 template that runs externally to your project and therefore cannot use any NuGet packages you have installed into your project. Therefore the SQLite provider has to be registered externally to your project.
 
 ## machine.config
 In both
