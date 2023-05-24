@@ -1,5 +1,7 @@
 ### Upgrading to Visual Studio 17.6 breaks the generator for `FileManagerType.VisualStudio`
 
+If you are experiencing this issue, please upvote this [Microsoft ticket](https://developercommunity.visualstudio.com/t/TextTransformationGenerationEnvironment/10369514)
+
 #### Quick fix
 If you are generating the files into a single .cs file (`Settings.GenerateSeparateFiles = false`) or your project .csproj is an SDK style, you can set `Settings.FileManagerType = FileManagerType.EfCore;` This bypasses the `EF6.Utility.CS.ttinclude` file management.
 
