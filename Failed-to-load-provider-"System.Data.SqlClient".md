@@ -18,7 +18,7 @@ _generationEnvironment = type.GetProperty("GenerationEnvironment", BindingFlags.
 to
 
 ```cs
-_generationEnvironment = type.GetProperty("GenerationEnvironment", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+_generationEnvironment = type.GetProperty("GenerationEnvironment");
 ```
 
 Save the `EF6.Utility.CS.ttinclude` file.
