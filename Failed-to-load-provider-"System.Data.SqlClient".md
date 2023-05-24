@@ -1,5 +1,9 @@
-### Upgrading to Visual Studio 17.6 breaks the generator
+### Upgrading to Visual Studio 17.6 breaks the generator for `GeneratorType.Ef6`
 
+**Quick fix**
+If you are generating the files into a single .cs file (`Settings.GenerateSeparateFiles = false`) or your project .csproj is an SDK style, you can set `Settings.GeneratorType = GeneratorType.EfCore;` This bypasses the `EF6.Utility.CS.ttinclude` file management.
+
+**Permanent fix**
 Start Notepad in administrator mode, and open the file (substituting **Community** for **Professional** or **Enterprise** depending on your version):
 `C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Entity Framework Tools\Templates\Includes\EF6.Utility.CS.ttinclude`
 
