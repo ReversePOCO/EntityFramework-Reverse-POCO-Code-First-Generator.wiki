@@ -20,3 +20,8 @@ _generationEnvironment = type.GetProperty("GenerationEnvironment", BindingFlags.
 ```
 
 Save the `EF6.Utility.CS.ttinclude` file.
+
+### Details of the issue
+The `Microsoft.VisualStudio.TextTemplating.dll` build supplied with Visual Studio 17.6.0 (in <Program Files>\Microsoft Visual Studio\2022\Community\Common7\IDE\PublicAssemblies) changes the visibility of the `TextTransformation.GenerationEnvironment `property from “protected” to “public”. This breaks the DynamicTextTransformation class in both EF6.Utility.CS.ttinclude and EF6.Utility.VB.ttinclude (both in <Program Files>\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Entity Framework Tools\Templates\Includes).
+
+The DynamicTextTransformation class attempts to access `TextTransformation.GenerationEnvironment` using reflection with the “Instance” and “NonPublic” binding flags. This fails now that TextTransformation.GenerationEnvironment is public, and DynamicTextTransformation throws a NullReferenceException error.
