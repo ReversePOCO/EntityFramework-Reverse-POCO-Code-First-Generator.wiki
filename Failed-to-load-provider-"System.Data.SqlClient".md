@@ -9,7 +9,7 @@ _generationEnvironment = type.GetProperty("GenerationEnvironment", BindingFlags.
 to
 
 ```cs
-_generationEnvironment = type.GetProperty("GenerationEnvironment");
+_generationEnvironment = type.GetProperty("GenerationEnvironment", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
 ```
 
 If you still get the error, open the Visual Studio Installer and perform a repair.
