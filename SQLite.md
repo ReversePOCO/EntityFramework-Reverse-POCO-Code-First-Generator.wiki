@@ -27,4 +27,4 @@ Save the `<database>.tt` and inspect the first line in the generated output. I h
 ```cs
 // C:\Windows\Microsoft.NET\Framework64\v4.0.30319\config\machine.config
 ```
-So that is the exact file the generator will use, and is the one that is required to have the above sqlite3 XML added.
+So that is the exact file the generator will use and is the one that is required to have the above XML added.
