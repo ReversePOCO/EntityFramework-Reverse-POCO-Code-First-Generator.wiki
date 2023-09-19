@@ -3,7 +3,7 @@ You can specify the following:
 * Generate FakeDbContext for easy unit testing.
 * Rename tables, columns and stored procedures in your DB context.
 * Generate separate files or a single file.
-* Generator type: Ef6, EfCore 2 to 6, or your own custom variation.
+* Generator type: Ef6 and EfCore 2-7, including your own custom variation.
 * Create enumerations from database tables.
 * Which database you are reverse engineering: SqlServer, PostgreSQL, or SqlCE...
 * Which name to give your DbContext class & interface.
