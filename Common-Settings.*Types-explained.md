@@ -1,9 +1,27 @@
+## Recommended settings for .Net Core 7
+```c#
+Settings.DatabaseType     = DatabaseType.SqlServer;
+Settings.TemplateType     = TemplateType.EfCore7;
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.UseMappingTables = false;
+Settings.FileManagerType  = FileManagerType.Custom;
+```
+
+## Recommended settings for .Net Core 6
+```c#
+Settings.DatabaseType     = DatabaseType.SqlServer;
+Settings.TemplateType     = TemplateType.EfCore6;
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.UseMappingTables = false;
+Settings.FileManagerType  = FileManagerType.Custom;
+```
+
 ## Recommended settings for .Net Core 5
 ```c#
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore5;
 Settings.GeneratorType    = GeneratorType.EfCore;
-Settings.UseMappingTables = false; // Next release 3.4+ will support efcore 5 mapping tables.
+Settings.UseMappingTables = false;
 Settings.FileManagerType  = FileManagerType.Custom;
 ```
 
