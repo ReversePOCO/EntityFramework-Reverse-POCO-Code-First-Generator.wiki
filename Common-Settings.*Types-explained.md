@@ -59,9 +59,10 @@ public enum DatabaseType
 {
     SqlServer,
     SqlCe,
+    SQLite,
     Plugin,     // See Settings.DatabaseReaderPlugin
+    PostgreSQL,
     MySql,      // Not yet implemented
-    PostgreSQL, // Not yet implemented
     Oracle      // Not yet implemented
 }
 ```
@@ -75,7 +76,15 @@ public enum TemplateType
     Ef6,
     EfCore2,
     EfCore3,
-    FileBased
+    EfCore5,
+    EfCore6,
+    EfCore7,
+    FileBasedEf6,
+    FileBasedCore2,
+    FileBasedCore3,
+    FileBasedCore5,
+    FileBasedCore6,
+    FileBasedCore7
 }
 ```
 It drives which mustache template class is created, and therefore what mustache templates text is used to generate the code. The `TemplateFactory.Create()` method is used to create the template.
@@ -90,10 +99,26 @@ public static class TemplateFactory
                 return new TemplateEf6();
 
             case TemplateType.EfCore2:
-            case TemplateType.EfCore3:
-                return new TemplateEfCore();
+                return new TemplateEfCore2();
 
-            case TemplateType.FileBased:
+            case TemplateType.EfCore3:
+                return new TemplateEfCore3();
+            
+            case TemplateType.EfCore5:
+                return new TemplateEfCore5();
+
+            case TemplateType.EfCore6:
+                return new TemplateEfCore6();
+
+            case TemplateType.EfCore7:
+                return new TemplateEfCore7();
+
+            case TemplateType.FileBasedEf6:
+            case TemplateType.FileBasedCore2:
+            case TemplateType.FileBasedCore3:
+            case TemplateType.FileBasedCore5:
+            case TemplateType.FileBasedCore6:
+            case TemplateType.FileBasedCore7:
                 return new TemplateFileBased();
 
             default:
@@ -101,6 +126,7 @@ public static class TemplateFactory
         }
     }
 }
+
 ```
 You could modify the mustache strings in `TemplateEf6`, or `TemplateEfCore`, however, these would be lost if you were to update the generator with a new version. You may be better off keeping your own mustache files in a folder within your project somewhere. In which case you can specify:
 ```c#
@@ -129,9 +155,19 @@ You can specify the file manager type here, which can be one of:
 ```c#
 public enum FileManagerType
 {
+    // Use this for .NET 4.x projects.
+    // It will make use of the `EF6.Utility.CS.ttinclude` to add/remove files to the Visual Studio project.
     VisualStudio,
+
+    // Use this for .NET Core projects.
+    // It will write the files directly.
+    // Visual Studio will automatically detect new files and include them in the project.
+    EfCore,
+    
+    [Obsolete("Please use FileManagerType.EfCore instead")]
     Custom,
-    Null
+    
+    Null // For testing only. Does nothing.
 }
 ```
 It drives which file manager is used to create the files.
