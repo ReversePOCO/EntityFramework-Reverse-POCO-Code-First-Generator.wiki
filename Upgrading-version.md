@@ -1,0 +1,1 @@
+Delete the old `EF.Reverse.POCO.ttinclude` file, and re-add the generator into the same folder, but using a different settings filename to the original, such as `x.tt`. Then delete `x.tt`
