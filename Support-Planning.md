@@ -4,7 +4,7 @@ View Microsoft's [EF Core releases and planning](https://learn.microsoft.com/en-
 
 | Release   | Microsoft supported until | Reverse POCO supported until | Highest supported version |
 |-----------|---------------------------|------------------------------|----------------------|
-| EF Core 8 | tba                       | tba                          | 3.9.0                |
+| EF Core 8 | November 10, 2026         | November 10, 2027            | 3.9.0                |
 | EF Core 7 | May 14, 2024              | May 14, 2025                 | 3.9.0                |
 | EF Core 6 | November 12, 2024         | November 12, 2025            | 3.9.0                |
 | EF Core 5 | May 10, 2022              | May 10, 2023                 | 3.8.4                |
