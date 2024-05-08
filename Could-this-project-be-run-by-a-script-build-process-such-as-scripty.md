@@ -1,7 +1,7 @@
 ## TLDR
 EF6 = No, EFCore = Yes (see warning below).
 
- - EF6 uses Visual Studio to add/remove files from the project and is hooked into it completely.
+ - EF6 uses Visual Studio to add/remove files from the project and is hooked into it completely. However, new style projects that use the SDK style `.csproj` format can use it.
  - .NET Core is different, you can generate the files and they get automatically picked up and included in the project.
 
 Once I’ve added the ability to reverse engineer Oracle, MySQL and PostgreSQL. I’ll add a command line version you can call. The only parameter would be the `<database>.tt` file as all the custom settings are already included in the `.tt`
