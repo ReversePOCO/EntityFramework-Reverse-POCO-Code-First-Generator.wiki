@@ -1,3 +1,14 @@
+## Enum
+
+```cs
+public enum OnConfiguration
+{
+    Configuration,
+    ConnectionString,
+    Omit
+}
+```
+
 ## Download example
 Here is a small [EFCore7 console application](https://reversepocostorage.blob.core.windows.net/public-file-share/ConnectionStringDemo.zip) using `Settings.OnConfiguration = OnConfiguration.Configuration;` and loading its connection string from `appsettings.{environment}.json` during runtime.
 
