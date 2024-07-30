@@ -1,3 +1,12 @@
+## Recommended settings for .Net Core 8
+```c#
+Settings.DatabaseType     = DatabaseType.SqlServer;
+Settings.TemplateType     = TemplateType.EfCore8;
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.UseMappingTables = false;
+Settings.FileManagerType  = FileManagerType.Custom;
+```
+
 ## Recommended settings for .Net Core 7
 ```c#
 Settings.DatabaseType     = DatabaseType.SqlServer;
@@ -13,33 +22,6 @@ Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore6;
 Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.UseMappingTables = false;
-Settings.FileManagerType  = FileManagerType.Custom;
-```
-
-## Recommended settings for .Net Core 5
-```c#
-Settings.DatabaseType     = DatabaseType.SqlServer;
-Settings.TemplateType     = TemplateType.EfCore5;
-Settings.GeneratorType    = GeneratorType.EfCore;
-Settings.UseMappingTables = false;
-Settings.FileManagerType  = FileManagerType.Custom;
-```
-
-## Recommended settings for .Net Core 3
-```c#
-Settings.DatabaseType     = DatabaseType.SqlServer;
-Settings.TemplateType     = TemplateType.EfCore3;
-Settings.GeneratorType    = GeneratorType.EfCore;
-Settings.UseMappingTables = false; // EFCore3 does not yet support mapping tables
-Settings.FileManagerType  = FileManagerType.Custom;
-```
-
-## Recommended settings for .Net Core 2
-```c#
-Settings.DatabaseType     = DatabaseType.SqlServer;
-Settings.TemplateType     = TemplateType.EfCore2;
-Settings.GeneratorType    = GeneratorType.EfCore;
-Settings.UseMappingTables = false; // EFCore2 will never support mapping tables
 Settings.FileManagerType  = FileManagerType.Custom;
 ```
 
@@ -74,17 +56,13 @@ You can specify the mustache template type to use here, which can be one of:
 public enum TemplateType
 {
     Ef6,
-    EfCore2,
-    EfCore3,
-    EfCore5,
     EfCore6,
     EfCore7,
+    EfCore8,
     FileBasedEf6,
-    FileBasedCore2,
-    FileBasedCore3,
-    FileBasedCore5,
     FileBasedCore6,
-    FileBasedCore7
+    FileBasedCore7,
+    FileBasedCore8
 }
 ```
 It drives which mustache template class is created, and therefore what mustache templates text is used to generate the code. The `TemplateFactory.Create()` method is used to create the template.
@@ -98,27 +76,19 @@ public static class TemplateFactory
             case TemplateType.Ef6:
                 return new TemplateEf6();
 
-            case TemplateType.EfCore2:
-                return new TemplateEfCore2();
-
-            case TemplateType.EfCore3:
-                return new TemplateEfCore3();
-            
-            case TemplateType.EfCore5:
-                return new TemplateEfCore5();
-
             case TemplateType.EfCore6:
                 return new TemplateEfCore6();
 
             case TemplateType.EfCore7:
                 return new TemplateEfCore7();
 
+            case TemplateType.EfCore8:
+                return new TemplateEfCore8();
+
             case TemplateType.FileBasedEf6:
-            case TemplateType.FileBasedCore2:
-            case TemplateType.FileBasedCore3:
-            case TemplateType.FileBasedCore5:
             case TemplateType.FileBasedCore6:
             case TemplateType.FileBasedCore7:
+            case TemplateType.FileBasedCore8:
                 return new TemplateFileBased();
 
             default:
