@@ -1,4 +1,5 @@
 # Still under development
+Please note that reverse engineering a MySQL database is still under development. However the notes below are accurate 👍 
 
 ## GAC Installation
 The generator is a T4 template that runs externally to your project and, therefore, cannot make use of any NuGet packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the MySQL `MySql.Data.dll` file needs to be installed into the GAC to make it accessible to the generator.
