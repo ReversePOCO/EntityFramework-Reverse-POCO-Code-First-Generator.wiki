@@ -1,4 +1,4 @@
-Choosing the right entity configuration for the columns is essential. Here I show you the source tables, and the EF Core 6 configuration and the generated SQL to determine the correct answer.
+Choosing the right entity configuration for the columns is essential. Here I show you the source tables, and the EF Core configuration and the generated SQL to determine the correct answer.
 
 ## Tables
 ```sql
