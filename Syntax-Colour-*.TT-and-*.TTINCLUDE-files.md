@@ -5,6 +5,12 @@ Two ways: Visual Studio options, or a ReSharper extension
 * Select - Tools - Options menu
 * Select Text Editor
 
+In VS2022
+
+<img width="743" height="434" alt="image" src="https://github.com/user-attachments/assets/99e66453-1aab-4d53-9ed7-0ce5e447f69d" />
+
+In VS2026
+
 <img width="630" height="510" alt="image" src="https://github.com/user-attachments/assets/9a367585-178d-4bcc-b51a-9d9363713321" />
 
 * Add `tt` and `ttinclude` as `Microsoft Visual C#` types
