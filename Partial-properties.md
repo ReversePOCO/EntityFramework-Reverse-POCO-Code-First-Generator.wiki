@@ -3,9 +3,13 @@ With C#13, you can now have partial properties, see [Microsoft documentation her
 In order for you to have partial properties, in your `<database.tt>` file, find the `Settings.UpdateColumn` delegate.
 There is an example of this commented out, but what you want to do is to add something like this:
 ```cs
-if (table.NameHumanCase.Equals("SomeTable", StringComparison.InvariantCultureIgnoreCase) &&
-    column.NameHumanCase.Equals("SomeColumn", StringComparison.InvariantCultureIgnoreCase))
-    column.IsPartial = true;
+Settings.UpdateColumn = delegate(Column column, Table table, List<EnumDefinition> enumDefinitions)
+{
+    ...
+    if (table.NameHumanCase.Equals("SomeTable", StringComparison.InvariantCultureIgnoreCase) &&
+        column.NameHumanCase.Equals("SomeColumn", StringComparison.InvariantCultureIgnoreCase))
+        column.IsPartial = true;
+    ...
 ```
 
 For the code below, I used
