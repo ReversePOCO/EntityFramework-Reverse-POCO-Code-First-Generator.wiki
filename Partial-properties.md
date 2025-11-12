@@ -44,3 +44,10 @@ public partial class AbOrderLinesAb
     }
 }
 ```
+
+If you have a lot of column names you would like to make partial, you can use an array like this:
+```cs
+var makePartial = new List<string> { "createdby", "createdon", "modifiedby", "modifiedon" };
+if (makePartial.Contains(column.NameHumanCase.ToLower()))
+    column.IsPartial = true;
+```
