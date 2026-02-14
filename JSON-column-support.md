@@ -1,7 +1,7 @@
 * For adding `[JsonPropertyName("your_name")]` attribute or other custom attributes, please look at [Extended Property Names Feature](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Extended-Property-Names-Feature)
 * Support for JSON columns is now supported.
   * By default, they map to a string, or
-  * you can specify what C# class they map to, see below
+  * you can specify what C# class they map to, see below 👇
 
 # JSON Column to POCO Class Mapping
 
