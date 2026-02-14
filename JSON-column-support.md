@@ -1,0 +1,1 @@
+You may want to look at [Extended Property Names Feature](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Extended-Property-Names-Feature)
