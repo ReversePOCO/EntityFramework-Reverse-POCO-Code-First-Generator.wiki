@@ -1,5 +1,3 @@
-### This will be released in v3.12.0
-
 This feature enhancement allows you to access database extended properties by their **name** in addition to their value. Previously, only the extended property value was available as a string in `column.ExtendedProperty`. Now you can access individual extended properties by name using the new `column.ExtendedProperties` dictionary.
 
 ## How to Use
