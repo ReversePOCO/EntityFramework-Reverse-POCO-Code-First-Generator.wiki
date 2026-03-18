@@ -9,23 +9,23 @@ SELECT TypeName, TypeId FROM EnumTest.DaysOfWeek;
 ```
 | TypeName | TypeId |
 |------------|-----|
-|Sun|	0|
-|Mon|	1|
+|Sun|    0|
+|Mon|    1|
 |Tue|2|
-|Wed	|3|
-|Thu	|4|
-|Fri	|6|
-|Sat	|7|
+|Wed    |3|
+|Thu    |4|
+|Fri    |6|
+|Sat    |7|
 
 ```sql
 SELECT enum_name, value FROM car_options;
 ```
-|enum_name|	value|
+|enum_name|    value|
 |------------|-----|
 |SunRoof|0x01|
-|Spoiler	|0x02|
-|FogLights	|0x04|
-|TintedWindows	|0x08|
+|Spoiler    |0x02|
+|FogLights    |0x04|
+|TintedWindows    |0x08|
 
 ### Using these settings in your `<database>.tt` file
 ```c#
@@ -46,6 +46,7 @@ Settings.Enumerations = new List<EnumerationSettings>
         NameField  = "enum_name",
         ValueField = "value"
     }
+};
 ```
 
 ### Code will be generated as:
@@ -69,6 +70,114 @@ public enum CarOptions
     TintedWindows = 0x08,
 }
 ```
+
+---
+
+### Adding `[Description]` attributes
+
+There are two ways to emit a `[Description("...")]` attribute on each enum member.
+
+#### Option A: Read the description from the database
+
+Add a description column to your table and set `DescriptionField` to its name. Members with a non-empty value in that column will have a `[Description]` attribute generated; members with a null or empty value will not.
+
+```sql
+SELECT TypeName, TypeId, Description FROM EnumTest.DaysOfWeek;
+```
+| TypeName | TypeId | Description |
+|----------|--------|-------------|
+| Sun | 0 | Sunday |
+| Mon | 1 | Monday |
+| Tue | 2 | Tuesday |
+| Wed | 3 | Wednesday |
+| Thu | 4 | Thursday |
+| Fri | 6 | Friday |
+| Sat | 7 | Saturday |
+
+```c#
+Settings.Enumerations = new List<EnumerationSettings>
+{
+    new EnumerationSettings
+    {
+        Name             = "DaysOfWeek",
+        Table            = "EnumTest.DaysOfWeek",
+        NameField        = "TypeName",
+        ValueField       = "TypeId",
+        DescriptionField = "Description"  // Column containing the description for each enum member
+    }
+};
+```
+
+Generated code:
+```c#
+using System.ComponentModel;
+
+public enum DaysOfWeek
+{
+    [Description("Sunday")]
+    Sun = 0,
+
+    [Description("Monday")]
+    Mon = 1,
+
+    [Description("Tuesday")]
+    Tue = 2,
+
+    [Description("Wednesday")]
+    Wed = 3,
+
+    [Description("Thursday")]
+    Thu = 4,
+
+    [Description("Friday")]
+    Fri = 6,
+
+    [Description("Saturday")]
+    Sat = 7,
+}
+```
+
+#### Option B: Generate the description from the enum member name
+
+If you don't have a description column, set `GenerateDescriptionFromName = true`. The generator will convert the PascalCase enum member name into human-readable text automatically.
+
+```c#
+Settings.Enumerations = new List<EnumerationSettings>
+{
+    new EnumerationSettings
+    {
+        Name                        = "CarOptions",
+        Table                       = "car_options",
+        NameField                   = "enum_name",
+        ValueField                  = "value",
+        GenerateDescriptionFromName = true  // Generates [Description] from the member name
+    }
+};
+```
+
+Generated code:
+```c#
+using System.ComponentModel;
+
+public enum CarOptions
+{
+    [Description("Sun roof")]
+    SunRoof       = 0x01,
+
+    [Description("Spoiler")]
+    Spoiler       = 0x02,
+
+    [Description("Fog lights")]
+    FogLights     = 0x04,
+
+    [Description("Tinted windows")]
+    TintedWindows = 0x08,
+}
+```
+
+Both options can be combined. If `DescriptionField` is set but a particular row has a null or empty value, and `GenerateDescriptionFromName` is also `true`, the generated name will be used as a fallback for that member.
+
+---
 
 ## 2. Programmatic way
 
