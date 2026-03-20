@@ -1,44 +1,137 @@
-You can specify the following:
-* Filter tables, columns, views, stored procedures, table-valued functions and scalar-valued functions to just the minimum set you require. This is key to having a fast EntityFramework.
-* Generate FakeDbContext for easy unit testing.
-* Rename tables, columns and stored procedures in your DB context.
-* Generate separate files or a single file.
-* Generator type: Ef6 and EfCore, including your own custom variation.
-* Create enumerations from database tables.
-* Which database you are reverse engineering: SQL Server, PostgreSQL, SQL CE 4 or SQLite.
-* Which name to give your DbContext class & interface.
-* What namespace you would like to use.
-* Supports multiple result sets from stored procedures.
-* Supports cross-database synonym tables.
-* Control if the schema name is prepended to the table name. This stops name conflicts if the same table name is used in different schemas
-* Ability to perform table renaming. Such as removing a prefix or certain characters from all the tables. Such as tblOrders to Orders, Shipments_AB to Shipments, etc.
-* Supports English Pluralisation and the ability to provide your own custom Pluralisation service.
-* Includes support for custom pluralisation dictionaries to override singular/pluralisation of words that are not supported by the main pluralisation service.
-* Which `{{mustache}}` templates to use: Ef6, EfCore2, EfCore3, EfCore5, EfCore6, or your own FileBased templates.
-* Ability to control exactly what is generated. Such as POCO classes, DbContext, DbContext interface, POCO Configuration/Mapping classes, Stored procedures and Enums. This is required for enterprise software where different parts of the configuration can exist in different folders or projects.
-* Ability to control usage of mapping tables.
-* Which connection string to use for the generator.
-* Which connection string name to use from your app.config/web.config/appsettings.json.
-* Additional base interfaces for your DB context interface. E.g. IDisposable
-* Which base classes for the DB context. E.g. for ASP.NET Identity use `IdentityDbContext<ApplicationUser>`
-* Ability to add a default (parameter-less) constructor to your DbContext.
-* Customize the name of the configuration classes. "Configuration", "Mapping", "Map", etc. This is appended to the POCO class name to configure the mappings.
-* Ability to make classes partial.
-* Optionally use PascalCase. This will rename the tables & fields to use PascalCase. If not, then table & field names will be left alone.
-* Ability to use C# 6 property initialisers to set defaults.
-* Ability to mark all navigation properties as virtual or not, to support or disable EF Lazy Loading feature.
-* Optionally include comments. This will add the non-PascalCased names of fields, primary keys and foreign keys as comments.
-* Optionally include extended properties as comments. You can also specify if they should appear in a summary block above the field, or at the end of the field. An extended property is the description field in a SQL Server database.
-* Optionally include comments describing connection settings used to generate the files.
-* Optionally include field name constants in your POCO's that match your properties. [#741](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/741)
-* Ability to disable geography types. This turns off DbGeography and DbGeometry as OData doesn't support entities with geometry/geography types.
-* What collection type to use for navigation properties. `List` (default), `ObservableCollection` for example.
-* What nullable shorthand to use.  `T?` or `Nullable<T>`
-* Ability to specify a default IDbContextFactory<DbContextName> implementation for easy dependency injection.
-* Ability to include the flag "OPTION (QUERYTRACEON 9481)" for use with SQL Server 2014 (SQL Server 2014 had a faulty query plan optimisation).
-* Control the use of the [GeneratedCode] attribute.
-* Control the use of private setters for computed columns.
-* Ability to specify additional namespaces to include in the generated code.
-* Ability to suppress placing the generated code in a #region.
-* Ability to suppress the writing of a namespace.
-* Ability to suppress the writing of #pragma.
+# Full Control Over the Generated Code
+
+The generator provides extensive customization through settings and callbacks. Here is a comprehensive list of what you can control.
+
+## Filtering
+- Filter tables, views, schemas, columns, stored procedures, and TVFs by regex or custom code
+- Include/exclude views, synonyms, stored procedures, table-valued functions, scalar-valued functions
+- See [Filtering](Filtering)
+
+## File Management
+- Generate all output in a single file or as separate files per class
+- Organize generated files into sub-folders (Entities, Configuration, Interface, etc.)
+- Append sub-folder name to namespace automatically
+- Generate for .NET Framework (VisualStudio file manager) or .NET Core (EfCore file manager)
+
+## Generated Artifacts
+- Control which elements are generated: POCO classes, DbContext, Interface, Configuration mappings, Enumerations
+- Generate `FakeDbContext` and `FakeDbSet` for unit testing
+- Add `IDbContextFactory<T>` implementation for dependency injection
+- See [FakeDbContext](FakeDbContext)
+
+## Naming and Renaming
+- Rename tables via `Settings.TableRename` callback
+- Rename columns via `Settings.UpdateColumn` callback
+- Rename stored procedures via `Settings.StoredProcedureRename` callback
+- Rename stored procedure return models via `Settings.StoredProcedureReturnModelRename` callback
+- Rename mapping table navigation properties via `Settings.MappingTableRename` callback
+- Rename foreign key navigation properties via `Settings.ForeignKeyName` callback
+- Append a suffix to all entity class names (`Settings.TableSuffix`)
+- Use PascalCase for tables and columns (`Settings.UsePascalCase`)
+- Use PascalCase for enum members (`Settings.UsePascalCaseForEnumMembers`)
+- English pluralisation with custom dictionary entries
+
+## Schema
+- Control schema name prepending to class names (`Settings.PrependSchemaName`)
+- Per-table schema prepending control via `Settings.PrependSchemaNameForTable` callback
+- Per-stored-procedure schema prepending via `Settings.PrependSchemaNameForStoredProcedure` callback
+- Specify a default schema (`Settings.DefaultSchema`)
+
+## DbContext
+- Specify the `DbContext` class name (`Settings.DbContextName`)
+- Specify the `DbContext` base class (`Settings.DbContextBaseClass`) — e.g., `IdentityDbContext<ApplicationUser>`
+- Specify the interface name and base interfaces (`Settings.DbContextInterfaceBaseClasses`)
+- Choose `OnConfiguring` behavior: embed connection string, use `IConfiguration`, or omit (`Settings.OnConfiguration`)
+- Add extra items to the `IDbContext` interface (`Settings.AdditionalContextInterfaceItems`)
+- Generate partial classes for `OnModelCreatingPartial` support (`Settings.DbContextClassModifiers`)
+- Generate parameterless constructor (EF 6) (`Settings.AddParameterlessConstructorToDbContext`)
+
+## POCO Classes
+- Choose class and property access modifiers (`Settings.EntityClassesModifiers`)
+- Make classes `partial` for extending in hand-written files
+- Specify base classes per table via `Settings.UpdateTable` callback
+- Add custom attributes to classes and columns
+- Use C# 6 property initialisers (`Settings.UsePropertyInitialisers`)
+- Add field name constants (`Settings.IncludeFieldNameConstants`)
+- Use nullable shorthand syntax (`Settings.NullableShortHand`)
+- Allow nullable strings / `#nullable enable` (`Settings.AllowNullStrings`)
+- Nullable reverse navigation properties (`Settings.NullableReverseNavigationProperties`)
+- Use private setters for computed columns (`Settings.UsePrivateSetterForComputedColumns`)
+- Order properties by ordinal or alphabetically (`Settings.OrderProperties`)
+- Append suffix to all entity class names (`Settings.TableSuffix`)
+- Partial properties (C# 13+) via `column.IsPartial = true`
+
+## Data Annotations
+- Add standard data annotations automatically (`Settings.UseDataAnnotations`)
+- Add custom column-level attributes via `Settings.UpdateColumn` or `column.Attributes`
+- Add annotations to reverse navigation properties (`Settings.AdditionalReverseNavigationsDataAnnotations`)
+- Add annotations to foreign key properties (`Settings.AdditionalForeignKeysDataAnnotations`)
+- See [Data Annotations](Data-Annotations)
+
+## Comments
+- Add comments with original DB names, PKs, FKs, and lengths (`Settings.IncludeComments`)
+- Add extended property comments (`Settings.IncludeExtendedPropertyComments`)
+- Use `/// <summary>` blocks or end-of-line comments
+
+## Navigation Properties
+- Mark as `virtual` for lazy loading (`Settings.UseLazyLoading`)
+- Configure collection interface and type (`Settings.CollectionInterfaceType`, `Settings.CollectionType`)
+- Control foreign key navigation property names (`Settings.ForeignKeyName`)
+- Filter or exclude foreign keys (`Settings.ForeignKeyFilterFunc`)
+- Add attributes to foreign key properties (`Settings.ForeignKeyAnnotationsProcessing`)
+- Add extra foreign key relationships not in the database (`Settings.AddExtraForeignKeys`)
+
+## Configuration / Mapping Classes
+- Choose configuration class name suffix (`Settings.ConfigurationClassName`)
+- Configure `HasDefaultValueSql` for columns with SQL defaults (`Settings.GenerateHasDefaultValueSql`)
+- Support RowVersion / timestamp columns automatically
+
+## Stored Procedures and Functions
+- Include/exclude stored procedures, TVFs, scalar functions
+- Override return types for stored procedures (`Settings.StoredProcedureReturnTypes`)
+- Handle stored procs with temp tables (`Settings.ReadStoredProcReturnObjectException`)
+- Modify return models after reading (`Settings.ReadStoredProcReturnObjectCompleted`)
+- Generate result sets as fields or properties (`Settings.UsePropertiesForStoredProcResultSets`)
+- Merge identical result sets (`Settings.MergeMultipleStoredProcModelsIfAllSame`)
+
+## Enumerations
+- Generate enums from database table data (`Settings.Enumerations`)
+- Programmatically add enums via `Settings.AddEnum` callback
+- Add `[Description]` attributes from a database column or auto-generated from name
+- Group multiple enums in one table using `GroupField`
+- Replace column types with enum types via `Settings.AddEnumDefinitions`
+- Customize enum and member attributes via `Settings.UpdateEnum`, `Settings.UpdateEnumMember`
+
+## JSON Columns
+- Map JSON database columns to specific C# POCO classes (`Settings.AddJsonColumnMappings`)
+- Support SQL Server `json` and PostgreSQL `json`/`jsonb`
+- Use `ExcludePropertyConfiguration = true` for `OwnsOne`/`OwnsMany` + `ToJson()` scenarios
+- See [JSON column support](JSON-column-support)
+
+## Views
+- Include database views (`FilterSettings.IncludeViews`)
+- Declare primary key columns for views via `Settings.ViewProcessing` callback
+- Add foreign keys between views and tables via `Settings.AddExtraForeignKeys`
+
+## Code Generation Output
+- Target EF Core 8, 9, 10, or EF 6
+- Choose file-based (Mustache) or built-in templates
+- Select C# output language
+- Suppress `#region`, `namespace`, `#pragma` directives
+- Add ReSharper disable comments (`Settings.UseResharper`)
+- Include `[GeneratedCode]` attribute (`Settings.IncludeCodeGeneratedAttribute`)
+- Additional namespaces, file header/footer text
+
+## Database-Specific Features
+- Spatial / geography types (`Settings.DisableGeographyTypes`) — see [Spatial Types](Spatial-Types)
+- HierarchyId — see [HierarchyId](HierarchyId)
+- RowVersion / timestamp concurrency tokens — see [RowVersion and TimeStamp Columns](RowVersion-and-TimeStamp-Columns)
+- HiLo sequences for identity columns (`Settings.HiLoSequences`)
+- SQL Server 2014 query trace flag (`Settings.IncludeQueryTraceOn9481Flag`)
+- Extended properties as comments or attributes (`column.ExtendedProperties`)
+
+## Multiple DbContexts
+- Generate many `DbContext` classes in a single pass from database-stored settings
+- Per-context table/column/schema filtering
+- Per-context templates
+- See [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go)
