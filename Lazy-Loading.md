@@ -1,43 +1,67 @@
-1.  In your `<database>.tt` file, set
-    ```c#
-    Settings.UseLazyLoading = true;
-    ```
+# Lazy Loading
 
-2. Make sure your connection string has `;MultipleActiveResultSets=True` in it.
+## Enable Lazy Loading
 
-## EF Core additional steps
-- Install NuGet package: `install-package Microsoft.EntityFrameworkCore.Proxies`
-- Include `UseLazyLoadingProxies();` in your database context. For example:
+In `Database.tt`:
+```csharp
+Settings.UseLazyLoading = true;
+```
 
-    ```c#
-    // Either in startup.cs
-    public void ConfigureServices(IServiceCollection services)
-    {
-        services.AddDbContext<ApplicationDbContext>(options => options
-            .UseSqlServer(Configuration.GetConnectionString("DefaultConnection"))
-            .UseLazyLoadingProxies());
+This marks all navigation properties as `virtual`, which is required for lazy loading.
 
-        ...
-    }
+## EF Core — Additional Setup
 
-    // Or in the database context
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            optionsBuilder.UseSqlServer(@"Data Source=(local);Initial Catalog=Demo;Integrated Security=True;MultipleActiveResultSets=True;Encrypt=false;TrustServerCertificate=true");
-            optionsBuilder.UseLazyLoadingProxies();
-        }
-    }
-    ```
+EF Core lazy loading requires the `Microsoft.EntityFrameworkCore.Proxies` package:
 
-## Creating a website?
-If you are creating a website then it's best not to use Lazy Loading as the database context is short-lived (typically less than a second), can add many round-trips to the database, and you tend to know up front what data you need for the view.
+```
+Install-Package Microsoft.EntityFrameworkCore.Proxies
+```
 
-Prefer to `.Include(p => p.Address)` your related entities to load them up front in a single database call.
+Then configure the `DbContext` to use lazy loading proxies:
 
-If you want to stay with lazy loading, that's completely fine, so long as you are aware of the extra round trips to the database. Further reading [here](https://wildermuth.com/2018/07/28/Avoid-Lazy-Loading-in-ASP-NET).
+**Via `Program.cs` / `Startup.cs` (recommended):**
+```csharp
+services.AddDbContext<MyDbContext>(options => options
+    .UseSqlServer(Configuration.GetConnectionString("DefaultConnection"))
+    .UseLazyLoadingProxies());
+```
 
-## Serializing your entities?
-Lazy loading and serialization don’t mix well, and if you aren’t careful you can end up querying for your entire database just because lazy loading is enabled.
-Further reading [here](https://docs.microsoft.com/en-us/ef/ef6/querying/related-data#turn-lazy-loading-off-for-serialization)
+**Via `OnConfiguring`:**
+```csharp
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+{
+    optionsBuilder
+        .UseSqlServer(@"...;MultipleActiveResultSets=True;...")
+        .UseLazyLoadingProxies();
+}
+```
+
+Also add `MultipleActiveResultSets=True` to the connection string.
+
+## EF 6
+
+Lazy loading is enabled by default when navigation properties are `virtual`. No additional packages are required. Add `MultipleActiveResultSets=True` to the connection string.
+
+## Warnings
+
+**Web applications:** Lazy loading is generally a poor choice for web APIs and MVC applications:
+- Request contexts are short-lived; lazy loading can cause many extra database round-trips.
+- Serialization of lazy-loaded entities can trigger queries that load the entire database.
+- Use eager loading (`.Include(p => p.Address)`) or explicit loading instead.
+
+**Serialization:** If you serialize entities with JSON (e.g., System.Text.Json, Newtonsoft.Json), lazy-loaded navigation properties will be queried during serialization. Use `[JsonIgnore]` or DTOs to avoid this.
+
+## Disabling Lazy Loading
+
+```csharp
+Settings.UseLazyLoading = false;
+```
+
+Navigation properties are not marked `virtual`. Use `.Include()` for eager loading:
+
+```csharp
+var orders = dbContext.Orders
+    .Include(o => o.Customer)
+    .Include(o => o.OrderItems)
+    .ToList();
+```
