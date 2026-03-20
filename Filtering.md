@@ -1,93 +1,147 @@
-This page applies to v3 only.
-Filtering has changed from the old single Regex you got in version 2.
-In Version 3, you have much more control, making it simpler to use.
+# Filtering
 
-## Multi context generation
-Multi-context generation does not use FilterSettings at all. Instead, filters are read from a set of database tables which are [documented here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go). 
+*Applies to v3 only.*
 
-For multi-context filtering (Settings.GenerateSingleDbContext = false), please stop reading this page and go here instead: [Generating multiple database contexts in a single go](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go)
+## Multi-Context Generation
 
-## Single context generation
-Gone are the days of a single do-it-all regex; you can now split them up into much smaller Regex.
-You can have as many as you like and mix and match them.
+Multi-context generation does not use `FilterSettings`. See [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go).
 
-You now supply your filters via the `FilterSettings` static class. Your settings are passed to the `SingleDbContextFilter` to do the actual filtering.
+## Single-Context Generation
 
-You can override any of the boolean flags in your <database>.tt file with any of the following. Below are the defaults:
-```c#
-FilterSettings.IncludeViews                = true;
-FilterSettings.IncludeSynonyms             = false;
-FilterSettings.IncludeStoredProcedures     = true;
-FilterSettings.IncludeTableValuedFunctions = false; // If true, for EF6 install the EntityFramework.CodeFirstStoreFunctions NuGet Package.
+Filtering for single-context generation is controlled by `FilterSettings` and the `SingleContextFilter` class.
+
+In your `Database.tt`, filtering is set up with:
+```csharp
+FilterSettings.Reset();
+FilterSettings.AddDefaults();
 ```
 
-### Schema filtering
-To include only the schemas 'dbo' and 'events'
-```c#
+Then customize as needed below those two lines.
+
+### What to Include
+
+```csharp
+FilterSettings.IncludeViews                 = true;   // Include database views
+FilterSettings.IncludeSynonyms              = false;  // Include database synonyms
+FilterSettings.IncludeStoredProcedures      = true;   // Include stored procedures
+FilterSettings.IncludeTableValuedFunctions  = false;  // Include table-valued functions (TVFs)
+                                                       // For EF6, install NuGet: EntityFramework.CodeFirstStoreFunctions
+FilterSettings.IncludeScalarValuedFunctions = false;  // Include scalar-valued functions
+```
+
+> **Note:** If `IncludeTableValuedFunctions` or `IncludeScalarValuedFunctions` is `true`, `IncludeStoredProcedures` is automatically set to `true`.
+
+### Schema Filtering
+
+Control which database schemas are included or excluded:
+
+```csharp
+// Include only the 'dbo' and 'events' schemas
 FilterSettings.SchemaFilters.Add(new RegexIncludeFilter("^dbo$|^events$"));
-```
-You can also edit the `SchemaFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
 
-### Table filtering
-To include all the customer tables, but not the customer billing tables
-```c#
-// This excludes all tables with 'billing' anywhere in the name
+// Exclude the 'Finance' schema
+FilterSettings.SchemaFilters.Add(new RegexExcludeFilter("[Ff]inance.*"));
+```
+
+### Table Filtering
+
+Control which tables (and views) are included or excluded:
+
+```csharp
+// Exclude tables with 'billing' anywhere in the name
 FilterSettings.TableFilters.Add(new RegexExcludeFilter(".*[Bb]illing.*"));
 
-// This includes any remaining tables with names beginning with 'customer'
+// Include only tables whose names begin with 'Customer'
 FilterSettings.TableFilters.Add(new RegexIncludeFilter("^[Cc]ustomer.*"));
 
-// To exclude all tables that contain '_FR_' or begin with 'data_'
+// Exclude tables matching multiple patterns
 FilterSettings.TableFilters.Add(new RegexExcludeFilter("(.*_FR_.*)|(^data_.*)"));
 
-// To pass in your custom Regex
-FilterSettings.TableFilters.Add(new RegexIncludeFilter(new Regex("^tableName1$|^tableName2$", RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(200))));
+// Pass in a custom compiled Regex with options
+FilterSettings.TableFilters.Add(new RegexIncludeFilter(
+    new Regex("^tableName1$|^tableName2$", RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(200))
+));
+
+// Exclude ASP.NET Identity tables (example from default Database.tt)
+FilterSettings.TableFilters.Add(new RegexExcludeFilter("AspNet.*"));
+FilterSettings.TableFilters.Add(new RegexExcludeFilter("__EFMigrationsHistory"));
 ```
 
-You can also edit the `TableFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
+### Column Filtering
 
-### Columns filtering
-To exclude any columns that begin with 'FK_'
-```c#
+Control which columns are included or excluded:
+
+```csharp
+// Exclude columns whose names begin with 'FK_'
 FilterSettings.ColumnFilters.Add(new RegexExcludeFilter("^FK_.*$"));
+
+// Exclude audit columns
+FilterSettings.ColumnFilters.Add(new RegexExcludeFilter("[Cc]reated[Aa]t.*"));
 ```
 
-You can also edit the `ColumnFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
+### Stored Procedure Filtering
 
-### Stored procedure filtering
-To include only the stored procedures that begin with 'Order'
-```c#
-FilterSettings.StoredProcedureFilters.Add(new RegexIncludeFilter("^Order.*$"));
+Control which stored procedures are included or excluded:
+
+```csharp
+// Include only stored procedures starting with 'Pricing'
+FilterSettings.StoredProcedureFilters.Add(new RegexIncludeFilter("Pricing.*"));
+
+// Exclude stored procedures with 'Calc' in the name
+FilterSettings.StoredProcedureFilters.Add(new RegexExcludeFilter("Calc"));
 ```
 
-You can also edit the `StoredProcedureFilter.IsExcluded()` and `HasNameFilter.IsExcluded()` functions to filter using a function instead of a regex.
+## Filter Ordering
 
-### Other customisations
-Table/column/etc. renaming and other useful customisations are done by editing the callback functions within your `<database>.tt` file.
+Filters run in the order they are added. You can chain include and exclude filters:
 
-### Using your functions to filter
-Create a new file called `Filters.ttinclude`. In that file, we will add an example table filter to filter out tables with 'order' in the name. Add the following code to that file (don't miss the + on line 1):
-```c#
+```csharp
+// First exclude billing tables, then include only customer tables from the remainder
+FilterSettings.TableFilters.Add(new RegexExcludeFilter(".*[Bb]illing.*"));
+FilterSettings.TableFilters.Add(new RegexIncludeFilter("^[Cc]ustomer.*"));
+```
+
+## Custom Function-Based Filters
+
+For more complex filtering logic, create a custom filter class. Add a `Filters.ttinclude` file alongside your `Database.tt`:
+
+```csharp
+// Filters.ttinclude
 <#+
 public class MyTableFilter : IFilterType<Table>
 {
     public bool IsExcluded(Table t)
     {
+        // Exclude any table whose name contains "order" (case-insensitive)
         return t.DbName.ToLowerInvariant().Contains("order");
     }
 }
 #>
 ```
 
-In your `<database>.tt` settings file, add line 2 so the top of your file looks like this:
-```c#
-<#@ include file="EF.Reverse.POCO.v3.ttinclude" #>
+Include it at the top of `Database.tt` (after the `EF.Reverse.POCO.v3.ttinclude` include):
+
+```
 <#@ include file="Filters.ttinclude" #>
 ```
 
-In your `<database>.tt` settings file, add a line below `FilterSettings.AddDefaults();`
-```c#
-    FilterSettings.TableFilters.Add(new MyTableFilter());
+Then register the filter:
+
+```csharp
+FilterSettings.TableFilters.Add(new MyTableFilter());
 ```
 
-Save your `<database>.tt` settings file.
+You can create custom filters for `Schema`, `Table`, `Column`, and `StoredProcedure` types.
+
+## Filter Types Reference
+
+| Class | Description |
+|---|---|
+| `RegexIncludeFilter` | Includes items whose name matches the regex |
+| `RegexExcludeFilter` | Excludes items whose name matches the regex |
+| `PeriodFilter` | Excludes items whose name contains a period (EF does not support these) |
+| `SchemaFilter` | Extend this class to add custom schema filtering logic |
+| `TableFilter` | Extend this class to add custom table filtering logic |
+| `ColumnFilter` | Extend this class to add custom column filtering logic |
+| `StoredProcedureFilter` | Extend this class to add custom stored procedure filtering logic |
+| `HasNameFilter` | Filters items based on a name list |
