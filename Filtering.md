@@ -1,5 +1,3 @@
-*Applies to v3 only.*
-
 ## Multi-Context Generation
 
 Multi-context generation does not use `FilterSettings`. See [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go).
