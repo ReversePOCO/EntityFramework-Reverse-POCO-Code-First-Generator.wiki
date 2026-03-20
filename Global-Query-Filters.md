@@ -1,30 +1,62 @@
-To add global query filters as suggested here [https://learn.microsoft.com/en-us/ef/core/querying/filter](https://learn.microsoft.com/en-us/ef/core/querying/filters)
+# Global Query Filters
 
-In your `<database>.tt` file, set
-```cs
+EF Core's [global query filters](https://learn.microsoft.com/en-us/ef/core/querying/filters) allow you to define query predicates that are automatically applied to all queries for an entity type. Common use cases include soft-deletes and multi-tenancy.
+
+## Setup
+
+Since the generated `DbContext` is sealed by default, you need to make it `partial` first.
+
+In `Database.tt`:
+```csharp
 Settings.DbContextClassModifiers = "public partial";
 ```
 
-Take a look at the generated DB context. You will see a call to `OnModelCreatingPartial`, which you can provide in a partial class and implement your query filters in.
+The generator then emits a call to `OnModelCreatingPartial` inside `OnModelCreating`:
 
-```cs
- protected override void OnModelCreating(ModelBuilder modelBuilder)
- {
-     base.OnModelCreating(modelBuilder);
-     ...
-     OnModelCreatingPartial(modelBuilder); // <<----------- new
- }
+```csharp
+// Generated code (do not edit)
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    base.OnModelCreating(modelBuilder);
+    // ... generated configuration ...
+    OnModelCreatingPartial(modelBuilder);
+}
+
+partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 ```
 
-For example, add a class that is a public partial of your own db context, and supply your own query filters inside the `OnModelCreatingPartial` function.
-```cs
-namespace V9EfrpgTest;
+## Implementing Filters
 
-public partial class V9EfrpgTestDbContext
+Create a new file (e.g., `MyDbContext.Filters.cs`) with your partial class implementation. This file is **not** overwritten by the generator.
+
+```csharp
+// MyDbContext.Filters.cs — hand-written, not generated
+namespace MyProject.Data;
+
+public partial class MyDbContext
 {
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Car>().HasQueryFilter(p => p.CarMake != string.Empty);
+        // Soft-delete filter: automatically exclude deleted records
+        modelBuilder.Entity<Order>().HasQueryFilter(p => !p.IsDeleted);
+
+        // Multi-tenant filter: only return records for the current tenant
+        modelBuilder.Entity<Customer>().HasQueryFilter(c => c.TenantId == _currentTenantId);
+
+        // Combine filters
+        modelBuilder.Entity<Product>().HasQueryFilter(p => p.IsActive && !p.IsDeleted);
     }
+
+    // Inject tenant context via constructor or property
+    private readonly int _currentTenantId;
 }
+```
+
+## Disabling Filters Per Query
+
+Global filters can be disabled for individual queries using `.IgnoreQueryFilters()`:
+
+```csharp
+// Include soft-deleted records for an admin view
+var allOrders = dbContext.Orders.IgnoreQueryFilters().ToList();
 ```
