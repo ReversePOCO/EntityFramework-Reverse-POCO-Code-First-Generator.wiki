@@ -1,5 +1,3 @@
-# Generating Multiple Database Contexts in a Single Go
-
 This enterprise feature reads filter and settings data from database tables and generates many `DbContext` classes in one pass. The database schema is read once; hundreds of contexts can be produced with separate namespaces and access rules.
 
 **Use case:** High-security microservice architectures where each API should only have access to the tables and columns it strictly needs.
