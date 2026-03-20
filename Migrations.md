@@ -1,5 +1,3 @@
-# Migrations
-
 The generator is designed to reverse-engineer an **existing** database. If you want to use EF migrations going forward after the initial reverse-engineering, this page explains the transition.
 
 ## EF Core — Converting to Migrations
