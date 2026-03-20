@@ -1,96 +1,87 @@
-This is activated if
-```c#
-Settings.TemplateType = TemplateType.FileBased;
+# Custom File-Based Templates
+
+File-based templates let you store your Mustache templates on disk and customize them independently of the generator version. This is useful when you want full control over the generated code and want changes to persist across generator upgrades.
+
+## Activation
+
+Set `TemplateType` to a `FileBased` variant matching your target EF version:
+
+```csharp
+Settings.TemplateType = TemplateType.FileBasedCore10; // EF Core 10
+Settings.TemplateType = TemplateType.FileBasedCore9;  // EF Core 9
+Settings.TemplateType = TemplateType.FileBasedCore8;  // EF Core 8
+Settings.TemplateType = TemplateType.FileBasedEf6;    // EF 6
 ```
 
-Using `Settings.TemplateType = TemplateType.FileBased` means that you want to use your own custom templates for file generation. Therefore you need to specify the folder where those templates exist.
-
-## Single context generation
-If you are using the single context generation (`Settings.GenerateSingleDbContext = true`), you can do that via:
-```c#
-Settings.TemplateFolder = "c:\\path_to_your_templates"; // Specify your path here
+Also set the `GeneratorType` to match:
+```csharp
+Settings.GeneratorType = GeneratorType.EfCore; // For EfCore 8/9/10
+Settings.GeneratorType = GeneratorType.Ef6;    // For EF 6
 ```
 
-If the path is relative to your project, you can use:
-```c#
+## Specifying the Template Folder
+
+```csharp
+// Absolute path
+Settings.TemplateFolder = @"c:\path_to_your_templates";
+
+// Relative to the .tt file (recommended)
 Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
 ```
 
-Settings.Root is set to the full path where your `<database.tt>` file exists.
+`Settings.Root` is the full directory path where your `Database.tt` file lives.
 
-## Templates
-The latest template files can be [found here](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/tree/master/_File%20based%20templates).
+## Template File Types
 
-## Multi-context generation
-If you are using the multi-context generation (`Settings.GenerateSingleDbContext = false`), then please
-[read this.](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Generating-multiple-database-contexts-in-a-single-go#custom-file-based-templates)
+The template folder contains two types of files:
 
-## Required template files
-The templates use a mixture of plain text files for a list of Usings to place at the top of the generated code, and a mustache template file. The {{Mustache}} template documentation is available at [github.com/jehugaleahsa/mustache-sharp](https://github.com/jehugaleahsa/mustache-sharp)
-
-Each template is passed in a data model to convert into code. This model is created by the `CodeGenerator` class which is then passed, along with the template text, to the mustache compiler to be transformed.
-
-Thanks to the awesome work by Travis Parks and Keith Williams for the Mustache# for .NET Core library which is available at [github.com/SunBrandingSolutions/mustache-sharp](https://github.com/SunBrandingSolutions/mustache-sharp)
-
-## Template types
-These fall into two types:
-
-* `txt` files - These contain the usings required for the template. Place each using namespace on a separate line, no `using` or semi-colon `;`. For example:
-    ```
-    System
-    System.Data
-    System.Linq
-    ```
-* `mustache` files - These contain the mustache template text used to convert the passed-in model into code.
-
-# Examples
-Not all examples are listed here, just a few of the smallest ones to give you an idea of what they look like.
-
-### Enums.mustache
+### `.txt` files — namespace usings
+One `using` namespace per line, without the `using` keyword or semicolons. Example contents of `Usings.txt`:
 ```
-{{#each EnumAttributes}}
-{{this}}{{#newline}}
-{{/each}}
-public enum {{EnumName}}{{#newline}}
-{{{#newline}}
-{{#each Items}}
-{{#each Attributes}}
-    {{this}}{{#newline}}
-{{/each}}
-    {{Key}} = {{Value}},{{#newline}}
-{{/each}}
-}{{#newline}}
+System
+System.Collections.Generic
+System.ComponentModel.DataAnnotations
+System.ComponentModel.DataAnnotations.Schema
 ```
 
-### StoredProcReturnModels.mustache
-```
-{{ResultClassModifiers}} class {{WriteStoredProcReturnModelName}}{{#newline}}
-{{{#newline}}
-{{#if SingleModel}}
-{{#each SingleModelReturnColumns}}
-    {{this}}{{#newline}}
-{{/each}}
-{{#else}}
-{{#each MultipleModelReturnColumns}}
-    public class ResultSetModel{{Model}}{{#newline}}
-    {{{#newline}}
-{{#each ReturnColumns}}
-        {{this}}{{#newline}}
-{{/each}}
-    }{{#newline}}
-    public List<ResultSetModel{{Model}}> ResultSet{{Model}};{{#newline}}
-{{/each}}
+### `.mustache` files — code templates
+Mustache templates that transform data model objects into generated C# code.
+
+**Mustache tips:**
+- Use `{{#newline}}` at line endings to control line breaks
+- Place `{{#if}}`/`{{/if}}` blocks at the start of a line to avoid extra whitespace
+- Use `{{#each}}`/`{{/each}}` to iterate over collections
+
+**Example — `Poco.mustache` snippet:**
+```mustache
+{{ClassComment}}
+{{#if HasAttributes}}
+{{Attributes}}
 {{/if}}
+{{ClassModifier}} class {{NameHumanCase}}{{BaseClasses}}{{#newline}}
+{{{#newline}}
+{{#each Columns}}
+    {{#if HasAttributes}}
+    {{Attributes}}
+    {{/if}}
+    {{PropertyModifier}} {{WrapIfNullable}} {{NameHumanCase}} { get; {{PrivateSetterForComputedColumns}}set; }{{PropertyInitialisers}}{{InlineComments}}{{#newline}}
+{{/each}}
 }{{#newline}}
 ```
 
-### Usings.mustache
-```
-{{#each this}}
-using {{this}};{{#newline}}
-{{/each}}
+## Getting the Latest Template Files
+
+The latest built-in template files are in the `_File based templates/` directory in the repository. Copy these to your template folder as a starting point, then customize as needed.
+
+## Multi-Context Support
+
+For multi-context generation with file-based templates, see [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go).
+
+You can also override the template folder per context:
+```sql
+UPDATE MultiContext.Context SET TemplatePath = 'C:\path\to\templates' WHERE [Name] = 'context_name'
 ```
 
-## Mustache tips
-* Don't forget to use `{{#newline}}` at the end of lines.
-* Put `{{#if}}`, `{{/if}}`, etc. at the start of a line, otherwise, you end up with extra spaces in the generated code.
+## Template Engine
+
+File-based templates use **Mustache#** (a .NET implementation of Mustache). For syntax reference, see the [Mustache documentation](https://mustache.github.io/mustache.5.html).
