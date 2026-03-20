@@ -1,5 +1,3 @@
-# Enum Generation from Table Data
-
 The generator can create C# enumerations by reading data from database tables. There are two approaches: manual configuration and the `AddEnum` callback.
 
 ## 1. Manual Configuration (Settings.Enumerations)
