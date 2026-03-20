@@ -1,5 +1,3 @@
-# Common Settings Types Explained
-
 For help on the various Types used in `Database.tt`, this page explains the available enumerations.
 
 ## Settings.DatabaseType
