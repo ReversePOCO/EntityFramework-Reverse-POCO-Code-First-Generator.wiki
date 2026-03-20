@@ -1,5 +1,3 @@
-# Filtering
-
 *Applies to v3 only.*
 
 ## Multi-Context Generation
