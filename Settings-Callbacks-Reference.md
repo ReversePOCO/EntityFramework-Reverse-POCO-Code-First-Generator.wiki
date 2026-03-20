@@ -1,5 +1,3 @@
-# Settings Callbacks Reference
-
 The generator exposes a rich set of callbacks (delegates) that let you hook into the generation pipeline. Set them in `Database.tt` to customize the generated output.
 
 ---
