@@ -1,5 +1,3 @@
-# Global Query Filters
-
 EF Core's [global query filters](https://learn.microsoft.com/en-us/ef/core/querying/filters) allow you to define query predicates that are automatically applied to all queries for an entity type. Common use cases include soft-deletes and multi-tenancy.
 
 ## Setup
