@@ -1,0 +1,961 @@
+This page documents all settings available in `Database.tt`. Settings are applied before the generator runs; save the file to trigger regeneration.
+
+All settings are members of the static `Settings` class. Unless noted otherwise, they apply to both EF 6 and EF Core.
+
+---
+
+## Core / Required Settings
+
+### Settings.DatabaseType
+**Type:** `DatabaseType` enum
+**Default:** `DatabaseType.SqlServer`
+
+Specifies the database provider used to read the schema. See [Common Settings Types Explained](Common-Settings-Types-explained) for all values.
+
+```csharp
+Settings.DatabaseType = DatabaseType.SqlServer;   // SQL Server
+Settings.DatabaseType = DatabaseType.PostgreSQL;  // PostgreSQL
+Settings.DatabaseType = DatabaseType.SQLite;      // SQLite
+Settings.DatabaseType = DatabaseType.SqlCe;       // SQL Server Compact
+Settings.DatabaseType = DatabaseType.Plugin;      // Custom plugin DLL
+```
+
+---
+
+### Settings.TemplateType
+**Type:** `TemplateType` enum
+**Default:** `TemplateType.EfCore10`
+
+Selects the code generation template. Must match the EF version you are targeting.
+
+```csharp
+Settings.TemplateType = TemplateType.EfCore10;       // EF Core 10 (latest)
+Settings.TemplateType = TemplateType.EfCore9;        // EF Core 9
+Settings.TemplateType = TemplateType.EfCore8;        // EF Core 8
+Settings.TemplateType = TemplateType.Ef6;            // Entity Framework 6
+Settings.TemplateType = TemplateType.FileBasedCore10; // Custom Mustache templates, EF Core 10
+```
+
+---
+
+### Settings.GeneratorType
+**Type:** `GeneratorType` enum
+**Default:** `GeneratorType.EfCore`
+
+Selects the generator implementation. Must be paired correctly with `TemplateType`.
+
+```csharp
+Settings.GeneratorType = GeneratorType.EfCore; // Use with EfCore8/9/10 templates
+Settings.GeneratorType = GeneratorType.Ef6;    // Use with Ef6 template
+Settings.GeneratorType = GeneratorType.Custom; // Edit GeneratorCustom class
+```
+
+---
+
+### Settings.ConnectionString
+**Type:** `string`
+**Default:** `""`
+**Required:** Yes
+
+The connection string used by the generator to read your database schema. This is also placed into the generated `DbContext` constructor when `OnConfiguration = ConnectionString`.
+
+```csharp
+Settings.ConnectionString = "Data Source=(local);Initial Catalog=MyDatabase;Integrated Security=True;Encrypt=false;TrustServerCertificate=true";
+```
+
+**Using an environment variable** (keeps credentials out of source control):
+```csharp
+Settings.ConnectionString = Environment.GetEnvironmentVariable("MY_DB_CONN", EnvironmentVariableTarget.User);
+```
+
+---
+
+### Settings.ConnectionStringName
+**Type:** `string`
+**Default:** `"MyDbContext"`
+
+The connection string key as it appears in `appsettings.json` / `app.config`. Used in the generated constructor. Not used by the generator itself.
+
+```csharp
+Settings.ConnectionStringName = "MyDbContext";
+```
+
+---
+
+### Settings.ConnectionStringActions
+**Type:** `string`
+**Default:** `""`
+**EF Core only**
+
+Additional method chain appended to the database provider setup in `OnConfiguring`. Use this to add retry logic, timeouts, etc.
+
+```csharp
+Settings.ConnectionStringActions = ".EnableRetryOnFailure(maxRetryCount: 10, maxRetryDelay: TimeSpan.FromSeconds(30), errorNumbersToAdd: null)";
+```
+
+---
+
+### Settings.FileManagerType
+**Type:** `FileManagerType` enum
+**Default:** `FileManagerType.EfCore`
+
+Controls how generated files are written. See [Common Settings Types Explained](Common-Settings-Types-explained).
+
+```csharp
+Settings.FileManagerType = FileManagerType.EfCore;      // .NET Core / .NET 5+ projects
+Settings.FileManagerType = FileManagerType.VisualStudio; // .NET Framework 4.x projects
+```
+
+---
+
+### Settings.DbContextName
+**Type:** `string`
+**Default:** `"MyDbContext"`
+
+The class name for the generated `DbContext`.
+
+```csharp
+Settings.DbContextName = "NorthwindDbContext";
+```
+
+---
+
+### Settings.Namespace
+**Type:** `string`
+**Default:** `typeof(Settings).Namespace`
+
+The namespace for all generated files. Defaults to the namespace of the project.
+
+```csharp
+Settings.Namespace = "MyCompany.MyProject.Data";
+```
+
+---
+
+### Settings.GenerateSeparateFiles
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, each POCO class, configuration mapping, etc. is generated in its own file. When `false`, all output is in a single `Database.cs` file.
+
+```csharp
+Settings.GenerateSeparateFiles = true;  // Separate files (recommended for larger projects)
+Settings.GenerateSeparateFiles = false; // Single file
+```
+
+---
+
+## Output File Organization
+
+### Settings.ContextFolder
+**Type:** `string`
+**Default:** `""`
+**Only used when:** `GenerateSeparateFiles = true` and `FileManagerType = EfCore`
+
+Sub-folder for the generated `DbContext` file.
+
+```csharp
+Settings.ContextFolder = @"Data";
+```
+
+---
+
+### Settings.InterfaceFolder
+**Type:** `string`
+**Default:** `""`
+
+Sub-folder for the generated interface file.
+
+```csharp
+Settings.InterfaceFolder = @"Data\Interface";
+```
+
+---
+
+### Settings.PocoFolder
+**Type:** `string`
+**Default:** `""`
+
+Sub-folder for the generated POCO entity classes.
+
+```csharp
+Settings.PocoFolder = @"Data\Entities";
+```
+
+---
+
+### Settings.PocoConfigurationFolder
+**Type:** `string`
+**Default:** `""`
+
+Sub-folder for the generated Fluent API configuration mapping classes.
+
+```csharp
+Settings.PocoConfigurationFolder = @"Data\Configuration";
+```
+
+---
+
+### Settings.UseFolderNameInNamespace
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, the sub-folder name is appended to the namespace of each generated file.
+
+```csharp
+Settings.UseFolderNameInNamespace = true;
+// PocoFolder = "Entities" => namespace MyProject.Entities
+// PocoConfigurationFolder = "Configuration" => namespace MyProject.Configuration
+```
+
+---
+
+## Elements to Generate
+
+### Settings.ElementsToGenerate
+**Type:** `Elements` flags enum
+**Default:** `Elements.Poco | Elements.Context | Elements.Interface | Elements.PocoConfiguration | Elements.Enum`
+
+Controls which code artifacts are generated. Can be combined with `|`.
+
+```csharp
+// Generate everything (default)
+Settings.ElementsToGenerate = Elements.Poco | Elements.Context | Elements.Interface | Elements.PocoConfiguration | Elements.Enum;
+
+// Generate only entity classes (for a dedicated Entities project)
+Settings.ElementsToGenerate = Elements.Poco;
+
+// Generate only context and interface (for a dedicated Data project)
+Settings.ElementsToGenerate = Elements.Context | Elements.Interface;
+
+// Generate only configuration mappings
+Settings.ElementsToGenerate = Elements.PocoConfiguration;
+```
+
+---
+
+## Cross-Namespace References
+
+Use these when splitting generated elements across multiple assemblies or projects. They add `using` statements; they do not move the files.
+
+### Settings.ContextNamespace
+### Settings.InterfaceNamespace
+### Settings.PocoNamespace
+### Settings.PocoConfigurationNamespace
+
+```csharp
+Settings.ContextNamespace           = "MyProject.Data";
+Settings.InterfaceNamespace         = "MyProject.Data";
+Settings.PocoNamespace              = "MyProject.Data.Entities";
+Settings.PocoConfigurationNamespace = "MyProject.Data.Configuration";
+```
+
+---
+
+## DbContext Settings
+
+### Settings.DbContextBaseClass
+**Type:** `string`
+**Default:** `"DbContext"`
+
+The base class for the generated `DbContext`.
+
+```csharp
+Settings.DbContextBaseClass = "DbContext";
+
+// ASP.NET Core Identity
+Settings.DbContextBaseClass = "IdentityDbContext<ApplicationUser>";
+
+// Custom base class
+Settings.DbContextBaseClass = "MyBaseDbContext";
+```
+
+---
+
+### Settings.DbContextInterfaceBaseClasses
+**Type:** `string`
+**Default:** `"IDisposable"`
+
+Base interfaces for the generated `IDbContext` interface.
+
+```csharp
+Settings.DbContextInterfaceBaseClasses = "IDisposable";
+Settings.DbContextInterfaceBaseClasses = "IDisposable, IMyBaseInterface";
+```
+
+---
+
+### Settings.OnConfiguration
+**Type:** `OnConfiguration` enum
+**Default:** `OnConfiguration.ConnectionString`
+**EF Core only**
+
+Controls the code generated inside `DbContext.OnConfiguring()`. See [Settings.OnConfiguration](Settings.OnConfiguration) for full details.
+
+```csharp
+Settings.OnConfiguration = OnConfiguration.ConnectionString; // Embed connection string
+Settings.OnConfiguration = OnConfiguration.Configuration;    // Use IConfiguration DI
+Settings.OnConfiguration = OnConfiguration.Omit;             // Remove OnConfiguring entirely
+```
+
+---
+
+### Settings.AddParameterlessConstructorToDbContext
+**Type:** `bool`
+**Default:** `true`
+**EF 6 only**
+
+When `true`, adds a parameterless constructor to the `DbContext` that passes the connection string name.
+
+---
+
+### Settings.AddIDbContextFactory
+**Type:** `bool`
+**Default:** `true`
+
+Adds a default `IDbContextFactory<DbContextName>` implementation for easy dependency injection.
+
+---
+
+### Settings.AddUnitTestingDbContext
+**Type:** `bool`
+**Default:** `true`
+
+Adds a `FakeDbContext` and `FakeDbSet` for unit testing. See [FakeDbContext](FakeDbContext).
+
+```csharp
+Settings.AddUnitTestingDbContext = true;
+```
+
+---
+
+### Settings.UseInheritedBaseInterfaceFunctions
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, the `IDbContext` interface functions come from `DbContextInterfaceBaseClasses` (not generated). When `false`, they are generated explicitly.
+
+---
+
+### Settings.AdditionalContextInterfaceItems
+**Type:** `List<string>`
+**Default:** empty
+
+Extra method signatures to add to the generated `IDbContext` interface.
+
+```csharp
+Settings.AdditionalContextInterfaceItems = new List<string>
+{
+    "void SetAutoDetectChangesEnabled(bool flag);",
+    "int ExecuteSqlCommand(string sql, params object[] parameters);"
+};
+```
+
+---
+
+### Settings.DbContextClassModifiers
+### Settings.DbContextInterfaceModifiers
+### Settings.EntityClassesModifiers
+### Settings.ConfigurationClassesModifiers
+### Settings.ResultClassModifiers
+**Type:** `string`
+**Default:** `"public"`
+
+Access modifiers for generated classes. Set to `"public partial"` to enable partial classes.
+
+```csharp
+Settings.DbContextClassModifiers    = "public partial"; // Enables OnModelCreatingPartial
+Settings.EntityClassesModifiers     = "public partial";
+Settings.ConfigurationClassesModifiers = "public partial";
+```
+
+---
+
+## POCO Class Settings
+
+### Settings.UsePascalCase
+**Type:** `bool`
+**Default:** `true`
+
+Renames generated C# class and property names to PascalCase. When `false`, names are used as-is from the database.
+
+```csharp
+Settings.UsePascalCase = true;  // "order_details" → "OrderDetails"
+Settings.UsePascalCase = false; // Names left unchanged
+```
+
+---
+
+### Settings.UsePascalCaseForEnumMembers
+**Type:** `bool`
+**Default:** `true`
+
+Renames generated enum member names to PascalCase.
+
+---
+
+### Settings.UseDataAnnotations
+**Type:** `bool`
+**Default:** `false`
+
+Adds Data Annotation attributes (`[Key]`, `[Required]`, `[MaxLength]`, `[StringLength]`, `[Display]`, etc.) to generated POCO classes.
+
+```csharp
+Settings.UseDataAnnotations = true;
+```
+
+Automatically adds:
+- `[Key, Column(Order = n)]` for primary key columns
+- `[Required]` or `[Required(AllowEmptyStrings = true)]` for non-nullable columns
+- `[MaxLength(n)]` and `[StringLength(n)]` for string columns with a max length
+- `[MaxLength]` for max-length string columns
+- `[Timestamp, ConcurrencyCheck]` for row version columns
+- `[Display(Name = "...")]` for all columns
+- `[Column(TypeName = "vector(n)")]` for SQL Server 2025 vector columns
+
+---
+
+### Settings.UsePropertyInitialisers
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, removes the POCO constructor and uses C# 6 property initialisers to set default values instead.
+
+```csharp
+Settings.UsePropertyInitialisers = false; // Use constructor to set defaults
+Settings.UsePropertyInitialisers = true;  // Use property initialisers: public string Name { get; set; } = "default";
+```
+
+---
+
+### Settings.UseLazyLoading
+**Type:** `bool`
+**Default:** `false`
+
+Marks all navigation properties as `virtual` to support EF lazy loading. See [Lazy Loading](Lazy-Loading) for full setup instructions.
+
+```csharp
+Settings.UseLazyLoading = false; // Recommended for web APIs
+Settings.UseLazyLoading = true;  // Enable lazy loading (requires additional setup for EF Core)
+```
+
+---
+
+### Settings.IncludeComments
+**Type:** `CommentsStyle` enum
+**Default:** `CommentsStyle.AtEndOfField`
+
+Controls whether non-PascalCase names, PK/FK info, and lengths are added as comments.
+
+```csharp
+Settings.IncludeComments = CommentsStyle.None;           // No comments
+Settings.IncludeComments = CommentsStyle.AtEndOfField;   // // comment at end of line
+Settings.IncludeComments = CommentsStyle.InSummaryBlock; // /// <summary> blocks
+```
+
+---
+
+### Settings.IncludeExtendedPropertyComments
+**Type:** `CommentsStyle` enum
+**Default:** `CommentsStyle.InSummaryBlock`
+
+Controls whether SQL Server extended property values are added as comments to POCO properties.
+
+```csharp
+Settings.IncludeExtendedPropertyComments = CommentsStyle.InSummaryBlock;
+```
+
+---
+
+### Settings.CollectionInterfaceType
+**Type:** `string`
+**Default:** `"ICollection"`
+
+The interface type used to declare navigation collection properties.
+
+```csharp
+Settings.CollectionInterfaceType = "ICollection";
+Settings.CollectionInterfaceType = "IList";
+Settings.CollectionInterfaceType = "System.Collections.Generic.List";
+```
+
+---
+
+### Settings.CollectionType
+**Type:** `string`
+**Default:** `"List"`
+
+The concrete type used to instantiate navigation collections.
+
+```csharp
+Settings.CollectionType = "List";
+Settings.CollectionType = "ObservableCollection"; // Add "System.Collections.ObjectModel" to AdditionalNamespaces
+Settings.CollectionType = "HashSet";
+```
+
+---
+
+### Settings.NullableShortHand
+**Type:** `bool`
+**Default:** `true`
+
+Controls nullable type syntax.
+
+```csharp
+Settings.NullableShortHand = true;  // int?     (shorthand)
+Settings.NullableShortHand = false; // Nullable<int> (longhand)
+```
+
+---
+
+### Settings.UsePrivateSetterForComputedColumns
+**Type:** `bool`
+**Default:** `true`
+
+When `true`, computed columns use `private set;` instead of `set;`.
+
+```csharp
+Settings.UsePrivateSetterForComputedColumns = true;
+// Generates: public string FullName { get; private set; }
+```
+
+---
+
+### Settings.IncludeFieldNameConstants
+**Type:** `bool`
+**Default:** `false`
+
+Adds `public const string {Name}Field = "{Name}";` constants to each POCO class, avoiding magic strings.
+
+```csharp
+Settings.IncludeFieldNameConstants = true;
+// Generates: public const string FirstNameField = "FirstName";
+```
+
+---
+
+### Settings.IncludeColumnsWithDefaults
+**Type:** `bool`
+**Default:** `true`
+
+When `true`, sets property default values in the constructor to match database column defaults.
+
+---
+
+### Settings.AllowNullStrings
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, string properties can be nullable (`string?`) and `#nullable enable` is added to the top of each file.
+
+```csharp
+Settings.AllowNullStrings = true;  // string? nullable strings
+Settings.AllowNullStrings = false; // string non-nullable strings (default)
+```
+
+---
+
+### Settings.NullableReverseNavigationProperties
+**Type:** `bool`
+**Default:** `true`
+
+When `true`, reverse navigation properties for one-to-one relationships are nullable (`MyEntity?`), reflecting that the child may not exist.
+
+```csharp
+Settings.NullableReverseNavigationProperties = true;
+// Generates: public virtual ChildEntity? Child { get; set; }
+```
+
+---
+
+### Settings.OrderProperties
+**Type:** `OrderProperties` enum
+**Default:** `OrderProperties.Ordinal`
+
+Controls the order properties appear within generated POCO classes.
+
+```csharp
+Settings.OrderProperties = OrderProperties.Ordinal;      // Database column order
+Settings.OrderProperties = OrderProperties.Alphabetical; // A-Z order
+```
+
+---
+
+### Settings.TableSuffix
+**Type:** `string`
+**Default:** `null`
+
+Appends a suffix to all generated entity class names.
+
+```csharp
+Settings.TableSuffix = "Dto";    // Order → OrderDto
+Settings.TableSuffix = "Entity"; // Order → OrderEntity
+Settings.TableSuffix = null;     // No suffix (default)
+```
+
+---
+
+### Settings.TrimCharFields
+**Type:** `bool`
+**Default:** `false`
+**EF Core only**
+
+When `true`, adds `.TrimEnd()` to `char` fields when they are read from the database.
+
+```csharp
+Settings.TrimCharFields = true;
+```
+
+---
+
+## Schema Settings
+
+### Settings.PrependSchemaName
+**Type:** `bool`
+**Default:** `true`
+
+Controls whether the schema name is prepended to generated class names for non-default schemas.
+
+```csharp
+Settings.PrependSchemaName = true;
+// dbo.Orders      → Orders
+// billing.Orders  → Billing_Orders
+
+Settings.PrependSchemaName = false;
+// dbo.Orders      → Orders
+// billing.Orders  → Orders (potential name conflict!)
+```
+
+---
+
+## Configuration Class Settings
+
+### Settings.ConfigurationClassName
+**Type:** `string`
+**Default:** `"Configuration"`
+
+The suffix appended to each POCO class name to create the Fluent API configuration class name.
+
+```csharp
+Settings.ConfigurationClassName = "Configuration"; // OrderConfiguration
+Settings.ConfigurationClassName = "Mapping";       // OrderMapping
+Settings.ConfigurationClassName = "Map";           // OrderMap
+```
+
+---
+
+## Stored Procedure Settings
+
+### Settings.UsePropertiesForStoredProcResultSets
+**Type:** `bool`
+**Default:** `false`
+
+Controls whether stored procedure result set collections are generated as fields or properties.
+
+```csharp
+Settings.UsePropertiesForStoredProcResultSets = false; // public List<ResultSet1> ResultSet1;
+Settings.UsePropertiesForStoredProcResultSets = true;  // public List<ResultSet1> ResultSet1 { get; set; }
+```
+
+---
+
+### Settings.MergeMultipleStoredProcModelsIfAllSame
+**Type:** `bool`
+**Default:** `true`
+
+Some stored procedures are reported as having multiple result sets when they actually return one. When `true`, identical result sets are merged into one.
+
+---
+
+### Settings.StoredProcedureReturnTypes
+**Type:** `Dictionary<string, string>`
+
+Override the generated return type for stored procedures that return entities.
+
+```csharp
+// "SalesByYear" stored proc → return SummaryOfSalesByYear entity instead of a generated model
+Settings.StoredProcedureReturnTypes.Add("SalesByYear", "SummaryOfSalesByYear");
+```
+
+---
+
+## Code Formatting / Suppression
+
+### Settings.UseRegions
+**Type:** `bool`
+**Default:** `true`
+
+When `false`, suppresses `#region` / `#endregion` blocks.
+
+---
+
+### Settings.UseNamespace
+**Type:** `bool`
+**Default:** `true`
+
+When `false`, suppresses the `namespace` declaration.
+
+---
+
+### Settings.UsePragma
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, adds `#pragma warning disable` directives.
+
+---
+
+### Settings.UseResharper
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, adds ReSharper `// ReSharper disable` comments to suppress inspection warnings.
+
+---
+
+### Settings.ShowLicenseInfo
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, adds the generator licence info as a comment at the top of each file.
+
+---
+
+### Settings.IncludeConnectionSettingComments
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, adds a comment describing the connection settings used to generate the file.
+
+---
+
+### Settings.IncludeCodeGeneratedAttribute
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, adds `[GeneratedCode("EntityFramework Reverse POCO Generator", "version")]` to generated classes.
+
+---
+
+### Settings.IncludeGeneratorVersionInCode
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, includes the generator version number in the generated code. Requires `ShowLicenseInfo = true`.
+
+---
+
+### Settings.GenerateHasDefaultValueSql
+**Type:** `bool`
+**Default:** `false`
+**EF Core only**
+
+When `true`, emits `.HasDefaultValueSql("...")` in the entity configuration for columns with a SQL default value. This makes defaults queryable via EF model reflection.
+
+```csharp
+Settings.GenerateHasDefaultValueSql = true;
+// Generates: builder.Property(x => x.CreatedAt).HasDefaultValueSql("getutcdate()");
+```
+
+---
+
+## Additional Content
+
+### Settings.AdditionalNamespaces
+**Type:** `List<string>`
+
+Extra `using` namespaces added to all generated files.
+
+```csharp
+Settings.AdditionalNamespaces = new List<string>
+{
+    "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+    "System.ComponentModel.DataAnnotations"
+};
+```
+
+---
+
+### Settings.AdditionalFileHeaderText
+**Type:** `List<string>`
+
+Lines added verbatim near the top of each generated file, below the auto-generated comment.
+
+```csharp
+Settings.AdditionalFileHeaderText = new List<string>
+{
+    "#nullable enable",
+    "// Generated by MyTeam generator"
+};
+```
+
+---
+
+### Settings.AdditionalFileFooterText
+**Type:** `List<string>`
+
+Lines added verbatim at the bottom of each generated file, above the closing `// </auto-generated>` comment.
+
+---
+
+### Settings.AdditionalReverseNavigationsDataAnnotations
+**Type:** `string[]`
+
+Data annotation attribute names (without brackets) applied to all reverse navigation properties. Useful for JSON serialization exclusion.
+
+```csharp
+Settings.AdditionalReverseNavigationsDataAnnotations = new string[]
+{
+    "JsonIgnore"  // Also add "Newtonsoft.Json" to AdditionalNamespaces
+};
+```
+
+---
+
+### Settings.AdditionalForeignKeysDataAnnotations
+**Type:** `string[]`
+
+Data annotation attribute names applied to all foreign key properties.
+
+```csharp
+Settings.AdditionalForeignKeysDataAnnotations = new string[]
+{
+    "JsonIgnore"
+};
+```
+
+---
+
+## Performance
+
+### Settings.CommandTimeout
+**Type:** `int`
+**Default:** `600`
+
+SQL command timeout in seconds. Set to `0` to wait indefinitely. Some databases can be slow when retrieving schema information.
+
+```csharp
+Settings.CommandTimeout = 600;  // 10 minutes (default)
+Settings.CommandTimeout = 0;    // No timeout
+```
+
+---
+
+## Geography / Spatial Types
+
+### Settings.DisableGeographyTypes
+**Type:** `bool`
+**Default:** `false`
+
+Disables generation of spatial types (`geography`, `geometry`). Required for OData compatibility.
+
+```csharp
+Settings.DisableGeographyTypes = true;  // Disable (e.g., for OData)
+Settings.DisableGeographyTypes = false; // Enable (default)
+```
+
+See [Spatial Types](Spatial-Types) for setup.
+
+---
+
+## SQL Server-Specific
+
+### Settings.IncludeQueryTraceOn9481Flag
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, adds `OPTION (QUERYTRACEON 9481)` to schema queries. Use this if SQL Server 2014 appears to freeze or take a very long time when the `.tt` file is saved. Requires elevated database privileges.
+
+---
+
+## Plugin / Custom Reader
+
+### Settings.DatabaseReaderPlugin
+**Type:** `string`
+**Default:** `""`
+
+Specifies a custom DLL to use as the database schema reader (for `DatabaseType.Plugin`).
+
+```csharp
+Settings.DatabaseType         = DatabaseType.Plugin;
+Settings.DatabaseReaderPlugin = @"c:\Path\YourDatabaseReader.dll,Full.Name.Of.Class.Including.Namespace";
+```
+
+---
+
+## Multi-Context Generation
+
+### Settings.GenerateSingleDbContext
+**Type:** `bool`
+**Default:** `true`
+
+When `false`, enables multi-context generation mode. See [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go).
+
+---
+
+### Settings.MultiContextSettingsConnectionString
+**Type:** `string`
+**Default:** `""`
+
+Connection string to the database containing the multi-context settings tables. Leave empty to use the same database as `ConnectionString`.
+
+---
+
+## HiLo Sequences
+
+### Settings.HiLoSequences
+**Type:** `List<HiLoSequence>`
+
+Configures HiLo sequence-based identity generation for specific tables/columns instead of the default identity column.
+
+```csharp
+Settings.HiLoSequences = new List<HiLoSequence>
+{
+    new HiLoSequence
+    {
+        Schema         = "dbo",
+        Table          = "Employees",      // Use * to match all tables in the schema
+        SequenceName   = "EmployeeSequence",
+        SequenceSchema = "dbo"
+    }
+};
+```
+
+---
+
+## Enumerations
+
+### Settings.Enumerations
+**Type:** `List<EnumerationSettings>`
+
+Defines database tables that should be read and converted into C# enumerations. See [Enum Generation from Table Data](Enum-Generation-from-Table-Data) for full details.
+
+---
+
+## Foreign Key Naming Strategy
+
+### Settings.ForeignKeyNamingStrategy
+**Type:** `ForeignKeyNamingStrategy` enum
+**Default:** `ForeignKeyNamingStrategy.Current`
+
+Controls how foreign key navigation property names are generated.
+
+```csharp
+Settings.ForeignKeyNamingStrategy = ForeignKeyNamingStrategy.Current; // Current behavior
+Settings.ForeignKeyNamingStrategy = ForeignKeyNamingStrategy.Legacy;  // Previous behavior (use if upgrading)
+```
+
+---
+
+## Mapping Tables (EF 6 only)
+
+### Settings.UseMappingTables
+**Type:** `bool`
+**Default:** `false`
+
+**EF 6 only.** When `true`, many-to-many mapping tables are not generated as POCOs; instead, EF generates them implicitly via `HasMany(...).WithMany(...)`. Must be `false` for EF Core.
+
+```csharp
+Settings.UseMappingTables = true;  // EF 6 only
+Settings.UseMappingTables = false; // Required for EF Core
+```
