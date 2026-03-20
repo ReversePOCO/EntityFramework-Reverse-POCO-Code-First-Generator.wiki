@@ -1,5 +1,3 @@
-# Lazy Loading
-
 ## Enable Lazy Loading
 
 In `Database.tt`:
