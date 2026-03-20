@@ -1,5 +1,3 @@
-# Custom File-Based Templates
-
 File-based templates let you store your Mustache templates on disk and customize them independently of the generator version. This is useful when you want full control over the generated code and want changes to persist across generator upgrades.
 
 ## Activation
