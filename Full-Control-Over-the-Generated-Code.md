@@ -1,5 +1,3 @@
-# Full Control Over the Generated Code
-
 The generator provides extensive customization through settings and callbacks. Here is a comprehensive list of what you can control.
 
 ## Filtering
