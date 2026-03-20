@@ -1,5 +1,3 @@
-# Data Annotations
-
 ## Automatic Data Annotations
 
 Set `Settings.UseDataAnnotations = true` in `Database.tt` to automatically add standard data annotation attributes to generated POCO properties:
