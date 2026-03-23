@@ -1,4 +1,4 @@
-# Owned Entities
+_Available in versions greater than 3.12.0_
 
 This feature lets you group database columns that share a common prefix into an EF Core **owned entity**. Instead of generating individual flat properties for each column, the generator produces a single strongly-typed property together with a `builder.OwnsOne(...)` configuration block that correctly maps each column, and also generates the owned entity class itself.
 
