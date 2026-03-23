@@ -58,7 +58,6 @@ Settings.OwnedEntityFolder = @"Data\Owned"; // defaults to Settings.PocoFolder
 | `ColumnPrefix` | `string` | Yes | DB column name prefix. All columns whose `DbName` starts with this value are grouped. |
 | `PropertyName` | `string` | Yes | The property name generated on the owning POCO (e.g. `"BillingAddress"`). |
 | `PropertyType` | `string` | Yes | The C# type name of the owned entity class (e.g. `"Address"`). |
-| `AdditionalNamespace` | `string` | No | Semicolon-separated namespaces to `using`-import in the generated POCO and configuration files for this table. Only needed when the owned entity class lives in a non-default namespace. |
 
 ### Related settings
 
