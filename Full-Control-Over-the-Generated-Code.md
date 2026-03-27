@@ -1,4 +1,4 @@
-The generator provides extensive customization through settings and callbacks. Here is a comprehensive list of what you can control.
+The generator provides extensive customisation through settings and callbacks. Here is a comprehensive list of what you can control.
 
 ## Filtering
 - Filter tables, views, schemas, columns, stored procedures, and TVFs by regex or custom code
@@ -7,14 +7,15 @@ The generator provides extensive customization through settings and callbacks. H
 
 ## File Management
 - Generate all output in a single file or as separate files per class
-- Organize generated files into sub-folders (Entities, Configuration, Interface, etc.)
-- Append sub-folder name to namespace automatically
+- Organise generated files into sub-folders (Entities, Configuration, Interface, OwnedEntities, etc.)
+- Append sub-folder name to namespace automatically (`Settings.UseFolderNameInNamespace`)
 - Generate for .NET Framework (VisualStudio file manager) or .NET Core (EfCore file manager)
 
-## Generated Artifacts
+## Generated Artefacts
 - Control which elements are generated: POCO classes, DbContext, Interface, Configuration mappings, Enumerations
 - Generate `FakeDbContext` and `FakeDbSet` for unit testing
-- Add `IDbContextFactory<T>` implementation for dependency injection
+- Restrict fake context to Debug builds only (`Settings.FakeDbContextInDebugOnlyMode`)
+- Add `IDbContextFactory<T>` implementation for dependency injection (`Settings.AddIDbContextFactory`)
 - See [FakeDbContext](FakeDbContext)
 
 ## Naming and Renaming
@@ -39,10 +40,12 @@ The generator provides extensive customization through settings and callbacks. H
 - Specify the `DbContext` class name (`Settings.DbContextName`)
 - Specify the `DbContext` base class (`Settings.DbContextBaseClass`) — e.g., `IdentityDbContext<ApplicationUser>`
 - Specify the interface name and base interfaces (`Settings.DbContextInterfaceBaseClasses`)
-- Choose `OnConfiguring` behavior: embed connection string, use `IConfiguration`, or omit (`Settings.OnConfiguration`)
+- Choose `OnConfiguring` behaviour: embed connection string, use `IConfiguration`, or omit (`Settings.OnConfiguration`)
+- Chain provider-specific actions on the connection string (e.g. `.EnableRetryOnFailure()`) via `Settings.ConnectionStringActions`
 - Add extra items to the `IDbContext` interface (`Settings.AdditionalContextInterfaceItems`)
 - Generate partial classes for `OnModelCreatingPartial` support (`Settings.DbContextClassModifiers`)
 - Generate parameterless constructor (EF 6) (`Settings.AddParameterlessConstructorToDbContext`)
+- Set command timeout (`Settings.CommandTimeout`)
 
 ## POCO Classes
 - Choose class and property access modifiers (`Settings.EntityClassesModifiers`)
@@ -58,6 +61,8 @@ The generator provides extensive customization through settings and callbacks. H
 - Order properties by ordinal or alphabetically (`Settings.OrderProperties`)
 - Append suffix to all entity class names (`Settings.TableSuffix`)
 - Partial properties (C# 13+) via `column.IsPartial = true`
+- Inject arbitrary code inside a POCO class body via `Settings.WriteInsideClassBody` callback
+- Trim trailing spaces from `char`/`nchar` fields (EF Core only) via `Settings.TrimCharFields`
 
 ## Data Annotations
 - Add standard data annotations automatically (`Settings.UseDataAnnotations`)
@@ -83,6 +88,7 @@ The generator provides extensive customization through settings and callbacks. H
 - Choose configuration class name suffix (`Settings.ConfigurationClassName`)
 - Configure `HasDefaultValueSql` for columns with SQL defaults (`Settings.GenerateHasDefaultValueSql`)
 - Support RowVersion / timestamp columns automatically
+- Include columns that have default values (`Settings.IncludeColumnsWithDefaults`)
 
 ## Stored Procedures and Functions
 - Include/exclude stored procedures, TVFs, scalar functions
@@ -98,7 +104,12 @@ The generator provides extensive customization through settings and callbacks. H
 - Add `[Description]` attributes from a database column or auto-generated from name
 - Group multiple enums in one table using `GroupField`
 - Replace column types with enum types via `Settings.AddEnumDefinitions`
-- Customize enum and member attributes via `Settings.UpdateEnum`, `Settings.UpdateEnumMember`
+- Customise enum and member attributes via `Settings.UpdateEnum`, `Settings.UpdateEnumMember`
+
+## Owned Entities
+- Configure owned entity mappings via `Settings.AddOwnedEntityMappings` callback and `Settings.ApplyOwnedEntityMappings()`
+- Output owned entity classes to a dedicated folder (`Settings.OwnedEntityFolder`)
+- Use `ExcludePropertyConfiguration = true` for `OwnsOne`/`OwnsMany` scenarios
 
 ## JSON Columns
 - Map JSON database columns to specific C# POCO classes (`Settings.AddJsonColumnMappings`)
@@ -112,13 +123,15 @@ The generator provides extensive customization through settings and callbacks. H
 - Add foreign keys between views and tables via `Settings.AddExtraForeignKeys`
 
 ## Code Generation Output
-- Target EF Core 8, 9, 10, or EF 6
+- Target EF Core 8, 9, 10, or EF 6 (`Settings.TemplateType`)
 - Choose file-based (Mustache) or built-in templates
-- Select C# output language
-- Suppress `#region`, `namespace`, `#pragma` directives
+- Select C# output language (`Settings.GenerationLanguage`)
+- Suppress `#region`, `namespace`, `#pragma` directives (`Settings.UseRegions`, `Settings.UseNamespace`, `Settings.UsePragma`)
 - Add ReSharper disable comments (`Settings.UseResharper`)
 - Include `[GeneratedCode]` attribute (`Settings.IncludeCodeGeneratedAttribute`)
-- Additional namespaces, file header/footer text
+- Include the generator version number in generated output (`Settings.IncludeGeneratorVersionInCode`)
+- Additional namespaces, file header/footer text (`Settings.AdditionalNamespaces`, `Settings.AdditionalFileHeaderText`, `Settings.AdditionalFileFooterText`)
+- Override the generated file extension (`Settings.FileExtension`)
 
 ## Database-Specific Features
 - Spatial / geography types (`Settings.DisableGeographyTypes`) — see [Spatial Types](Spatial-Types)
@@ -127,6 +140,8 @@ The generator provides extensive customization through settings and callbacks. H
 - HiLo sequences for identity columns (`Settings.HiLoSequences`)
 - SQL Server 2014 query trace flag (`Settings.IncludeQueryTraceOn9481Flag`)
 - Extended properties as comments or attributes (`column.ExtendedProperties`)
+- SQL Server 2025 `VECTOR` and `JSON` native types (EF Core 10)
+- Custom column identity strategy via `Settings.ColumnIdentity` callback
 
 ## Multiple DbContexts
 - Generate many `DbContext` classes in a single pass from database-stored settings
