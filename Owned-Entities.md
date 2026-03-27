@@ -113,7 +113,7 @@ Settings.AddOwnedEntityMappings = delegate (List<OwnedEntityMapping> mappings)
 // POCO
 public class Order
 {
-    public int    OrderId             { get; set; } // OrderId (Primary key)
+    public int    OrderId            { get; set; } // OrderId (Primary key)
     public string ShipAddressLine1   { get; set; } = null!; // ShipAddress_Line1
     public string ShipAddressLine2   { get; set; }          // ShipAddress_Line2
     public string ShipAddressCity    { get; set; } = null!; // ShipAddress_City
@@ -142,7 +142,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 // POCO
 public class Order
 {
-    public int     OrderId    { get; set; } // OrderId (Primary key)
+    public int OrderId { get; set; } // OrderId (Primary key)
 
     // Owned entities
     public Address ShipAddress { get; set; } = null!;
@@ -292,7 +292,7 @@ Settings.AddOwnedEntityMappings = delegate (List<OwnedEntityMapping> mappings)
 ```csharp
 public class Invoice
 {
-    public int   InvoiceId   { get; set; }
+    public int InvoiceId { get; set; }
 
     // Owned entities
     public Money TotalAmount { get; set; } = null!;
