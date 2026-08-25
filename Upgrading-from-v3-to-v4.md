@@ -1,0 +1,300 @@
+# Coming soon! v4 not yet released
+
+# Upgrading from v3 to v4
+
+v4 moves all database reading out of the T4 template and into a separate dotnet command-line tool, `efrpg`, installed
+from NuGet. The template no longer opens a connection itself: it runs the tool, and the tool hands back the schema
+as XML.
+
+This is why the upgrade needs more than a new `.ttinclude`. **You must install the tool, or nothing will generate.**
+
+## Why the split
+
+The template used to load a database provider assembly inside the Visual Studio T4 host. That is what caused the
+long tail of "could not load file or assembly Npgsql / MySql.Data / System.Data.SQLite" problems, the mismatches
+between the provider your project referenced and the one the T4 host found, and the 32-bit/64-bit surprises.
+
+Running the reader as its own .NET 10 process removes all of that. It also means:
+
+- **MySQL and Oracle are now supported.** 🚀 👏 
+- Provider versions are the tool's business, not your project's.
+- Your connection string is passed to the tool over stdin, so it does not appear in process listings or in
+  command-line audit logging (Sysmon event 1, EDR telemetry, ETW) the way a command-line argument would.
+
+## File changes
+
+| Version | Files |
+|---------|-------|
+| v3 | `<Database>.tt`, `EF.Reverse.POCO.v3.ttinclude` |
+| v4 | `<Database>.tt`, `EF.Reverse.POCO.v4.ttinclude`, plus the `efrpg` global tool |
+
+As with the v2 to v3 upgrade, the `v4` in the file name means **v3 and v4 coexist safely in the same project**.
+Each `.tt` file names the include it wants on its first line, so you can migrate one template at a time and leave
+the rest on v3 until you are ready. Delete `EF.Reverse.POCO.v3.ttinclude` once nothing includes it any more.
+
+The template no longer depends on `EF6.Utility.CS.ttinclude`, `EnvDTE` or
+`Microsoft.VisualStudio.TextTemplating`.
+
+## Step 1 - install the tool
+
+```
+dotnet tool install -g Efrpg
+```
+
+It needs the **.NET 10 runtime**. Check it is on your `PATH`:
+
+```
+efrpg --help
+```
+
+To upgrade it later:
+
+```
+dotnet tool update -g Efrpg
+```
+
+The tool is installed once per machine and shared by every project on it. It is versioned independently of the
+generator, so you do not need to reinstall it every time you update the VSIX.
+
+**Everyone who regenerates needs it.** Add it to your onboarding notes and to any build agent that runs the
+templates.
+
+## Step 2 - update the generator
+
+Update the *EntityFramework Reverse POCO Generator* extension in Visual Studio (Extensions → Manage Extensions →
+Updates), then restart Visual Studio.
+
+## Step 3 - add EF.Reverse.POCO.v4.ttinclude
+
+Add a new generator to the same folder as your existing one (right-click → Add → New Item → search "reverse
+poco"). Give it a temporary name, for example `Hello1.tt`. This drops `EF.Reverse.POCO.v4.ttinclude` in
+alongside your existing `EF.Reverse.POCO.v3.ttinclude`.
+
+Keep `Hello1.tt` for now - it is the vanilla v4 template you will diff against in step 4. Delete it when you are
+done.
+
+Do not hand-edit the `.ttinclude`. It is generated, and any change you make is lost on the next upgrade.
+
+## Step 4 - update your Database.tt
+
+Three edits. The first two apply to everyone.
+
+### 4a. Remove Settings.FileManagerType
+
+Output is always written the same way now, so the setting is gone. Delete this line:
+
+```csharp
+Settings.FileManagerType = FileManagerType.EfCore; // .NET Core project = EfCore; .NET 4.x project = VisualStudio; No output (testing only) = Null
+```
+
+and drop it from the sub-folder test further down:
+
+```csharp
+// v3
+if (Settings.GenerateSeparateFiles && Settings.FileManagerType == FileManagerType.EfCore)
+
+// v4
+if (Settings.GenerateSeparateFiles)
+```
+
+### 4a-i. Point the template at the v4 include
+
+The first line of your `Database.tt`:
+
+```
+<#@ include file="EF.Reverse.POCO.v3.ttinclude" #>
+```
+
+becomes:
+
+```
+<#@ include file="EF.Reverse.POCO.v4.ttinclude" #>
+```
+
+Until you change this line the template keeps using v3, which is what lets you migrate one template at a time.
+
+### 4b. Replace the block at the bottom of the file
+
+This is the important one. The old entry point built a generator that read the database itself; the new one runs
+the tool first and passes its result in.
+
+Find this, right at the end of your `Database.tt`:
+
+```csharp
+    var outer = (GeneratedTextTransformation) this;
+
+    // Show where the machine.config file is
+    // outer.WriteLine("// " + System.Runtime.InteropServices.RuntimeEnvironment.SystemConfigurationFile);
+
+    var fileManagement = new FileManagementService(outer);
+    var generator = GeneratorFactory.Create(fileManagement, FileManagerFactory.GetFileManagerType());
+    if (generator != null && generator.InitialisationOk)
+    {
+        generator.ReadDatabase();
+        generator.GenerateCode();
+    }
+    fileManagement.Process(true);#>
+```
+
+and replace it with this:
+
+```csharp
+    var outer = (GeneratedTextTransformation) this;
+    var fileManagement = new FileManagementService(outer);
+
+    EfrpgResult toolResult = null;
+    var efrpgToolOk = true;
+    try
+    {
+        // Connection strings are passed to the tool over stdin, never on the command line, so they stay out of
+        // process listings and command-line audit logs. See SecretsXml and EfrpgToolRunner.
+        var efrpgMultiContext = !Settings.GenerateSingleDbContext && string.IsNullOrWhiteSpace(Settings.MultiContextSettingsPlugin);
+        toolResult = EfrpgToolRunner.ReadDatabase(
+            FilterSettings.IncludeStoredProcedures || FilterSettings.IncludeTableValuedFunctions || FilterSettings.IncludeScalarValuedFunctions,
+            FilterSettings.IncludeSynonyms,
+            efrpgMultiContext);
+    }
+    catch (Exception efrpgEx)
+    {
+        fileManagement.Error("// -----------------------------------------------------------------------------------------");
+        if (efrpgEx is System.ComponentModel.Win32Exception)
+            fileManagement.Error("// efrpg tool not found. Install it with: dotnet tool install -g Efrpg");
+        else
+            fileManagement.Error("// efrpg tool reported an error:");
+        fileManagement.Error("// " + efrpgEx.Message.Replace("\r\n", " ").Replace("\n", " "));
+        fileManagement.Error("// -----------------------------------------------------------------------------------------");
+        efrpgToolOk = false;
+    }
+
+    if (efrpgToolOk)
+    {
+        var generator = GeneratorFactory.Create(toolResult, fileManagement);
+        if (generator != null && generator.InitialisationOk)
+        {
+            generator.ReadDatabase();
+            generator.GenerateCode();
+        }
+        fileManagement.Process(true);
+    }
+#>
+```
+
+Note the last line is `#>` on its own, not `fileManagement.Process(true);#>`.
+
+The easiest way to get this right is to diff your `Database.tt` against `Hello1.tt` from step 3, exactly as the
+v2 to v3 upgrade suggested.
+
+### 4c. Only if you customised the foreign key naming callback
+
+`DatabaseReader` no longer exists in the template - the reader moved into the tool. `CleanUp` now lives on
+`NamingHelper`:
+
+```csharp
+// v3
+fkName = DatabaseReader.CleanUp(fkName);
+
+// v4
+fkName = NamingHelper.CleanUp(fkName);
+```
+
+If you never touched `Settings.ForeignKeyName`, you will not have this line.
+
+## Step 5 - save and regenerate
+
+Delete the temporary `Hello1.tt` from step 3, then save `Database.tt`. Generation should proceed as before. Diff the generated `.cs` against source control: for most
+projects on SQL Server, PostgreSQL or SQLite the output is unchanged.
+
+## Settings that changed
+
+| v3 | v4 |
+|----|----|
+| `Settings.FileManagerType` | **Removed.** Output is always written the same way. |
+| `Settings.DatabaseReaderPlugin` | **Removed.** See below. |
+| `DatabaseType.Plugin` | **Removed.** |
+| `DatabaseType.SqlCe` | **Removed.** See below. |
+| `DatabaseType.MySql` | Now implemented. |
+| `DatabaseType.Oracle` | Now implemented. |
+| `DatabaseReader.CleanUp(...)` | `NamingHelper.CleanUp(...)` |
+
+Everything else - `ConnectionString`, `TemplateType`, `GeneratorType`, all of `FilterSettings`, the naming
+callbacks, `ElementsToGenerate`, the folder settings - is unchanged. Unlike v2 to v3, this is not a settings
+rewrite. Almost all of the work is the entry-point block.
+
+## Breaking changes with no direct replacement
+
+### SQL Server Compact
+
+`DatabaseType.SqlCe` has been removed. SQL Server Compact reached end of support in July 2021 and its provider
+does not exist for modern .NET. If you are still on SQL CE, stay on v3 until you have migrated the database,
+typically to SQLite or LocalDB.
+
+### Custom database reader plugins
+
+`Settings.DatabaseReaderPlugin` and `DatabaseType.Plugin` (issue #501) are gone. A plugin was a .NET Framework
+assembly loaded into the T4 host, and there is nothing to load it into any more.
+
+If you were using one, please open an issue describing what your plugin did. If it was reading a database EFRPG
+does not support, that is a case for adding the dialect to the tool.
+
+## Multi-context projects
+
+If you generate multiple `DbContext` classes (`Settings.GenerateSingleDbContext = false`), the entry-point block
+above already handles it - `efrpgMultiContext` tells the tool to read the `MultiContext.*` settings tables in the
+same pass. No extra configuration is needed.
+
+## Troubleshooting
+
+**`efrpg tool not found. Install it with: dotnet tool install -g Efrpg`**
+
+The tool is not installed, or `%USERPROFILE%\.dotnet\tools` is not on your `PATH`. Install it, then **restart
+Visual Studio** - it caches the environment it was started with, so a `PATH` change made after VS launched is
+invisible to it.
+
+**`ErrorGeneratingOutput` or `ErrorDebuggingTemplate` in the output file**
+
+`ErrorDebuggingTemplate` means the template did not compile; `ErrorGeneratingOutput` means it compiled but threw
+at run time. Both usually mean step 4b was applied incompletely - a common one is leaving the old
+`GeneratorFactory.Create(fileManagement, FileManagerFactory.GetFileManagerType())` line in place. Check the Error
+List in Visual Studio for the actual compiler error.
+
+**`The name 'DatabaseReader' does not exist in the current context`**
+
+Step 4c. Change it to `NamingHelper.CleanUp`.
+
+**`efrpg tool returned no output`**
+
+The tool started but produced nothing. Run it by hand with the same connection string (see below) to see what it
+says on stderr.
+
+**Your generated namespace changed**
+
+v4 asks the T4 host for the project's root namespace before falling back to the template file name, which is
+what v3 did via the Visual Studio automation model. If a template that used to produce
+`MyCompany.Data` now produces something else, set it explicitly:
+
+```csharp
+Settings.Namespace = "MyCompany.Data";
+```
+
+## Running the tool directly
+
+Useful for diagnosing a connection problem, and for scripting.
+
+```
+efrpg --database SqlServer --connection "Data Source=(local);Initial Catalog=Northwind;Integrated Security=True;Encrypt=false;TrustServerCertificate=true"
+```
+
+| Option | Meaning |
+|--------|---------|
+| `--database`, `-d` | `SqlServer`, `PostgreSQL`, `MySql`, `SQLite`, `Oracle` |
+| `--secrets-stdin` | Read connection strings as XML from stdin. **Preferred** - the value never reaches a process listing or a command-line audit log. This is what the template uses. |
+| `--connection`, `-c` | Connection string. Convenient interactively, but visible in process listings. |
+| `--connection-base64` | As `--connection`, UTF-8 base64 encoded to survive shell quoting. Base64 is transport encoding, **not** protection. |
+| `--timeout`, `-t` | Command timeout in seconds (default 600) |
+| `--stored-procedures`, `-sp` | Also read stored procedures, table-valued and scalar-valued functions. Slow on large databases. |
+| `--synonyms` | Include synonyms when reading tables, foreign keys and stored procedures |
+| `--multi-context` | Also read the `MultiContext.*` settings tables |
+
+Output is XML on stdout, errors on stderr. Exit codes: `0` success, `1` startup error, `2` partial failure.
+
+Prefer `--secrets-stdin` in any script that a CI system runs, for the same reason the template uses it.
