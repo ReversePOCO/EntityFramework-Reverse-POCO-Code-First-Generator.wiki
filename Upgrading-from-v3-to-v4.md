@@ -1,5 +1,3 @@
-# Coming soon! v4 not yet released
-
 # Upgrading from v3 to v4
 
 v4 moves all database reading out of the T4 template and into a separate dotnet command-line tool, `efrpg`, installed
@@ -53,11 +51,10 @@ To upgrade it later:
 dotnet tool update -g Efrpg
 ```
 
-The tool is installed once per machine and shared by every project on it. It is versioned independently of the
+The tool installs once per machine and is shared by every project on it. It is versioned independently of the
 generator, so you do not need to reinstall it every time you update the VSIX.
 
-**Everyone who regenerates needs it.** Add it to your onboarding notes and to any build agent that runs the
-templates.
+**Anyone who regenerates needs it.** Add it to your onboarding notes for the developers who run the `*.tt` templates. **
 
 ## Step 2 - update the generator
 
