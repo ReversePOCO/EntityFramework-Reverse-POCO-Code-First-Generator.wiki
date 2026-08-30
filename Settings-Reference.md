@@ -4,6 +4,14 @@ This page documents all settings available in `Database.tt`. Settings are applie
 
 All settings are members of the static `Settings` class. Unless noted otherwise, they apply to both EF 6 and EF Core.
 
+> **Some settings now have a page of their own**, with worked before-and-after examples of the generated code.
+> Where one exists it is linked from the entry here, and it is the fuller answer. So far:
+> [ElementsToGenerate](Settings.ElementsToGenerate) |
+> [OnConfiguration](Settings.OnConfiguration) |
+> [PrependSchemaNameForTable](Settings.PrependSchemaNameForTable) |
+> [UpdateColumn](Settings.UpdateColumn) |
+> [UsePrivateSetterForComputedColumns](Settings.UsePrivateSetterForComputedColumns)
+
 **"Default" below means the value the shipped `Database.tt` assigns**, which is what you actually get in a new
 file. A few of those differ from the `Settings` class field initialiser; the `.tt` line is the one that runs
 last, so it is the one that counts.
@@ -73,6 +81,7 @@ last, so it is the one that counts.
    * [Settings.TrimCharFields](#settingstrimcharfields)
 * [Schema Settings](#schema-settings)
    * [Settings.PrependSchemaName](#settingsprependschemaname)
+   * [Settings.PrependSchemaNameForTable](#settingsprependschemanamefortable)
    * [Settings.DefaultSchema](#settingsdefaultschema)
 * [Configuration Class Settings](#configuration-class-settings)
    * [Settings.ConfigurationClassName](#settingsconfigurationclassname)
@@ -379,6 +388,7 @@ Settings.UseFolderNameInNamespace = true;
 ## Elements to Generate
 
 ### Settings.ElementsToGenerate
+**Full page:** [Settings.ElementsToGenerate](Settings.ElementsToGenerate)
 **Type:** `Elements` flags enum
 **Default:** `Elements.Poco | Elements.Context | Elements.Interface | Elements.PocoConfiguration | Elements.Enum`
 
@@ -452,6 +462,7 @@ Settings.DbContextInterfaceBaseClasses = "IDisposable, IMyBaseInterface";
 ---
 
 ### Settings.OnConfiguration
+**Full page:** [Settings.OnConfiguration](Settings.OnConfiguration)
 **Type:** `OnConfiguration` enum
 **Default:** `OnConfiguration.ConnectionString`
 **EF Core only**
@@ -684,6 +695,7 @@ Settings.NullableShortHand = false; // Nullable<int> (longhand)
 ---
 
 ### Settings.UsePrivateSetterForComputedColumns
+**Full page:** [Settings.UsePrivateSetterForComputedColumns](Settings.UsePrivateSetterForComputedColumns)
 **Type:** `bool`
 **Default:** `true`
 
@@ -803,8 +815,23 @@ Settings.PrependSchemaName = false;
 // billing.Orders  → Order (potential name conflict!)
 ```
 
-Control it per table with [`Settings.PrependSchemaNameForTable`](Settings-Callbacks), and per stored procedure
-with `Settings.PrependSchemaNameForStoredProcedure`.
+---
+
+### Settings.PrependSchemaNameForTable
+**Full page:** [Settings.PrependSchemaNameForTable](Settings.PrependSchemaNameForTable)
+**Type:** `Func<Table, bool>`
+**Default:** returns `true` for every table
+**Not in `Database.tt`** - you have to add it yourself
+
+Decides per table whether the schema is prepended, instead of `PrependSchemaName`'s all-or-nothing. Only
+consulted for tables outside the default schema.
+
+```csharp
+Settings.PrependSchemaNameForTable = table =>
+    !table.Schema.DbName.Equals("sales", StringComparison.OrdinalIgnoreCase);
+```
+
+`Settings.PrependSchemaNameForStoredProcedure` is the same thing for stored procedures.
 
 ---
 

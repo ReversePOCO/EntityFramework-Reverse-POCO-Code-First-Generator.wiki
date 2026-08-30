@@ -97,6 +97,7 @@ Settings.ViewProcessing = delegate(Table view)
 ## Column Callbacks
 
 ### Settings.UpdateColumn
+**Full page:** [Settings.UpdateColumn](Settings.UpdateColumn)
 **Signature:** `Action<Column, Table, List<EnumDefinition>, List<JsonColumnMapping>>`
 
 Called for each column. Use this to rename columns, add attributes, change property types, hide columns, mark partial properties, etc.
