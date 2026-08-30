@@ -84,15 +84,30 @@ schema owner with `CREATE SESSION` is the normal and simplest arrangement.
 | Triggers | ✔ | |
 | Packages, procedures, functions | ✔ | Signatures and parameters, so callers are generated |
 | Stored procedure result models | ✘ | See below |
-| Synonyms | ✘ | Not read. `ALL_SYNONYMS` is there whenever somebody asks for it |
+| Synonyms | ✘ | Not read. See below |
 | Multiple schemas per run | ✘ | See above |
 | Temporal tables | n/a | |
+
+### Synonyms
+
+Oracle synonyms are not read. `FilterSettings.IncludeSynonyms` is supported on SQL Server only, and setting it
+has no effect here: a synonym will not appear in the generated model, and neither will the object behind it
+unless that object is itself in the schema you are generating from. Tracked as
+[issue #886](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/886).
+
+If you rely on synonyms to reach a table, you have two options:
+
+* **Generate against the schema that owns the object.** Use a second `.tt` file pointing at that schema, as
+  described above.
+* **Create a view over the synonym** in your own schema. Views are read normally, so the table appears in the
+  model under the view's name. You will need to tell the generator which columns identify a row, because
+  Oracle views carry no primary key - see `Settings.ViewProcessing` in the
+  [Settings Callbacks](Settings-Callbacks).
 
 ### Stored procedure result models
 
 Procedure and function signatures are read and callers are generated, but no return model class is produced.
-`ALL_ARGUMENTS` could supply this and it is a candidate for a future release. Until then, either map the
-procedure onto an existing entity:
+Either map the procedure onto an existing entity:
 
 ```csharp
 Settings.StoredProcedureReturnTypes.Add("SALES_BY_YEAR", "SummaryOfSalesByYear");
