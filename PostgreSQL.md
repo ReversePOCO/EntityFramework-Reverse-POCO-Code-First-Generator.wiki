@@ -1,56 +1,136 @@
-## GAC Installation
-The generator is a T4 template that runs externally to your project and therefore cannot make use of any NuGet packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the PostgreSQL `npgsql.dll` file needs to be installed into the GAC to make it accessible to the generator.
+# PostgreSQL
 
-Visit [https://github.com/npgsql/npgsql/releases](https://github.com/npgsql/npgsql/releases) and download the latest MSI installer by looking into the assets of a release. The latest one with an MSI installer is currently [v4.1.8](https://github.com/npgsql/npgsql/releases/tag/v4.1.8)
+> ### Upgrading from v3? Undo the old setup 🎉
+> v3 needed `Npgsql.dll` installed into the GAC and a `<DbProviderFactories>` entry added to `machine.config`,
+> because the reader ran inside the Visual Studio T4 host. **v4 needs neither.** The `efrpg` tool carries
+> `Npgsql` as an ordinary NuGet dependency, so you can `gacutil /u Npgsql` and delete the `machine.config`
+> entry. Nothing will break. See [Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
 
-Tick the box on the installer to automatically install this into the GAC. If you missed it, you can manually install npgsql into the global assembly cache (GAC). Run the following command:
-```
-cd C:\Users\[user]\.nuget\packages\npgsql\4.1.3.0\lib\net461
-gacutil.exe /i Npgsql.dll
-```
+## Settings
 
-Notice I am using the `.NET 4.6.1` version because the generator runs as a T4 template using .NET, and not a .NET Core template. It does not matter if you are generating code for .NET or .NET Core, the generator is run outside of your project as a .NET program.
-
-Looking at which version I have installed with `gacutil /l npgsql` shows the following:
-```
-Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.0
-Copyright (c) Microsoft Corporation.  All rights reserved.
-
-The Global Assembly Cache contains the following assemblies:
-  npgsql, Version=4.1.3.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL
-
-Number of items = 1
+```csharp
+Settings.DatabaseType     = DatabaseType.PostgreSQL;
+Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.ConnectionString = "Server=127.0.0.1;Port=5432;Database=Northwind;User Id=testuser;Password=***;";
 ```
 
-Which means I have v4.1.3 installed.
+Your project needs the `Npgsql.EntityFrameworkCore.PostgreSQL` NuGet package. The generated `OnConfiguring`
+calls `optionsBuilder.UseNpgsql(...)`.
 
-## machine.config
-In both
- - `c:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config`
- - `c:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config` 
+More connection string shapes are on the [Connection strings](ConnectionString) page.
 
-at approximately line 168 I have the following `<system.data>` XML where you will see the **Npgsql Data Provider** has been added
-```xml
-<system.data>
-    <DbProviderFactories>
-      <add name="Microsoft SQL Server Compact Data Provider 4.0" invariant="System.Data.SqlServerCe.4.0" description=".NET Framework Data Provider for Microsoft SQL Server Compact" type="System.Data.SqlServerCe.SqlCeProviderFactory, System.Data.SqlServerCe, Version=4.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"/>
-      <add name="Npgsql Data Provider" invariant="Npgsql" description=".NET Data Provider for PostgreSQL" type="Npgsql.NpgsqlFactory, Npgsql, Version=4.1.8.0, Culture=neutral, PublicKeyToken=5D8B90D52F46FDA7"/>
-      <add name="MySQL Data Provider" invariant="MySql.Data.MySqlClient" description=".Net Framework Data Provider for MySQL" type="MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=9.0.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d"/>
-      <add name="ODP.NET, Managed Driver" invariant="Oracle.ManagedDataAccess.Client" description="Oracle Data Provider for .NET, Managed Driver" type="Oracle.ManagedDataAccess.Client.OracleClientFactory, Oracle.ManagedDataAccess, Version=4.122.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342"/>
-      <add name="SQLite Data Provider" invariant="System.Data.SQLite" description=".Net Framework Data Provider for SQLite" type="System.Data.SQLite.SQLiteFactory, System.Data.SQLite" />
-    </DbProviderFactories>
-</system.data>
+## Permissions
+
+`CONNECT` on the database and `USAGE` on the schemas you want to read. `information_schema` and the catalogue
+are readable by default, so a plain read-only role is enough:
+
+```sql
+CREATE ROLE efrpg_reader LOGIN PASSWORD '***';
+GRANT CONNECT ON DATABASE northwind TO efrpg_reader;
+GRANT USAGE  ON SCHEMA public, sales TO efrpg_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA public, sales TO efrpg_reader;
 ```
 
-I modified both. However to find the exact one which is used by the generator, in your `<database>.tt` file very near the bottom, un-comment
-```cs
-fileManagement.WriteLine("// " + System.Runtime.InteropServices.RuntimeEnvironment.SystemConfigurationFile);
-```
-Save the `<database>.tt` and inspect the first line in the generated output. I have the following listed:
-```cs
-// C:\Windows\Microsoft.NET\Framework64\v4.0.30319\config\machine.config
-```
-So that is the exact file the generator will use, and is the one that is required to have the above npgsql XML added.
+## What gets read
 
+| Feature | Supported | Notes |
+|---------|-----------|-------|
+| Tables, views, columns | ✔ | |
+| Primary and foreign keys | ✔ | Including composite |
+| Indexes | ✔ | |
+| `serial` / `bigserial` | ✔ | Treated as identity columns, so EF Core emits `ValueGeneratedOnAdd()` rather than `ValueGeneratedNever()` |
+| `GENERATED ... AS IDENTITY` | ✔ | |
+| Generated columns | ✔ | |
+| Column defaults | ✔ | |
+| Column comments | ✔ | `COMMENT ON COLUMN` is read and emitted as an XML doc comment. See [Extended Property Names Feature](Extended-Property-Names-Feature) |
+| Sequences | ✔ | Sequences created implicitly to back a `serial` or identity column are correctly excluded |
+| Triggers | ✔ | |
+| Stored procedures and functions | ✔ | |
+| Stored procedure result models | ✔ | Built from the catalogue, so nothing is executed to discover them |
+| Array columns | ✔ | See below |
+| Synonyms | n/a | PostgreSQL has none |
+| Temporal tables | n/a | |
 
-Further reading [here](https://www.npgsql.org/doc/installation.html).
+## Case sensitivity - the thing that catches everyone out
+
+PostgreSQL folds unquoted identifiers to **lower case**. `CREATE TABLE MyTable` really creates `mytable`.
+Tools that quote everything (`CREATE TABLE "MyTable"`) preserve the case, and then you have to quote it
+forever afterwards.
+
+This matters in two places:
+
+**Filters match the real database name.** A filter of `RegexIncludeFilter("^MyTable$")` will not match
+`mytable`. Use `RegexOptions.IgnoreCase`:
+
+```csharp
+FilterSettings.TableFilters.Add(new RegexIncludeFilter(
+    new Regex("^mytable$", RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(200))));
+```
+
+**Class names.** Leave `Settings.UsePascalCase = true` (the default) and `order_line_item` becomes
+`OrderLineItem`, which is what you want. Set it to `false` only if you genuinely want C# properties called
+`order_line_item`.
+
+## Schemas
+
+The default schema is `public`, and every schema your user can see is read in one pass. Class names get the
+schema prefixed unless it is the default:
+
+* `public.hello` becomes `Hello`
+* `sales.hello` becomes `Sales_Hello`
+
+Restrict what is read with a schema filter:
+
+```csharp
+FilterSettings.SchemaFilters.Add(new RegexIncludeFilter("^public$|^sales$"));
+```
+
+Turn the prefixing off with `Settings.PrependSchemaName = false`.
+
+## Array columns
+
+PostgreSQL array columns come through as real C# arrays:
+
+| Column type | Generated property |
+|-------------|--------------------|
+| `integer[]` | `int[]` |
+| `text[]` | `string[]` |
+| `numeric[]` | `decimal[]` |
+| `uuid[]` | `Guid[]` |
+| `timestamptz[]` | `DateTime[]` |
+| `bytea[]` | `byte[][]` |
+
+`information_schema` collapses every array to the single type name `ARRAY`, which is useless, so the reader
+digs the element type out of the catalogue and reports it PostgreSQL's own way (`int4[]`, `bpchar[]`,
+`timestamptz[]`). If an element type cannot be resolved at all, the column falls back to `string[]`.
+
+## Type mapping highlights
+
+| PostgreSQL | C# |
+|------------|-----|
+| `uuid` | `Guid` |
+| `json`, `jsonb` | `string` - see [JSON column support](JSON-column-support) to map it to a real type instead |
+| `interval` | `TimeSpan` |
+| `timestamp`, `timestamptz` | `DateTime` |
+| `time with time zone` | `DateTimeOffset` |
+| `hstore` | `Dictionary<string, string>` |
+| `citext` | `string` |
+| `inet`, `cidr` | `NpgsqlInet` |
+| `macaddr` | `PhysicalAddress` |
+| `geometry` | `PostgisGeometry` |
+| `bit`, `varbit` | `BitArray` |
+| `money`, `numeric` | `decimal` |
+
+The Npgsql-specific types need the relevant namespace adding:
+
+```csharp
+Settings.AdditionalNamespaces = new List<string> { "NpgsqlTypes", "System.Net.NetworkInformation", "System.Collections" };
+```
+
+## See also
+
+* [Connection strings](ConnectionString)
+* [Filtering](Filtering)
+* [Settings Reference](Settings-Reference)
+* [Npgsql connection string parameters](https://www.npgsql.org/doc/connection-string-parameters.html)

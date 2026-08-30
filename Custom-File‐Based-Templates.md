@@ -73,7 +73,7 @@ The latest built-in template files are in the `_File based templates/` directory
 
 ## Multi-Context Support
 
-For multi-context generation with file-based templates, see [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go).
+For multi-context generation with file-based templates, see [Generating multiple database contexts in a single go](Generating-Multiple-Database-Contexts-in-a-Single-Go).
 
 You can also override the template folder per context:
 ```sql

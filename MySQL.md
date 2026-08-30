@@ -1,51 +1,163 @@
-# Still under development
-Please note that reverse engineering a MySQL database is still under development. However the notes below are accurate 👍 
+# MySQL and MariaDB
 
-## GAC Installation
-The generator is a T4 template that runs externally to your project and, therefore, cannot make use of any NuGet packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the MySQL `MySql.Data.dll` file needs to be installed into the GAC to make it accessible to the generator.
+**Fully supported from v4.** 🚀
 
-1. Visit [https://dev.mysql.com/downloads/connector/net/](https://dev.mysql.com/downloads/connector/net/) and download the latest installer. The current one as of creating this document is v9.3.0
-2. Run the installer.
-3. Open the "Developer command prompt" in Administrator mode. You can do this by clicking start -> run, type `Command`, Select "Developer command prompt" and on the right hand side, select "run as administrator".
-
-![image](https://github.com/user-attachments/assets/59647276-be4d-453c-84dc-d27267d2e151)
-
-4. At the command prompt, change directory to where the driver got installed.
+MySQL is the reason the database reader moved out of the T4 template and into the `efrpg` dotnet tool. There is
+nothing to install into the GAC, nothing to add to `machine.config`, and no MySQL Connector/NET download.
+Install the tool and it works:
 
 ```
-cd C:\Program Files (x86)\MySQL\MySQL Connector NET 9.3
-gacutil /i MySql.Data.dll
+dotnet tool install -g Efrpg
 ```
 
-Notice I am using the `.NET 4.6.1` version because the generator runs as a T4 template using .NET, and not a .NET Core template. It does not matter if you are generating code for .NET or .NET Core, the generator is run outside of your project as a .NET program.
+If you followed the v3 instructions on this page, you can `gacutil /u MySql.Data` and delete the
+`MySQL Data Provider` entry you added to `machine.config`. Nothing in v4 reads them. See
+[Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
 
-Looking at which version I have installed with `gacutil /l mysql.data` shows the following:
+## Settings
+
+```csharp
+Settings.DatabaseType     = DatabaseType.MySql;
+Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.OnConfiguration  = OnConfiguration.Omit;    // important - see below
+Settings.ConnectionString = "Server=localhost;Port=3306;Database=Northwind;User Id=root;Password=***;";
 ```
-Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.0
-Copyright (c) Microsoft Corporation.  All rights reserved.
 
-The Global Assembly Cache contains the following assemblies:
-  mysql.data, Version=9.3.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL
+Your project needs the `Pomelo.EntityFrameworkCore.MySql` NuGet package.
 
-Number of items = 1
+MariaDB works through the same driver and the same settings. The generator reads `information_schema`, which
+both engines implement.
+
+## Set OnConfiguration.Omit and wire the provider yourself
+
+Pomelo's `UseMySql()` takes a mandatory `ServerVersion` argument, which the generator does not emit. If you
+leave `Settings.OnConfiguration = OnConfiguration.ConnectionString`, the generated `OnConfiguring` will not
+compile.
+
+So set:
+
+```csharp
+Settings.OnConfiguration = OnConfiguration.Omit;
 ```
 
-Which means I have v9.3.0.0 installed.
+and configure the context where you register it:
 
-## machine.config
-In both
- - `c:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config`
- - `c:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config` 
-
-at approximately line 156 I have the following `<system.data>` XML where you will see the **MySQL Data Provider** has been added
-```xml
-<system.data>
-    <DbProviderFactories>
-      <add name="Microsoft SQL Server Compact Data Provider 4.0" invariant="System.Data.SqlServerCe.4.0" description=".NET Framework Data Provider for Microsoft SQL Server Compact" type="System.Data.SqlServerCe.SqlCeProviderFactory, System.Data.SqlServerCe, Version=4.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"/>
-      <add name="Npgsql Data Provider" invariant="Npgsql" description=".NET Data Provider for PostgreSQL" type="Npgsql.NpgsqlFactory, Npgsql, Version=4.1.8.0, Culture=neutral, PublicKeyToken=5D8B90D52F46FDA7"/>
-      <add name="MySQL Data Provider" invariant="MySql.Data.MySqlClient" description=".Net Framework Data Provider for MySQL" type="MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=9.3.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d"/>
-      <add name="ODP.NET, Managed Driver" invariant="Oracle.ManagedDataAccess.Client" description="Oracle Data Provider for .NET, Managed Driver" type="Oracle.ManagedDataAccess.Client.OracleClientFactory, Oracle.ManagedDataAccess, Version=4.122.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342"/>
-      <add name="SQLite Data Provider" invariant="System.Data.SQLite" description=".Net Framework Data Provider for SQLite" type="System.Data.SQLite.SQLiteFactory, System.Data.SQLite" />
-    </DbProviderFactories>
-</system.data>
+```csharp
+var cs = builder.Configuration.GetConnectionString("MyDbContext");
+builder.Services.AddDbContext<MyDbContext>(o => o.UseMySql(cs, ServerVersion.AutoDetect(cs)));
 ```
+
+`ServerVersion.AutoDetect` opens a connection at startup to ask the server what it is. If you would rather not
+pay for that, or you build in an environment with no database, pin it:
+
+```csharp
+o.UseMySql(cs, new MySqlServerVersion(new Version(8, 0, 36)));
+// or, for MariaDB
+o.UseMySql(cs, new MariaDbServerVersion(new Version(11, 4, 0)));
+```
+
+This is the better pattern anyway, because it keeps your connection string out of generated source. See
+[Settings.OnConfiguration](Settings.OnConfiguration).
+
+## One database is one schema
+
+This is the biggest conceptual difference from SQL Server, PostgreSQL and Oracle.
+
+MySQL has no separate concept of a schema inside a database. `Database=Northwind` in your connection string
+**is** the schema, and it is the only one the generator reads. Consequences:
+
+* `Database=` is not optional in the connection string.
+* Tables in another database on the same server are invisible, **including through a foreign key that points at
+  them**. A cross-database relationship will not appear in the generated model.
+* `Settings.PrependSchemaName` has nothing to prepend, so class names come straight from table names.
+
+If your model genuinely spans two MySQL databases, generate one `DbContext` per database, each from its own
+`.tt` file, and join across them in your own code.
+
+## Permissions
+
+`SELECT` on the database you are reading is enough. `information_schema` filters itself to whatever the
+connected user can see, so a read-only account works:
+
+```sql
+CREATE USER 'efrpg_reader'@'%' IDENTIFIED BY '***';
+GRANT SELECT ON northwind.* TO 'efrpg_reader'@'%';
+```
+
+## What gets read
+
+| Feature | Supported | Notes |
+|---------|-----------|-------|
+| Tables, views, columns | ✔ | |
+| Primary and foreign keys | ✔ | Within the one database |
+| Indexes | ✔ | |
+| `AUTO_INCREMENT` | ✔ | Generated as `ValueGeneratedOnAdd()`, which is all Pomelo needs |
+| Column defaults | ✔ | |
+| Column comments | ✔ | `COLUMN_COMMENT` is read and emitted as an XML doc comment |
+| Triggers | ✔ | |
+| Stored procedures and functions | ✔ | Signatures and parameters, so callers are generated |
+| Stored procedure result models | ✘ | See below |
+| Sequences | n/a | MySQL has none |
+| Synonyms | n/a | MySQL has none |
+| Temporal tables | n/a | |
+| Cross-database foreign keys | ✘ | See above |
+
+### Stored procedure result models
+
+The name and parameters of every stored procedure are read and a caller is generated, but no *return model*
+class is produced, because MySQL has no catalogue describing what a procedure returns.
+
+Two options:
+
+1. Point the procedure at an entity you already have:
+
+   ```csharp
+   Settings.StoredProcedureReturnTypes.Add("SalesByYear", "SummaryOfSalesByYear");
+   ```
+
+2. Write the result class yourself in a partial file and call the procedure with EF Core's `SqlQuery<T>` or
+   `FromSql`.
+
+## Type mapping highlights
+
+| MySQL | C# |
+|-------|-----|
+| `tinyint(1)` | `bool` |
+| `tinyint` | `SByte` |
+| `tinyint unsigned` | `byte` |
+| `bit(1)` | `bool` |
+| `bit` | `long` |
+| `int unsigned` | `long` |
+| `bigint unsigned` | `decimal` |
+| `enum`, `set` | `string` |
+| `json` | `string` - see [JSON column support](JSON-column-support) to map it to a real type |
+| `time` | `TimeSpan` |
+| `year` | `short` |
+| `geometry`, `point`, `polygon`, ... | NetTopologySuite types |
+
+`tinyint(1)` mapping to `bool` is the MySQL convention and matches what Pomelo expects. If you really do store
+-128..127 in a `tinyint(1)`, declare it as `tinyint(4)` in the database, or override the column in
+`Settings.UpdateColumn`.
+
+Spatial columns need `NetTopologySuite` and `o.UseMySql(cs, serverVersion, x => x.UseNetTopologySuite())`. If
+you do not want them at all, set `Settings.DisableGeographyTypes = true`.
+
+## Case sensitivity
+
+On Linux, MySQL table names are case sensitive by default (`lower_case_table_names=0`); on Windows and macOS
+they are not. Your regex filters run against the real name as MySQL reports it, so a filter that works on a
+developer's Windows machine can silently match nothing on a Linux CI agent. Use `RegexOptions.IgnoreCase`:
+
+```csharp
+FilterSettings.TableFilters.Add(new RegexIncludeFilter(
+    new Regex("^order.*", RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(200))));
+```
+
+## See also
+
+* [Connection strings](ConnectionString)
+* [Settings.OnConfiguration](Settings.OnConfiguration)
+* [Filtering](Filtering)
+* [Upgrading from v3 to v4](Upgrading-from-v3-to-v4)
+* [Pomelo provider documentation](https://github.com/PomeloFoundation/Pomelo.EntityFrameworkCore.MySql)

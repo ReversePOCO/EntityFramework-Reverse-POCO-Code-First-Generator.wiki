@@ -4,7 +4,7 @@ This guide shows how to add `INotifyPropertyChanged` support to generated POCO c
 
 ## Recommended Approach: File-Based Templates
 
-The cleanest way is to use [Custom file-based templates](Custom-file-based-templates) and modify the POCO template directly. This avoids editing the `.ttinclude` file (which would be overwritten on upgrade).
+The cleanest way is to use [Custom file-based templates](Custom-File‐Based-Templates) and modify the POCO template directly. This avoids editing the `.ttinclude` file (which would be overwritten on upgrade).
 
 ## Alternative: Partial Classes (Simpler)
 
@@ -49,9 +49,9 @@ Settings.WriteInsideClassBody = delegate(Table t)
 
 ### Step 4: Modify the property template
 
-This step requires editing the Mustache property template in your file-based templates folder, or editing `EF.Reverse.POCO.v3.ttinclude`.
+This step requires editing the Mustache property template in your file-based templates folder, or editing `EF.Reverse.POCO.v4.ttinclude`.
 
-> **Warning:** Editing `EF.Reverse.POCO.v3.ttinclude` directly means your changes will be lost when you upgrade the generator. Use file-based templates instead.
+> **Warning:** Editing `EF.Reverse.POCO.v4.ttinclude` directly means your changes will be lost when you upgrade the generator. Use file-based templates instead.
 
 In the property template, find the line that generates properties:
 ```

@@ -2,7 +2,7 @@ Have a read of [How to write the perfect pull request](https://github.com/blog/1
 
 My requirements are simple:
 
-1. Please edit the **Generator** project files! I have a build script which takes the Generator code and creates the `EF.Reverse.POCO.v3.ttinclude` file. So editing and debugging are all done within the C# **Generator** project.
+1. Please edit the **Generator** project files! I have a build script which takes the Generator code and creates the `EF.Reverse.POCO.v4.ttinclude` file. So editing and debugging are all done within the C# **Generator** project.
 1. Always keep the changes to a **minimum**, so I can see **exactly** what's changed in regard to the pull request. I.e. No whitespace tidy-up, etc.
 1. No tabs, only spaces (4).
 1. Only use C# 6 and below. Absolutely **no C# 7** because VS 2015 cannot support the syntax.

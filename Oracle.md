@@ -1,55 +1,160 @@
-### Please note that Oracle support is still under development
+# Oracle
 
-## GAC Installation
-The generator is a T4 template that runs externally to your project and therefore cannot make use of any NuGet packages you have installed into your project. It can however use ones that are installed in the GAC. Therefore the Oracle `Oracle.ManagedDataAccess.dll` file needs to be installed into the GAC to make it accessible to the generator.
+**Fully supported from v4.** 🚀
 
-To install `Oracle.ManagedDataAccess.dll` into the global assembly cache (GAC). Run the following command (_please note your version number may differ from the 21.7.0 used below_):
+In v3 Oracle was under development and needed `Oracle.ManagedDataAccess.dll` installed into the GAC plus an
+ODP.NET entry in `machine.config`. **None of that applies now.** The `efrpg` tool carries
+`Oracle.ManagedDataAccess.Core` as an ordinary NuGet dependency:
+
 ```
-cd C:\Users\[user]\.nuget\packages\oracle.manageddataaccess\21.7.0\lib\net462
-gacutil.exe /i Oracle.ManagedDataAccess.dll
-```
-
-Notice I am using the `.NET 4.6.2` version because the generator runs as a T4 template using .NET, and not a .NET Core template. It does not matter if you are generating code for .NET or .NET Core, the generator is run outside of your project as a .NET program.
-
-Looking at which version I have installed with `gacutil /l Oracle.ManagedDataAccess` shows the following:
-```
-Microsoft (R) .NET Global Assembly Cache Utility.  Version 4.0.30319.0
-Copyright (c) Microsoft Corporation.  All rights reserved.
-
-The Global Assembly Cache contains the following assemblies:
-  Oracle.ManagedDataAccess, Version=4.122.21.1, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL
-
-Number of items = 1
+dotnet tool install -g Efrpg
 ```
 
-Which means I have v4.122.21.1 installed.
+If you followed the v3 instructions, you can `gacutil /u Oracle.ManagedDataAccess` and delete the
+`ODP.NET, Managed Driver` entry you added to `machine.config`. Nothing in v4 reads them. See
+[Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
 
-## machine.config
-In both
- - `c:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config`
- - `c:\Windows\Microsoft.NET\Framework\v4.0.30319\Config\machine.config` 
+## Settings
 
-at approximately line 168 I have the following `<system.data>` XML where you will see the **ODP.NET, Managed Driver** has been added
-
-```xml
-<system.data>
-    <DbProviderFactories>
-      <add name="Microsoft SQL Server Compact Data Provider 4.0" invariant="System.Data.SqlServerCe.4.0" description=".NET Framework Data Provider for Microsoft SQL Server Compact" type="System.Data.SqlServerCe.SqlCeProviderFactory, System.Data.SqlServerCe, Version=4.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
-      <add name="Npgsql Data Provider" invariant="Npgsql" description=".NET Data Provider for PostgreSQL" type="Npgsql.NpgsqlFactory, Npgsql, Version=4.1.8.0, Culture=neutral, PublicKeyToken=5D8B90D52F46FDA7" />
-      <add name="MySQL Data Provider" invariant="MySql.Data.MySqlClient" description=".Net Framework Data Provider for MySQL" type="MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=8.0.29.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d" />
-      <add name="ODP.NET, Managed Driver" invariant="Oracle.ManagedDataAccess.Client" description="Oracle Data Provider for .NET, Managed Driver" type="Oracle.ManagedDataAccess.Client.OracleClientFactory, Oracle.ManagedDataAccess, Version=4.122.19.1, Culture=neutral, PublicKeyToken=89b483f429c47342" />
-    </DbProviderFactories>
-</system.data>
+```csharp
+Settings.DatabaseType     = DatabaseType.Oracle;
+Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
+Settings.GeneratorType    = GeneratorType.EfCore;
+Settings.ConnectionString = "User Id=northwind;Password=***;Data Source=localhost:1521/pdb1;";
 ```
 
-I modified both. However to find the exact one which is used by the generator, in your `<database>.tt` file very near the bottom, un-comment
-```cs
-fileManagement.WriteLine("// " + System.Runtime.InteropServices.RuntimeEnvironment.SystemConfigurationFile);
-```
-Save the `<database>.tt` and inspect the first line in the generated output. I have the following listed:
-```cs
-// C:\Windows\Microsoft.NET\Framework64\v4.0.30319\config\machine.config
-```
-So that is the exact file the generator will use, and is the one that is required to have the above `ODP.NET, Managed Driver` XML added.
+Your project needs the `Oracle.EntityFrameworkCore` NuGet package. The generated `OnConfiguring` calls
+`optionsBuilder.UseOracle(...)`.
 
-Further reading [here](https://www.oracle.com/database/technologies/appdev/dotnet/odp.html) and [here](https://docs.oracle.com/en/database/oracle/oracle-database/19/odpnt/InstallConfig.html).
+## The user is the schema
+
+Oracle has no `Database=` or `Schema=` connection string parameter. Whoever you connect as determines what is
+read: every query is scoped to `SYS_CONTEXT('USERENV','CURRENT_SCHEMA')`.
+
+**Connect as the owner of the schema you want to reverse engineer.** Connecting as `SYSTEM` and expecting to
+see the `NORTHWIND` schema will not work.
+
+Only **one schema per run** is read. SQL Server and PostgreSQL span schemas in a single pass; Oracle does not.
+If you need two schemas, use two `.tt` files, one per schema, each with its own connection string and its own
+`Settings.DbContextName`, and set `Settings.PocoNamespace` so they do not collide.
+
+## Connection string shapes
+
+```csharp
+// Easy Connect - host:port/service_name. Simplest, no tnsnames.ora required.
+"User Id=northwind;Password=***;Data Source=db.example.com:1521/ORCLPDB1;"
+
+// TNS alias, resolved from tnsnames.ora in the folder named by the TNS_ADMIN environment variable
+"User Id=northwind;Password=***;Data Source=MYALIAS;"
+
+// Full descriptor inline
+"User Id=northwind;Password=***;Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=db.example.com)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=ORCLPDB1)));"
+
+// Autonomous Database with a wallet. Point TNS_ADMIN at the unzipped wallet folder first.
+"User Id=northwind;Password=***;Data Source=mydb_high;"
+```
+
+`Oracle.ManagedDataAccess.Core` is fully managed, so there is no Oracle Client to install. It does read
+`TNS_ADMIN` from the environment, and the `efrpg` tool inherits the environment of whatever launched it. If a
+TNS alias resolves in a terminal but not from Visual Studio, **restart Visual Studio** so it picks up the
+environment variable.
+
+## Permissions
+
+```sql
+GRANT CREATE SESSION TO efrpg_reader;
+```
+
+plus visibility of the objects you want to read. The `ALL_*` dictionary views are granted to `PUBLIC` on a
+stock install, and they only show objects the connected user can already see. In practice, connecting as the
+schema owner with `CREATE SESSION` is the normal and simplest arrangement.
+
+## What gets read
+
+| Feature | Supported | Notes |
+|---------|-----------|-------|
+| Tables, views, columns | ✔ | Current schema only |
+| Primary and foreign keys | ✔ | Including composite |
+| Indexes | ✔ | |
+| Identity columns | ✔ | `GENERATED ... AS IDENTITY` |
+| Virtual (computed) columns | ✔ | The default is suppressed, as with SQL Server computed columns |
+| Column defaults | ✔ | |
+| Column comments | ✔ | `ALL_COL_COMMENTS` is read and emitted as an XML doc comment |
+| Sequences | ✔ | From `ALL_SEQUENCES`. Wire them to columns with `Settings.HiLoSequences` |
+| Triggers | ✔ | |
+| Packages, procedures, functions | ✔ | Signatures and parameters, so callers are generated |
+| Stored procedure result models | ✘ | See below |
+| Synonyms | ✘ | Not read. `ALL_SYNONYMS` is there whenever somebody asks for it |
+| Multiple schemas per run | ✘ | See above |
+| Temporal tables | n/a | |
+
+### Stored procedure result models
+
+Procedure and function signatures are read and callers are generated, but no return model class is produced.
+`ALL_ARGUMENTS` could supply this and it is a candidate for a future release. Until then, either map the
+procedure onto an existing entity:
+
+```csharp
+Settings.StoredProcedureReturnTypes.Add("SALES_BY_YEAR", "SummaryOfSalesByYear");
+```
+
+or write the result class yourself and call it with `FromSql`.
+
+## Case and naming
+
+Oracle folds unquoted identifiers to **upper case**, so `ORDER_LINE_ITEM` is what the dictionary holds.
+
+Keep `Settings.UsePascalCase = true` (the default) and you get `OrderLineItem`. Two related points:
+
+**Filters match the real, upper-case name.** `RegexIncludeFilter("^Order.*")` matches nothing. Use
+`"^ORDER.*"`, or pass `RegexOptions.IgnoreCase`.
+
+**All-caps names and pluralisation.** With pluralisation on, an all-caps `CATEGORIES` singularises to
+`CATEGORy`. Lower-case it first:
+
+```csharp
+Settings.TableRename = delegate(string name, string schema, bool isView)
+{
+    return Inflector.MakeLowerIfAllCaps(name);
+};
+```
+
+## Type mapping highlights
+
+Oracle's `NUMBER` is one type with precision and scale, so the reader maps it by precision:
+
+| Oracle | C# |
+|--------|-----|
+| `number(1)` | `bool` |
+| `number(3)` | `byte` |
+| `number(5)` | `short` |
+| `number(10)` | `int` |
+| `number(19)` | `long` |
+| `number` (anything else) | `decimal` |
+| `varchar2`, `nvarchar2`, `clob`, `nclob`, `long` | `string` |
+| `blob`, `raw`, `long raw` | `byte[]` |
+| `date`, `timestamp`, `timestamp with time zone` | `DateTime` |
+| `interval year to month`, `interval day to second` | `decimal` |
+| `binary_float` | `float` |
+| `binary_double` | `double` |
+| `xmltype` | `string` |
+| `rowid`, `urowid` | `string` |
+| `sdo_geometry` | Spatial. Set `Settings.DisableGeographyTypes = true` to skip |
+
+If a `number(1)` column is really a small integer rather than a flag, override it:
+
+```csharp
+Settings.UpdateColumn = delegate(Column column, Table table, List<EnumDefinition> enumDefinitions, List<JsonColumnMapping> jsonColumnMappings)
+{
+    if (table.DbName == "ORDERS" && column.DbName == "PRIORITY")
+        column.PropertyType = "int";
+};
+```
+
+## See also
+
+* [Connection strings](ConnectionString)
+* [Filtering](Filtering)
+* [Settings Reference](Settings-Reference)
+* [Upgrading from v3 to v4](Upgrading-from-v3-to-v4)
+* [Oracle ODP.NET documentation](https://www.oracle.com/database/technologies/appdev/dotnet/odp.html)

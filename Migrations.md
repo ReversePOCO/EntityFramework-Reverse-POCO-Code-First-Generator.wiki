@@ -30,7 +30,7 @@ Add-Migration Init -IgnoreChanges    # EF 6 only
 
 ### Step 3: Remove the generator
 
-Once migrations are set up, delete the `Database.tt` and `EF.Reverse.POCO.v3.ttinclude` files. Inform your DBAs that the schema is now managed via code-first migrations.
+Once migrations are set up, delete the `Database.tt` and `EF.Reverse.POCO.v4.ttinclude` files. Inform your DBAs that the schema is now managed via code-first migrations.
 
 ---
 
@@ -77,4 +77,4 @@ This approach keeps the generated code in source control and synchronized with t
 
 - **Do not run the generator on a CI/CD build server.** If the build server database differs from the development database, the generated code will differ — causing hard-to-diagnose bugs. Generate once during development and commit the results to source control.
 - Generated code is static — it does not change unless you explicitly re-run the generator.
-- See [Could this project be run by a script/build process?](Could-this-project-be-run-by-a-scripty-build-process-such-as-scripty) for more details on automation.
+- See [Could this project be run by a script/build process?](Could-this-project-be-run-by-a-script-build-process-such-as-scripty) for more details on automation.

@@ -13,7 +13,6 @@ All settings are members of the static `Settings` class. Unless noted otherwise,
    * [Settings.ConnectionString](#settingsconnectionstring)
    * [Settings.ConnectionStringName](#settingsconnectionstringname)
    * [Settings.ConnectionStringActions](#settingsconnectionstringactions)
-   * [Settings.FileManagerType](#settingsfilemanagertype)
    * [Settings.DbContextName](#settingsdbcontextname)
    * [Settings.Namespace](#settingsnamespace)
    * [Settings.GenerateSeparateFiles](#settingsgenerateseparatefiles)
@@ -93,8 +92,6 @@ All settings are members of the static `Settings` class. Unless noted otherwise,
    * [Settings.DisableGeographyTypes](#settingsdisablegeographytypes)
 * [SQL Server-Specific](#sql-server-specific)
    * [Settings.IncludeQueryTraceOn9481Flag](#settingsincludequerytraceon9481flag)
-* [Plugin / Custom Reader](#plugin--custom-reader)
-   * [Settings.DatabaseReaderPlugin](#settingsdatabasereaderplugin)
 * [Multi-Context Generation](#multi-context-generation)
    * [Settings.GenerateSingleDbContext](#settingsgeneratesingledbcontext)
    * [Settings.MultiContextSettingsConnectionString](#settingsmulticontextsettingsconnectionstring)
@@ -117,14 +114,14 @@ All settings are members of the static `Settings` class. Unless noted otherwise,
 **Type:** `DatabaseType` enum
 **Default:** `DatabaseType.SqlServer`
 
-Specifies the database provider used to read the schema. See [Common Settings Types Explained](Common-Settings-Types-explained) for all values.
+Specifies the database provider used to read the schema. See [Common Settings Types Explained](Common-Settings-Types-Explained) for all values.
 
 ```csharp
 Settings.DatabaseType = DatabaseType.SqlServer;   // SQL Server
 Settings.DatabaseType = DatabaseType.PostgreSQL;  // PostgreSQL
 Settings.DatabaseType = DatabaseType.SQLite;      // SQLite
-Settings.DatabaseType = DatabaseType.SqlCe;       // SQL Server Compact
-Settings.DatabaseType = DatabaseType.Plugin;      // Custom plugin DLL
+Settings.DatabaseType = DatabaseType.MySql;       // MySQL and MariaDB
+Settings.DatabaseType = DatabaseType.Oracle;      // Oracle
 ```
 
 ---
@@ -202,18 +199,13 @@ Settings.ConnectionStringActions = ".EnableRetryOnFailure(maxRetryCount: 10, max
 
 ---
 
-### Settings.FileManagerType
-**Type:** `FileManagerType` enum
-**Default:** `FileManagerType.EfCore`
+### Settings.FileManagerType (removed in v4)
 
-Controls how generated files are written. See [Common Settings Types Explained](Common-Settings-Types-explained).
-
-```csharp
-Settings.FileManagerType = FileManagerType.EfCore;      // .NET Core / .NET 5+ projects
-Settings.FileManagerType = FileManagerType.VisualStudio; // .NET Framework 4.x projects
-```
+Generated files are now always written the same way, so this setting no longer exists. Delete the line from
+your `.tt` when upgrading - see [Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
 
 ---
+
 
 ### Settings.DbContextName
 **Type:** `string`
@@ -257,7 +249,6 @@ Settings.GenerateSeparateFiles = false; // Single file
 ### Settings.ContextFolder
 **Type:** `string`
 **Default:** `""`
-**Only used when:** `GenerateSeparateFiles = true` and `FileManagerType = EfCore`
 
 Sub-folder for the generated `DbContext` file.
 
@@ -975,20 +966,23 @@ When `true`, adds `OPTION (QUERYTRACEON 9481)` to schema queries. Use this if SQ
 
 ---
 
-## Plugin / Custom Reader
+## Removed in v4
 
 ### Settings.DatabaseReaderPlugin
-**Type:** `string`
-**Default:** `""`
 
-Specifies a custom DLL to use as the database schema reader (for `DatabaseType.Plugin`).
+**Removed.** `Settings.DatabaseReaderPlugin` and `DatabaseType.Plugin` let you supply your own schema reader as
+a .NET Framework assembly loaded into the T4 host. Database reading now happens in the separate `efrpg` tool,
+so there is nothing to load it into.
 
-```csharp
-Settings.DatabaseType         = DatabaseType.Plugin;
-Settings.DatabaseReaderPlugin = @"c:\Path\YourDatabaseReader.dll,Full.Name.Of.Class.Including.Namespace";
-```
+If you were using one, please open an issue describing what your plugin did. If it read a database EFRPG does
+not support, that is a case for adding the dialect to the tool.
+
+### Settings.FileManagerType
+
+**Removed.** See above.
 
 ---
+
 
 ## Multi-Context Generation
 
@@ -996,7 +990,7 @@ Settings.DatabaseReaderPlugin = @"c:\Path\YourDatabaseReader.dll,Full.Name.Of.Cl
 **Type:** `bool`
 **Default:** `true`
 
-When `false`, enables multi-context generation mode. See [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go).
+When `false`, enables multi-context generation mode. See [Generating multiple database contexts in a single go](Generating-Multiple-Database-Contexts-in-a-Single-Go).
 
 ---
 

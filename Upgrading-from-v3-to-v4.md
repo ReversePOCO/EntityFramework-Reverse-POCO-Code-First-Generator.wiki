@@ -26,7 +26,7 @@ Running the reader as its own .NET 10 process removes all of that. It also means
 | v3 | `<Database>.tt`, `EF.Reverse.POCO.v3.ttinclude` |
 | v4 | `<Database>.tt`, `EF.Reverse.POCO.v4.ttinclude`, plus the `efrpg` global tool |
 
-As with the v2 to v3 upgrade, the `v4` in the file name means **v3 and v4 coexist safely in the same project**.
+The `v4` in the file name means **v3 and v4 coexist safely in the same project**.
 Each `.tt` file names the include it wants on its first line, so you can migrate one template at a time and leave
 the rest on v3 until you are ready. Delete `EF.Reverse.POCO.v3.ttinclude` once nothing includes it any more.
 
@@ -178,8 +178,7 @@ and replace it with this:
 
 Note the last line is `#>` on its own, not `fileManagement.Process(true);#>`.
 
-The easiest way to get this right is to diff your `Database.tt` against `Hello1.tt` from step 3, exactly as the
-v2 to v3 upgrade suggested.
+The easiest way to get this right is to diff your `Database.tt` against the vanilla `Hello1.tt` from step 3.
 
 ### 4c. Only if you customised the foreign key naming callback
 

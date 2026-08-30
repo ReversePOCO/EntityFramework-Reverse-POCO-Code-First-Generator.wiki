@@ -17,7 +17,6 @@ Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore10; // Or Ef6, EfCore8, EfCore9
 Settings.GeneratorType    = GeneratorType.EfCore;  // Or Ef6
 Settings.UseMappingTables = false;
-Settings.FileManagerType  = FileManagerType.EfCore;
 Settings.ConnectionString = "Data Source=(local);Initial Catalog=EfrpgTest;Integrated Security=True;Encrypt=false;TrustServerCertificate=true";
 Settings.ConnectionStringName = "MyDbContext";
 Settings.GenerateSeparateFiles = false;

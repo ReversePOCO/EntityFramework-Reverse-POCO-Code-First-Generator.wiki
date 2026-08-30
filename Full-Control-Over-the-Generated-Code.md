@@ -136,7 +136,7 @@ The generator provides extensive customisation through settings and callbacks. H
 ## Database-Specific Features
 - Spatial / geography types (`Settings.DisableGeographyTypes`) — see [Spatial Types](Spatial-Types)
 - HierarchyId — see [HierarchyId](HierarchyId)
-- RowVersion / timestamp concurrency tokens — see [RowVersion and TimeStamp Columns](RowVersion-and-TimeStamp-Columns)
+- RowVersion / timestamp concurrency tokens — see [RowVersion and TimeStamp Columns](RowVersion-and-TimeStamp-columns)
 - HiLo sequences for identity columns (`Settings.HiLoSequences`)
 - SQL Server 2014 query trace flag (`Settings.IncludeQueryTraceOn9481Flag`)
 - Extended properties as comments or attributes (`column.ExtendedProperties`)
@@ -147,4 +147,4 @@ The generator provides extensive customisation through settings and callbacks. H
 - Generate many `DbContext` classes in a single pass from database-stored settings
 - Per-context table/column/schema filtering
 - Per-context templates
-- See [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go)
+- See [Generating multiple database contexts in a single go](Generating-Multiple-Database-Contexts-in-a-Single-Go)

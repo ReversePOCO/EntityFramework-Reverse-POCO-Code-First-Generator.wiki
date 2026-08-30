@@ -1,6 +1,6 @@
 ## Multi-Context Generation
 
-Multi-context generation does not use `FilterSettings`. See [Generating multiple database contexts in a single go](Generating-multiple-database-contexts-in-a-single-go).
+Multi-context generation does not use `FilterSettings`. See [Generating multiple database contexts in a single go](Generating-Multiple-Database-Contexts-in-a-Single-Go).
 
 ## Single-Context Generation
 
@@ -115,7 +115,7 @@ public class MyTableFilter : IFilterType<Table>
 #>
 ```
 
-Include it at the top of `Database.tt` (after the `EF.Reverse.POCO.v3.ttinclude` include):
+Include it at the top of `Database.tt` (after the `EF.Reverse.POCO.v4.ttinclude` include):
 
 ```
 <#@ include file="Filters.ttinclude" #>

@@ -7,26 +7,27 @@ Specifies which database provider to use for reverse engineering.
 ```csharp
 public enum DatabaseType
 {
-    SqlServer,   // Microsoft SQL Server (fully supported)
-    SqlCe,       // SQL Server Compact Edition (fully supported)
-    SQLite,      // SQLite (fully supported)
-    Plugin,      // Custom plugin — see Settings.DatabaseReaderPlugin
-    PostgreSQL,  // PostgreSQL (fully supported)
-    MySql,       // Not yet fully implemented
-    Oracle       // Not yet fully implemented
+    SqlServer,   // Microsoft SQL Server
+    SQLite,      // SQLite
+    PostgreSQL,  // PostgreSQL
+    MySql,       // MySQL and MariaDB
+    Oracle       // Oracle
 }
 ```
+
+All five are fully supported. This selects the reader inside the `efrpg` tool, and therefore what SQL is used
+to interrogate your schema. Each database has its own page covering connection strings, permissions and
+dialect quirks: [SQL Server](SQL-Server), [PostgreSQL](PostgreSQL), [MySQL](MySQL), [Oracle](Oracle),
+[SQLite](SQLite).
 
 **Example:**
 ```csharp
 Settings.DatabaseType = DatabaseType.SqlServer;
 ```
 
-For `Plugin`, specify the DLL path:
-```csharp
-Settings.DatabaseType       = DatabaseType.Plugin;
-Settings.DatabaseReaderPlugin = "c:\\Path\\YourDatabaseReader.dll,Full.Name.Of.Class.Including.Namespace";
-```
+**Changed in v4:** `SqlCe` (SQL Server Compact) and `Plugin` have been removed, and MySQL and Oracle are now
+fully implemented rather than placeholders. See [Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
+
 
 ---
 
@@ -61,7 +62,7 @@ Settings.TemplateFolder = @"c:\path_to_your_templates";
 Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
 ```
 
-See [Custom file-based templates](Custom-file-based-templates) for details.
+See [Custom file-based templates](Custom-File‐Based-Templates) for details.
 
 ---
 
@@ -95,35 +96,19 @@ Settings.GeneratorType = GeneratorType.EfCore;
 
 ---
 
-## Settings.FileManagerType
+## Settings.FileManagerType (removed in v4)
 
-Controls how generated files are written to disk and integrated with Visual Studio.
+This chose between driving Visual Studio to add and remove project files, and writing files straight to disk.
+**It no longer exists.** v4 always writes files to disk, which is what SDK-style projects want and what almost
+everybody was already selecting. Delete the line from your `.tt` when upgrading - see
+[Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
 
-```csharp
-public enum FileManagerType
-{
-    VisualStudio, // .NET 4.x projects: uses EF6.Utility.CS.ttinclude to add/remove files from the VS project
-    EfCore,       // .NET Core projects: writes files directly; VS auto-detects them
-    Custom,       // [Obsolete] Use EfCore instead
-    Null          // For testing only — no files are written
-}
-```
-
-**How to choose:**
-
-Open your `.csproj` file in a text editor:
-- If it **does NOT** list individual `.cs` files with `<Compile Include="..." />` → use `FileManagerType.EfCore`
-- If it **does** list individual files → use `FileManagerType.VisualStudio`
-
-All modern SDK-style projects (ASP.NET Core, .NET 5+) use `FileManagerType.EfCore`.
-
-**Example:**
-```csharp
-Settings.FileManagerType = FileManagerType.EfCore; // .NET Core / .NET 5+
-Settings.FileManagerType = FileManagerType.VisualStudio; // .NET Framework 4.x
-```
+If your project is an old-style, non-SDK `.csproj` that lists every file with `<Compile Include="..." />`, the
+generated files will appear on disk but not in the project. Add them once by hand, or migrate the project to
+the SDK style.
 
 ---
+
 
 ## Settings.OnConfiguration
 
