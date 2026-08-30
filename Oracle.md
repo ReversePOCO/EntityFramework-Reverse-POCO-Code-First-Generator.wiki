@@ -62,7 +62,7 @@ environment variable.
 ## Permissions
 
 ```sql
-GRANT CREATE SESSION TO efrpg_reader;
+GRANT CREATE SESSION TO your_schema_user;
 ```
 
 plus visibility of the objects you want to read. The `ALL_*` dictionary views are granted to `PUBLIC` on a
