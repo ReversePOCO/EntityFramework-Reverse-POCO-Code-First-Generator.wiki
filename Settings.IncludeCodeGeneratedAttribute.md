@@ -47,7 +47,7 @@ is the generator's own.
 
 <!-- docsample: IncludeCodeGeneratedAttribute/true -->
 ```csharp
-    [GeneratedCode("EF.Reverse.POCO.Generator", "v4.0.0")]
+    [GeneratedCode("EF.Reverse.POCO.Generator", "v4.x.x")]
     // Category
     public class Category
     {
