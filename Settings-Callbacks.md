@@ -1,5 +1,20 @@
 The generator exposes a rich set of callbacks (delegates) that let you hook into the generation pipeline. Set them in `Database.tt` to customize the generated output.
 
+> **Most callbacks now have a page of their own**, with the generated code before and after:
+> [TableRename](Settings.TableRename) | [UpdateTable](Settings.UpdateTable) | [UpdateColumn](Settings.UpdateColumn) |
+> [ViewProcessing](Settings.ViewProcessing) | [WriteInsideClassBody](Settings.WriteInsideClassBody) |
+> [ForeignKeyName](Settings.ForeignKeyName) | [ForeignKeyFilterFunc](Settings.ForeignKeyFilterFunc) |
+> [ForeignKeyAnnotationsProcessing](Settings.ForeignKeyAnnotationsProcessing) |
+> [AddExtraForeignKeys](Settings.AddExtraForeignKeys) | [MappingTableRename](Settings.MappingTableRename) |
+> [StoredProcedureRename](Settings.StoredProcedureRename) |
+> [StoredProcedureReturnModelRename](Settings.StoredProcedureReturnModelRename) |
+> [StoredProcedureReturnTypes and the return model callbacks](Settings.StoredProcedureReturnTypes) |
+> [the enum callbacks](Settings.Enumerations) | [AddJsonColumnMappings](Settings.AddJsonColumnMappings) |
+> [AddOwnedEntityMappings](Settings.AddOwnedEntityMappings) | [ColumnIdentity](Settings.ColumnIdentity) |
+> [the MultiContextAllFields callbacks](Settings.MultiContextAllFieldsProcessing)
+>
+> This page keeps the overview of how they fit together. [Settings A-Z](Settings-Reference) is the full index.
+
 ---
 
 ## Table Callbacks

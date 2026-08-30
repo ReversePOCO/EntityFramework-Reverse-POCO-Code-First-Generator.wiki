@@ -15,21 +15,11 @@
 
 ### Settings
 
+* [Settings A-Z](Settings-Reference) - every setting, with a page each
 * [Common Settings Types Explained](Common-Settings-Types-Explained)
-* [Settings Reference](Settings-Reference)
 * [Settings Callbacks](Settings-Callbacks)
-* [Settings.OnConfiguration](Settings.OnConfiguration)
+* [Settings runtime values and helpers](Settings.Runtime-Values)
 * [Filtering](Filtering)
-
-### Settings in depth
-
-*One page per setting. Being written - see [Settings Reference](Settings-Reference) for the rest.*
-
-* [Settings.ElementsToGenerate](Settings.ElementsToGenerate)
-* [Settings.OnConfiguration](Settings.OnConfiguration)
-* [Settings.PrependSchemaNameForTable](Settings.PrependSchemaNameForTable)
-* [Settings.UpdateColumn](Settings.UpdateColumn)
-* [Settings.UsePrivateSetterForComputedColumns](Settings.UsePrivateSetterForComputedColumns)
 * [Full Control Over the Generated Code](Full-Control-Over-the-Generated-Code)
 
 ### Modelling

@@ -147,7 +147,7 @@ upgrading.
 **Shaping the output**
 
 - [Common Settings Types Explained](Common-Settings-Types-Explained) - the settings you must get right
-- [Settings Reference](Settings-Reference) - every setting
+- [Settings A-Z](Settings-Reference) - every setting, with a page each showing the generated code before and after
 - [Settings Callbacks](Settings-Callbacks) - the delegates that let you rename and reshape anything
 - [Filtering](Filtering) - generate only the tables you need
 - [Full Control Over the Generated Code](Full-Control-Over-the-Generated-Code)

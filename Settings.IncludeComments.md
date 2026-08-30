@@ -132,6 +132,7 @@ setting.
         /// </summary>
         public string Title { get; set; } // Title (length: 100)
         public byte[] RowVersion { get; set; } // RowVersion (length: 8)
+        public int? ReviewedByUserId { get; set; } // ReviewedByUserId
     }
 ```
 
@@ -145,6 +146,7 @@ setting.
         public int DocumentId { get; set; } // DocumentId (Primary key)
         public string Title { get; set; } // Title (length: 100)
         public byte[] RowVersion { get; set; } // RowVersion (length: 8)
+        public int? ReviewedByUserId { get; set; } // ReviewedByUserId
     }
 ```
 

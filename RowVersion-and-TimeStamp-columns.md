@@ -37,6 +37,29 @@ CREATE TABLE TimestampNullable
 
 When executed, SQL Server converts the ROWVERSION to a TIMESTAMP. However, to be thorough I will test all scenarios.
 
+## What the generator produces
+
+A `rowversion` column comes through as `byte[]`:
+
+<!-- docsample: RowVersion/document -->
+```csharp
+    // Document
+    public class Document
+    {
+        public int DocumentId { get; set; } // DocumentId (Primary key)
+
+        /// <summary>
+        /// The title shown to users. Not the file name.
+        /// </summary>
+        public string Title { get; set; } // Title (length: 100)
+        public byte[] RowVersion { get; set; } // RowVersion (length: 8)
+        public int? ReviewedByUserId { get; set; } // ReviewedByUserId
+    }
+```
+
+The rest of this page is about which EF configuration to pair it with, which is the part that is not
+obvious.
+
 ## Entity Configuration
 
 In each test, the configuration was changed to include a combination of the following:

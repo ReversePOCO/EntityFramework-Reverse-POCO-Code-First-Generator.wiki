@@ -27,6 +27,65 @@ FilterSettings.IncludeScalarValuedFunctions = false;  // Include scalar-valued f
 
 > **Note:** If `IncludeTableValuedFunctions` or `IncludeScalarValuedFunctions` is `true`, `IncludeStoredProcedures` is automatically set to `true`.
 
+### What IncludeViews actually changes
+
+Against a schema containing one view, `dbo.ActiveStudent`, these are the types generated. Only the type
+declarations are shown.
+
+**`FilterSettings.IncludeViews = true`**
+
+<!-- docsample: IncludeViews/true -->
+```csharp
+public interface IMyDbContext : IDisposable
+public class MyDbContext : DbContext, IMyDbContext
+public class MyDbContextFactory : IDesignTimeDbContextFactory<MyDbContext>
+public class ActiveStudent
+public class Course
+public class Document
+public class OrderLineItem
+public class Student
+public class StudentCourse
+public class ActiveStudentConfiguration : IEntityTypeConfiguration<ActiveStudent>
+public class CourseConfiguration : IEntityTypeConfiguration<Course>
+public class DocumentConfiguration : IEntityTypeConfiguration<Document>
+public class OrderLineItemConfiguration : IEntityTypeConfiguration<OrderLineItem>
+public class StudentConfiguration : IEntityTypeConfiguration<Student>
+public class StudentCourseConfiguration : IEntityTypeConfiguration<StudentCourse>
+public class GetCourseReportReturnModel
+public class ResultSetModel1
+public class ResultSetModel2
+public class GetStudentsByCourseReturnModel
+public class sales_GetOrderTotalsReturnModel
+```
+
+**`FilterSettings.IncludeViews = false`**
+
+<!-- docsample: IncludeViews/false -->
+```csharp
+public interface IMyDbContext : IDisposable
+public class MyDbContext : DbContext, IMyDbContext
+public class MyDbContextFactory : IDesignTimeDbContextFactory<MyDbContext>
+public class Course
+public class Document
+public class OrderLineItem
+public class Student
+public class StudentCourse
+public class CourseConfiguration : IEntityTypeConfiguration<Course>
+public class DocumentConfiguration : IEntityTypeConfiguration<Document>
+public class OrderLineItemConfiguration : IEntityTypeConfiguration<OrderLineItem>
+public class StudentConfiguration : IEntityTypeConfiguration<Student>
+public class StudentCourseConfiguration : IEntityTypeConfiguration<StudentCourse>
+public class GetCourseReportReturnModel
+public class ResultSetModel1
+public class ResultSetModel2
+public class GetStudentsByCourseReturnModel
+public class sales_GetOrderTotalsReturnModel
+```
+
+A view generates an entity and a configuration class like any table. Because a view has no declared primary
+key, use [`Settings.ViewProcessing`](Settings.ViewProcessing) to say which columns identify a row - without
+it, every non-nullable column becomes part of a composite key.
+
 ### Schema Filtering
 
 Control which database schemas are included or excluded:

@@ -14,9 +14,42 @@ Two small settings about nullability that are easy to confuse with each other an
 
 Pure syntax. `true` gives `int?`; `false` gives `Nullable<int>`.
 
+`Document.ReviewedByUserId` is a nullable `int`.
+
+### `true` (default)
+
+<!-- docsample: NullableShortHand/true -->
 ```csharp
-public int? CategoryId { get; set; }        // true - the default
-public Nullable<int> CategoryId { get; set; } // false
+    // Document
+    public class Document
+    {
+        public int DocumentId { get; set; } // DocumentId (Primary key)
+
+        /// <summary>
+        /// The title shown to users. Not the file name.
+        /// </summary>
+        public string Title { get; set; } // Title (length: 100)
+        public byte[] RowVersion { get; set; } // RowVersion (length: 8)
+        public int? ReviewedByUserId { get; set; } // ReviewedByUserId
+    }
+```
+
+### `false`
+
+<!-- docsample: NullableShortHand/false -->
+```csharp
+    // Document
+    public class Document
+    {
+        public int DocumentId { get; set; } // DocumentId (Primary key)
+
+        /// <summary>
+        /// The title shown to users. Not the file name.
+        /// </summary>
+        public string Title { get; set; } // Title (length: 100)
+        public byte[] RowVersion { get; set; } // RowVersion (length: 8)
+        public System.Nullable<int> ReviewedByUserId { get; set; } // ReviewedByUserId
+    }
 ```
 
 The two are the same type. The compiler treats `int?` as an alias for `Nullable<int>`, so this changes nothing
