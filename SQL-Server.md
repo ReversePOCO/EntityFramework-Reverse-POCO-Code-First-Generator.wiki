@@ -102,7 +102,10 @@ Multiple schemas are read in one pass. By default the schema name is prepended t
 that `dbo.Order` and `sales.Order` do not collide:
 
 * `dbo.Hello` becomes `Hello` - `dbo` is never prepended
-* `abc.Hello` becomes `Abc_Hello`
+* `abc.Hello` becomes `abc_Hello`
+
+Note the schema keeps the case the database gives it. It is prepended verbatim, unlike the table name, which is
+singularised and PascalCased.
 
 Turn it off with `Settings.PrependSchemaName = false`, or control it per table with
 `Settings.PrependSchemaNameForTable`.

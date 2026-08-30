@@ -4,6 +4,10 @@ This page documents all settings available in `Database.tt`. Settings are applie
 
 All settings are members of the static `Settings` class. Unless noted otherwise, they apply to both EF 6 and EF Core.
 
+**"Default" below means the value the shipped `Database.tt` assigns**, which is what you actually get in a new
+file. A few of those differ from the `Settings` class field initialiser; the `.tt` line is the one that runs
+last, so it is the one that counts.
+
 <!-- Start Document Outline -->
 
 * [Core / Required Settings](#core--required-settings)
@@ -14,13 +18,17 @@ All settings are members of the static `Settings` class. Unless noted otherwise,
    * [Settings.ConnectionStringName](#settingsconnectionstringname)
    * [Settings.ConnectionStringActions](#settingsconnectionstringactions)
    * [Settings.DbContextName](#settingsdbcontextname)
+   * [Settings.DbContextInterfaceName](#settingsdbcontextinterfacename)
    * [Settings.Namespace](#settingsnamespace)
+   * [Settings.UseFileScopedNamespaces](#settingsusefilescopednamespaces)
+   * [Settings.TemplateFolder](#settingstemplatefolder)
    * [Settings.GenerateSeparateFiles](#settingsgenerateseparatefiles)
 * [Output File Organization](#output-file-organization)
    * [Settings.ContextFolder](#settingscontextfolder)
    * [Settings.InterfaceFolder](#settingsinterfacefolder)
    * [Settings.PocoFolder](#settingspocofolder)
    * [Settings.PocoConfigurationFolder](#settingspococonfigurationfolder)
+   * [Settings.OwnedEntityFolder](#settingsownedentityfolder)
    * [Settings.UseFolderNameInNamespace](#settingsusefoldernameinnamespace)
 * [Elements to Generate](#elements-to-generate)
    * [Settings.ElementsToGenerate](#settingselementstogenerate)
@@ -36,6 +44,7 @@ All settings are members of the static `Settings` class. Unless noted otherwise,
    * [Settings.AddParameterlessConstructorToDbContext](#settingsaddparameterlessconstructortodbcontext)
    * [Settings.AddIDbContextFactory](#settingsaddidbcontextfactory)
    * [Settings.AddUnitTestingDbContext](#settingsaddunittestingdbcontext)
+   * [Settings.FakeDbContextInDebugOnlyMode](#settingsfakedbcontextindebugonlymode)
    * [Settings.UseInheritedBaseInterfaceFunctions](#settingsuseinheritedbaseinterfacefunctions)
    * [Settings.AdditionalContextInterfaceItems](#settingsadditionalcontextinterfaceitems)
    * [Settings.DbContextClassModifiers](#settingsdbcontextclassmodifiers)
@@ -64,6 +73,7 @@ All settings are members of the static `Settings` class. Unless noted otherwise,
    * [Settings.TrimCharFields](#settingstrimcharfields)
 * [Schema Settings](#schema-settings)
    * [Settings.PrependSchemaName](#settingsprependschemaname)
+   * [Settings.DefaultSchema](#settingsdefaultschema)
 * [Configuration Class Settings](#configuration-class-settings)
    * [Settings.ConfigurationClassName](#settingsconfigurationclassname)
 * [Stored Procedure Settings](#stored-procedure-settings)
@@ -86,21 +96,25 @@ All settings are members of the static `Settings` class. Unless noted otherwise,
    * [Settings.AdditionalFileFooterText](#settingsadditionalfilefootertext)
    * [Settings.AdditionalReverseNavigationsDataAnnotations](#settingsadditionalreversenavigationsdataannotations)
    * [Settings.AdditionalForeignKeysDataAnnotations](#settingsadditionalforeignkeysdataannotations)
+   * [Settings.GenerationLanguage / Settings.FileExtension](#settingsgenerationlanguage--settingsfileextension)
 * [Performance](#performance)
    * [Settings.CommandTimeout](#settingscommandtimeout)
 * [Geography / Spatial Types](#geography--spatial-types)
    * [Settings.DisableGeographyTypes](#settingsdisablegeographytypes)
 * [SQL Server-Specific](#sql-server-specific)
    * [Settings.IncludeQueryTraceOn9481Flag](#settingsincludequerytraceon9481flag)
+* [Removed in v4](#removed-in-v4)
+   * [Settings.DatabaseReaderPlugin](#settingsdatabasereaderplugin)
+   * [Settings.FileManagerType](#settingsfilemanagertype)
 * [Multi-Context Generation](#multi-context-generation)
    * [Settings.GenerateSingleDbContext](#settingsgeneratesingledbcontext)
    * [Settings.MultiContextSettingsConnectionString](#settingsmulticontextsettingsconnectionstring)
+   * [Settings.MultiContextAttributeDelimiter](#settingsmulticontextattributedelimiter)
+   * [Settings.MultiContextSettingsPlugin](#settingsmulticontextsettingsplugin)
 * [HiLo Sequences](#hilo-sequences)
    * [Settings.HiLoSequences](#settingshilosequences)
 * [Enumerations](#enumerations)
    * [Settings.Enumerations](#settingsenumerations)
-* [Foreign Key Naming Strategy](#foreign-key-naming-strategy)
-   * [Settings.ForeignKeyNamingStrategy](#settingsforeignkeynamingstrategy)
 * [Mapping Tables (EF 6 only)](#mapping-tables-ef-6-only)
    * [Settings.UseMappingTables](#settingsusemappingtables)
 
@@ -199,14 +213,6 @@ Settings.ConnectionStringActions = ".EnableRetryOnFailure(maxRetryCount: 10, max
 
 ---
 
-### Settings.FileManagerType (removed in v4)
-
-Generated files are now always written the same way, so this setting no longer exists. Delete the line from
-your `.tt` when upgrading - see [Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
-
----
-
-
 ### Settings.DbContextName
 **Type:** `string`
 **Default:** `"MyDbContext"`
@@ -219,15 +225,49 @@ Settings.DbContextName = "NorthwindDbContext";
 
 ---
 
+### Settings.DbContextInterfaceName
+**Type:** `string`
+**Default:** `"I" + DbContextName`
+
+The name of the generated context interface. Commented out in `Database.tt`; uncomment to override. Set it to
+an empty string to generate a `DbContext` that implements no interface.
+
+```csharp
+Settings.DbContextInterfaceName = "INorthwind";
+Settings.DbContextInterfaceName = "";  // No interface
+```
+
+---
+
 ### Settings.Namespace
 **Type:** `string`
-**Default:** `typeof(Settings).Namespace`
+**Default:** `DefaultNamespace`
 
-The namespace for all generated files. Defaults to the namespace of the project.
+The namespace for all generated files. `DefaultNamespace` is supplied by the T4 host and resolves to your
+project's root namespace. Use double quotes to override it.
 
 ```csharp
 Settings.Namespace = "MyCompany.MyProject.Data";
 ```
+
+---
+
+### Settings.UseFileScopedNamespaces
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, emits C# 10 file-scoped namespaces (`namespace X;`) instead of block-scoped (`namespace X { }`).
+Has no effect when `Settings.UseNamespace = false`. See [File-Scoped Namespaces](File‐Scoped-Namespaces).
+
+---
+
+### Settings.TemplateFolder
+**Type:** `string`
+**Default:** `Path.Combine(Settings.Root, "Templates")`
+
+Only used when `Settings.TemplateType` is one of the `FileBased*` values. The folder must contain the
+`.mustache` and `*Usings.txt` files directly. `Settings.Root` is the folder holding your `.tt` file. See
+[Custom File-Based Templates](Custom-File‐Based-Templates).
 
 ---
 
@@ -246,9 +286,24 @@ Settings.GenerateSeparateFiles = false; // Single file
 
 ## Output File Organization
 
+`Database.tt` assigns the four folder settings **inside `if (Settings.GenerateSeparateFiles)`**, so they only
+take effect when separate files are being generated. With a single output file there is nothing to put in a
+sub-folder and the values are never read.
+
+```csharp
+if (Settings.GenerateSeparateFiles)
+{
+    Settings.ContextFolder            = @"";
+    Settings.InterfaceFolder          = @"Interface";
+    Settings.PocoFolder               = @"Entities";
+    Settings.PocoConfigurationFolder  = @"Configuration";
+    Settings.UseFolderNameInNamespace = false;
+}
+```
+
 ### Settings.ContextFolder
 **Type:** `string`
-**Default:** `""`
+**Default:** `@""` (alongside the `.tt` file)
 
 Sub-folder for the generated `DbContext` file.
 
@@ -260,7 +315,7 @@ Settings.ContextFolder = @"Data";
 
 ### Settings.InterfaceFolder
 **Type:** `string`
-**Default:** `""`
+**Default:** `@"Interface"`
 
 Sub-folder for the generated interface file.
 
@@ -272,7 +327,7 @@ Settings.InterfaceFolder = @"Data\Interface";
 
 ### Settings.PocoFolder
 **Type:** `string`
-**Default:** `""`
+**Default:** `@"Entities"`
 
 Sub-folder for the generated POCO entity classes.
 
@@ -284,12 +339,25 @@ Settings.PocoFolder = @"Data\Entities";
 
 ### Settings.PocoConfigurationFolder
 **Type:** `string`
-**Default:** `""`
+**Default:** `@"Configuration"`
 
 Sub-folder for the generated Fluent API configuration mapping classes.
 
 ```csharp
 Settings.PocoConfigurationFolder = @"Data\Configuration";
+```
+
+---
+
+### Settings.OwnedEntityFolder
+**Type:** `string`
+**Default:** `""`
+
+Sub-folder for auto-generated owned entity classes. Falls back to `Settings.PocoFolder` when empty. See
+[Owned Entities](Owned-Entities).
+
+```csharp
+Settings.OwnedEntityFolder = @"Data\Owned";
 ```
 
 ---
@@ -424,6 +492,15 @@ Adds a `FakeDbContext` and `FakeDbSet` for unit testing. See [FakeDbContext](Fak
 ```csharp
 Settings.AddUnitTestingDbContext = true;
 ```
+
+---
+
+### Settings.FakeDbContextInDebugOnlyMode
+**Type:** `bool`
+**Default:** `false`
+
+When `true`, the generated `Fake*` classes are wrapped in `#if DEBUG` / `#endif` so they are excluded from
+Release builds. Only meaningful when `Settings.AddUnitTestingDbContext = true`.
 
 ---
 
@@ -655,7 +732,7 @@ Settings.AllowNullStrings = false; // string non-nullable strings (default)
 
 ### Settings.NullableReverseNavigationProperties
 **Type:** `bool`
-**Default:** `true`
+**Default:** `false`
 
 When `true`, reverse navigation properties for one-to-one relationships are nullable (`MyEntity?`), reflecting that the child may not exist.
 
@@ -712,17 +789,43 @@ Settings.TrimCharFields = true;
 **Type:** `bool`
 **Default:** `true`
 
-Controls whether the schema name is prepended to generated class names for non-default schemas.
+Controls whether the schema name is prepended to generated class names for non-default schemas. The schema is
+prepended **exactly as the database spells it** - it is not PascalCased - while the table name is singularised
+and PascalCased as usual.
 
 ```csharp
 Settings.PrependSchemaName = true;
-// dbo.Orders      → Orders
-// billing.Orders  → Billing_Orders
+// dbo.Orders      → Order
+// billing.Orders  → billing_Order
 
 Settings.PrependSchemaName = false;
-// dbo.Orders      → Orders
-// billing.Orders  → Orders (potential name conflict!)
+// dbo.Orders      → Order
+// billing.Orders  → Order (potential name conflict!)
 ```
+
+Control it per table with [`Settings.PrependSchemaNameForTable`](Settings-Callbacks), and per stored procedure
+with `Settings.PrependSchemaNameForStoredProcedure`.
+
+---
+
+### Settings.DefaultSchema
+**Type:** `string`
+**Default:** `null`
+
+The schema that is treated as the default and therefore never prepended. It is set for you by the database
+reader, so you rarely assign it yourself:
+
+| Database | Default schema |
+|----------|----------------|
+| SQL Server | `SCHEMA_NAME()`, the connected login's default schema. Falls back to `dbo` |
+| PostgreSQL | `public` |
+| MySQL / MariaDB | `DATABASE()`, i.e. whatever `Database=` names |
+| Oracle | `SYS_CONTEXT('USERENV','CURRENT_SCHEMA')`, i.e. the connected user |
+| SQLite | `main` |
+
+Note the SQL Server row: if your login's default schema is not `dbo`, then `dbo` **is** prepended and your
+`dbo` tables generate as `dbo_Order`. It is useful to *read* `Settings.DefaultSchema` inside callbacks, which
+is why `Database.tt` uses it throughout its `EnumDefinition` and `AddRelationship` examples.
 
 ---
 
@@ -799,13 +902,14 @@ When `false`, suppresses the `namespace` declaration.
 **Type:** `bool`
 **Default:** `false`
 
-When `true`, adds `#pragma warning disable` directives.
+When `true`, adds `#pragma warning disable 1591` (ignore "Missing XML Comment") to the top of each generated
+file.
 
 ---
 
 ### Settings.UseResharper
 **Type:** `bool`
-**Default:** `false`
+**Default:** `true`
 
 When `true`, adds ReSharper `// ReSharper disable` comments to suppress inspection warnings.
 
@@ -831,7 +935,7 @@ When `true`, adds a comment describing the connection settings used to generate 
 **Type:** `bool`
 **Default:** `false`
 
-When `true`, adds `[GeneratedCode("EntityFramework Reverse POCO Generator", "version")]` to generated classes.
+When `true`, adds `[GeneratedCode("EF.Reverse.POCO.Generator", "<version>")]` to generated classes.
 
 ---
 
@@ -896,6 +1000,16 @@ Lines added verbatim at the bottom of each generated file, above the closing `//
 
 ---
 
+### Settings.GenerationLanguage / Settings.FileExtension
+**Type:** `GenerationLanguage` enum / `string`
+**Default:** `GenerationLanguage.CSharp` / `".cs"`
+
+`GenerationLanguage.Javascript` swaps in a JavaScript type map and is **SQL Server only**; every other database
+falls back to C#. It changes the property types only - the templates themselves are unchanged - so treat it as
+experimental. Set `FileExtension` to match if you change it.
+
+---
+
 ### Settings.AdditionalReverseNavigationsDataAnnotations
 **Type:** `string[]`
 
@@ -943,14 +1057,19 @@ Settings.CommandTimeout = 0;    // No timeout
 
 ### Settings.DisableGeographyTypes
 **Type:** `bool`
-**Default:** `false`
+**Default:** `true`
 
-Disables generation of spatial types (`geography`, `geometry`). Required for OData compatibility.
+Disables generation of spatial types (`geography`, `geometry`). **The shipped `Database.tt` sets this to
+`true`, so spatial types are off until you turn them on.** Leaving it `true` is also what OData needs, since
+OData does not support entities with geometry/geography types.
 
 ```csharp
-Settings.DisableGeographyTypes = true;  // Disable (e.g., for OData)
-Settings.DisableGeographyTypes = false; // Enable (default)
+Settings.DisableGeographyTypes = true;  // Disable - the shipped default
+Settings.DisableGeographyTypes = false; // Enable spatial types
 ```
+
+When `true`, a stored procedure with a spatial parameter or a spatial column in its return model is not
+generated at all.
 
 See [Spatial Types](Spatial-Types) for setup.
 
@@ -1002,6 +1121,25 @@ Connection string to the database containing the multi-context settings tables. 
 
 ---
 
+### Settings.MultiContextAttributeDelimiter
+**Type:** `char`
+**Default:** `'~'`
+
+The character used to split multiple attribute values stored in one `MultiContext.*` settings column, for
+example `'[Foo]~[Bar]'`.
+
+---
+
+### Settings.MultiContextSettingsPlugin
+**Type:** `string`
+**Default:** `""`
+
+`"c:\\Path\\YourMultiDbSettingsReader.dll,Full.Name.Of.Class.Including.Namespace"`. Supplies your own reader
+for the multi-context settings instead of the built-in `MultiContext.*` tables. Setting it also stops the
+`efrpg` tool being asked to read those tables.
+
+---
+
 ## HiLo Sequences
 
 ### Settings.HiLoSequences
@@ -1030,21 +1168,6 @@ Settings.HiLoSequences = new List<HiLoSequence>
 **Type:** `List<EnumerationSettings>`
 
 Defines database tables that should be read and converted into C# enumerations. See [Enum Generation from Table Data](Enum-Generation-from-Table-Data) for full details.
-
----
-
-## Foreign Key Naming Strategy
-
-### Settings.ForeignKeyNamingStrategy
-**Type:** `ForeignKeyNamingStrategy` enum
-**Default:** `ForeignKeyNamingStrategy.Current`
-
-Controls how foreign key navigation property names are generated.
-
-```csharp
-Settings.ForeignKeyNamingStrategy = ForeignKeyNamingStrategy.Current; // Current behavior
-Settings.ForeignKeyNamingStrategy = ForeignKeyNamingStrategy.Legacy;  // Previous behavior (use if upgrading)
-```
 
 ---
 

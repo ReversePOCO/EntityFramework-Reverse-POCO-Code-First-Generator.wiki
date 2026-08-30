@@ -87,15 +87,36 @@ FilterSettings.StoredProcedureFilters.Add(new RegexIncludeFilter("Pricing.*"));
 FilterSettings.StoredProcedureFilters.Add(new RegexExcludeFilter("Calc"));
 ```
 
-## Filter Ordering
+## How the filters combine
 
-Filters run in the order they are added. You can chain include and exclude filters:
+This is the part that surprises people, so it is worth stating precisely.
+
+**An item is excluded if *any* filter in its list excludes it.** The filters are not applied in sequence to a
+shrinking set - the whole list is evaluated against each item and the answers are OR'd together. Adding
+filters can therefore only ever remove more; the order you add them in makes no difference to the result.
+
+**Multiple `RegexIncludeFilter`s of the same kind are merged into one.** Before the first item is tested, every
+`RegexIncludeFilter` in a list is combined into a single filter whose pattern is the alternation of theirs
+(`pattern1|pattern2|...`). Without that merge, two include filters would exclude everything, because nothing
+matches both. With it, an item survives if it matches **any** include pattern.
+
+So this pair:
 
 ```csharp
-// First exclude billing tables, then include only customer tables from the remainder
 FilterSettings.TableFilters.Add(new RegexExcludeFilter(".*[Bb]illing.*"));
 FilterSettings.TableFilters.Add(new RegexIncludeFilter("^[Cc]ustomer.*"));
 ```
+
+keeps the tables that match `^[Cc]ustomer.*` **and** do not match `.*[Bb]illing.*`. An exclude filter always
+wins over an include filter, whichever was added first.
+
+**The `SchemaFilters` list is applied to tables and stored procedures too**, via their schema. Excluding a
+schema excludes everything in it, without needing a table filter as well.
+
+**The `MultiContext` schema is always excluded.** `SchemaFilter`, which `AddDefaults()` installs, drops it
+because the generator reserves it for
+[multi-context generation](Generating-Multiple-Database-Contexts-in-a-Single-Go). A schema of your own with
+that name will not be generated.
 
 ## Custom Function-Based Filters
 
@@ -131,13 +152,20 @@ You can create custom filters for `Schema`, `Table`, `Column`, and `StoredProced
 
 ## Filter Types Reference
 
+All of them implement `IFilterType<T>`, whose single method `bool IsExcluded(T item)` returns `true` to drop
+the item. Every filter matches against the **database** name (`DbName`), not the generated C# name.
+
 | Class | Description |
 |---|---|
-| `RegexIncludeFilter` | Includes items whose name matches the regex |
+| `RegexIncludeFilter` | Excludes items whose name does **not** match the regex. Several of these in one list are merged into a single alternation - see above |
 | `RegexExcludeFilter` | Excludes items whose name matches the regex |
-| `PeriodFilter` | Excludes items whose name contains a period (EF does not support these) |
-| `SchemaFilter` | Extend this class to add custom schema filtering logic |
-| `TableFilter` | Extend this class to add custom table filtering logic |
-| `ColumnFilter` | Extend this class to add custom column filtering logic |
-| `StoredProcedureFilter` | Extend this class to add custom stored procedure filtering logic |
-| `HasNameFilter` | Filters items based on a name list |
+| `PeriodFilter` | Excludes items whose name contains a period (EF does not support these). Installed by default on schemas and stored procedures |
+| `SchemaFilter` | Stub class installed by `AddDefaults()`. Already excludes the reserved `MultiContext` schema |
+| `TableFilter` | Stub class installed by `AddDefaults()` |
+| `ColumnFilter` | Stub class installed by `AddDefaults()` |
+| `StoredProcedureFilter` | Stub class installed by `AddDefaults()` |
+| `HasNameFilter` | Stub class installed by `AddDefaults()`, constructed with a `FilterType` (`Schema`, `Table`, `Column`, `StoredProcedure`) so one implementation can serve all four lists |
+
+The five stub classes live inside `EF.Reverse.POCO.v4.ttinclude`, which is regenerated on every upgrade, so
+**do not edit them in place** - your changes will be lost. Write your own class implementing `IFilterType<T>`
+in a `Filters.ttinclude` as shown above, and add it to the relevant list.

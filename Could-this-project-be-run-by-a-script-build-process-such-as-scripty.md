@@ -1,3 +1,28 @@
+> ### Updated for v4
+> Most of the objection below no longer applies, and one part of it has been built.
+>
+> **The generator no longer touches Visual Studio.** `Settings.FileManagerType` is gone, and the template has no
+> dependency on `EnvDTE`, `EF6.Utility.CS.ttinclude` or `Microsoft.VisualStudio.TextTemplating`. Files are
+> always written straight to disk, for EF 6 and EF Core alike. Nothing is added to or removed from the project
+> file, so nothing makes Visual Studio ask you to reload.
+>
+> **There is a command line tool.** `efrpg` reads any of the five supported databases and writes the schema to
+> stdout as XML - see [Upgrading from v3 to v4](Upgrading-from-v3-to-v4) for its full command line. It is not
+> the "point it at a `.tt` file" tool described below: it does the *reading* half only, and the T4 template
+> still does the code generation, because the settings and callbacks in your `.tt` are C# that only T4 can
+> compile. Running the whole pipeline headlessly still means invoking T4, for example with
+> `TextTransform.exe`.
+>
+> The judgement in the rest of this page - generate deliberately during development and commit the result,
+> rather than regenerating on every build - has not changed, and is still what I recommend.
+
+---
+
+# The original answer, written for v3
+
+*Kept for context. The two paragraphs about DTE and about a future command line tool are superseded by the
+note above.*
+
 ## TLDR
 EF6 = No, EFCore = Yes (see warning below).
 

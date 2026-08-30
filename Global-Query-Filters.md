@@ -2,14 +2,16 @@ EF Core's [global query filters](https://learn.microsoft.com/en-us/ef/core/query
 
 ## Setup
 
-Since the generated `DbContext` is sealed by default, you need to make it `partial` first.
+The generated `DbContext` is `public` but **not `partial`** by default, and the `OnModelCreatingPartial` hook is
+only emitted for a partial class. So make it partial first.
 
 In `Database.tt`:
 ```csharp
 Settings.DbContextClassModifiers = "public partial";
 ```
 
-The generator then emits a call to `OnModelCreatingPartial` inside `OnModelCreating`:
+The generator then emits a call to `OnModelCreatingPartial` inside `OnModelCreating`, along with
+`InitializePartial`, `DisposePartial` and `OnCreateModelPartial`:
 
 ```csharp
 // Generated code (do not edit)

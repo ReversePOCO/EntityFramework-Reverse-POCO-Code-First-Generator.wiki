@@ -46,11 +46,22 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public, sales TO efrpg_reader;
 | Column comments | ✔ | `COMMENT ON COLUMN` is read and emitted as an XML doc comment. See [Extended Property Names Feature](Extended-Property-Names-Feature) |
 | Sequences | ✔ | Sequences created implicitly to back a `serial` or identity column are correctly excluded |
 | Triggers | ✔ | |
-| Stored procedures and functions | ✔ | |
-| Stored procedure result models | ✔ | Built from the catalogue, so nothing is executed to discover them |
+| Stored procedures and functions | ✔ | Signatures and parameters, so callers are generated |
+| Function result models | ✔ | Read from `pg_proc`, so nothing is executed to discover them. See below |
 | Array columns | ✔ | See below |
 | Synonyms | n/a | PostgreSQL has none |
 | Temporal tables | n/a | |
+
+### Function result models
+
+Return models are produced for **functions that return a set** - `RETURNS TABLE(...)`, `RETURNS SETOF ...`, or
+a `record` - which the generator treats as table-valued functions. They are read straight out of `pg_proc`, so
+unlike SQL Server nothing is executed to discover the shape and no `EXECUTE` permission is needed. PostgreSQL
+has no equivalent of `SET FMTONLY`, so reading them any other way would mean running the function for real,
+side effects and all.
+
+A PostgreSQL `PROCEDURE` (`CREATE PROCEDURE`, called with `CALL`) returns no result set, so it gets a caller
+but no return model. That is PostgreSQL's own semantics, not a gap in the generator.
 
 ## Case sensitivity - the thing that catches everyone out
 
@@ -78,7 +89,10 @@ The default schema is `public`, and every schema your user can see is read in on
 schema prefixed unless it is the default:
 
 * `public.hello` becomes `Hello`
-* `sales.hello` becomes `Sales_Hello`
+* `sales.hello` becomes `sales_Hello`
+
+The schema is prepended verbatim, keeping whatever case PostgreSQL stores - which after identifier folding is
+usually lower case. Only the table name is PascalCased.
 
 Restrict what is read with a schema filter:
 

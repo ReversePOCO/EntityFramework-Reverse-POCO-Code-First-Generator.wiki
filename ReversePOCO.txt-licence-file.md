@@ -8,7 +8,7 @@ Name this file `ReversePOCO.txt`
 
 Please do not change any text within the licence.
 
-There are five parts to the licence:
+There are five parts to the licence, plus a signature over them:
 
 1. **Registered to**: This is the name of the user/department/team to whom the licence belongs.
 1. **Company**: This is the name of the company to which the licence belongs. If it is an individual purchasing the licence who is not employed by a company, then this will be `n/a` meaning this is not applicable. If it is a free non-commercial licence, this will say `n/a (non-commercial use only)`.

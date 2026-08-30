@@ -166,7 +166,6 @@ Settings.ElementsToGenerate = Elements.Context | Elements.Interface;
 ## CommentsStyle (Settings.IncludeComments / Settings.IncludeExtendedPropertyComments)
 
 ```csharp
-[Flags]
 public enum CommentsStyle
 {
     None,           // No comments generated
@@ -174,6 +173,10 @@ public enum CommentsStyle
     AtEndOfField    // Comments placed at end of the property line
 }
 ```
+
+This is **not** a flags enum - pick exactly one value, do not combine them with `|`. The two settings are
+independent, so you can put schema comments at the end of the line and extended properties in summary blocks,
+which is what the shipped `Database.tt` does.
 
 **Example:**
 ```csharp
@@ -204,14 +207,19 @@ Settings.OrderProperties = OrderProperties.Ordinal;
 
 ## GenerationLanguage (Settings.GenerationLanguage)
 
-The language to generate code in. Currently only C# is fully supported.
+The language the generated property types are written in.
 
 ```csharp
 public enum GenerationLanguage
 {
-    CSharp
+    CSharp,
+    Javascript
 }
 ```
+
+**C# is the only language that is fully supported.** `Javascript` swaps in a JavaScript type map and is
+**SQL Server only** - every other database silently falls back to C#. It changes the property *types* only;
+the templates themselves still emit C# structure, so treat it as experimental.
 
 **Example:**
 ```csharp

@@ -32,13 +32,19 @@ EXEC sp_addextendedproperty
 
 ### Code Generation Setup
 
-In your `.tt` file or `Settings.cs`, use the `UpdateColumn` delegate:
+In your `Database.tt`, use the `UpdateColumn` delegate. `Settings.ApplyJsonPropertyNameAttribute` is the
+built-in helper that turns a `JsonPropertyName` extended property into an attribute; the other `Apply*` helpers
+are unrelated to extended properties but are shown because the shipped template calls all four together:
 
 ```csharp
 Settings.UpdateColumn = delegate (Column column, Table table, List<EnumDefinition> enumDefinitions, List<JsonColumnMapping> jsonColumnMappings)
 {
-    // ...
-    Settings.ApplyColumnCustomizations(column, table, enumDefinitions, jsonColumnMappings);
+    // Your own rules go here, reading column.ExtendedProperties
+
+    Settings.ApplyJsonPropertyNameAttribute(column);
+    Settings.ApplyJsonColumnMappings(column, table, jsonColumnMappings);
+    Settings.ApplyDataAnnotations(column);
+    Settings.ApplyEnumTypeReplacement(column, table, enumDefinitions);
 };
 ```
 
@@ -61,12 +67,15 @@ public class YourTable
 
 | Database | Extended Property Name Support | Notes |
 |----------|-------------------------------|-------|
-| **SQL Server** | ✅ Yes | Reads actual extended property names from `sys.extended_properties` |
-| **PostgreSQL** | ⚠️ Placeholder | Uses 'Comment' as property name (PostgreSQL only has generic column comments) |
-| **SQL Server CE** | ⚠️ Placeholder | Uses 'ExtendedProperty' as property name |
-| **MySQL** | ❌ No | Does not support extended properties |
-| **Oracle** | ❌ No | Does not support extended properties |
-| **SQLite** | ❌ No | Does not support extended properties |
+| **SQL Server** | ✅ Yes | Reads real extended property names from `sys.extended_properties`. **Azure SQL Database does not report extended properties**, so this read is skipped there |
+| **PostgreSQL** | ⚠️ Placeholder | `pg_description` comments, read under the fixed name `Comment` |
+| **MySQL** | ⚠️ Placeholder | `COLUMN_COMMENT` and `TABLE_COMMENT`, read under the fixed name `Comment` |
+| **Oracle** | ⚠️ Placeholder | `ALL_COL_COMMENTS` and `ALL_TAB_COMMENTS`, read under the fixed name `Comment` |
+| **SQLite** | ❌ No | SQLite stores no column comments at all |
+
+Only SQL Server has genuinely *named* properties. On the other three, everything arrives in
+`column.ExtendedProperties["Comment"]`, because those databases have one comment per object and no name to
+give it. `column.ExtendedProperty` (the plain string) is populated everywhere the dictionary is.
 
 ## Use Cases
 
@@ -98,7 +107,7 @@ EXEC sp_addextendedproperty @name = N'Description', @value = N'The unique identi
 ```
 
 ```csharp
-Settings.UpdateColumn = delegate (Column column, Table table, List<EnumDefinition> enumDefinitions)
+Settings.UpdateColumn = delegate (Column column, Table table, List<EnumDefinition> enumDefinitions, List<JsonColumnMapping> jsonColumnMappings)
 {
     // Access all three extended properties
     if (column.ExtendedProperties.ContainsKey("JsonPropertyName"))
@@ -118,34 +127,10 @@ Settings.UpdateColumn = delegate (Column column, Table table, List<EnumDefinitio
 
 ## Notes
 
-- Extended property names are **case-insensitive** (using `StringComparer.OrdinalIgnoreCase`)
-- If a database doesn't support named extended properties, a placeholder name is used
-- The `DatabaseReader.ReadExtendedProperties()` method safely handles missing property name columns
+- Extended property names are **case-insensitive** (the dictionary uses `StringComparer.OrdinalIgnoreCase`)
+- Where a database has no named extended properties, the fixed name `Comment` is used - see the table above
 - Property names are trimmed of whitespace
-
-## What Was Changed
-
-### 1. **RawExtendedProperty Class**
-   - Added `PropertyName` field to store the extended property name
-   - Updated constructor signature to accept property name parameter
-
-### 2. **Column Class**
-   - Added `ExtendedProperties` dictionary: `Dictionary<string, string>` (case-insensitive)
-   - Maintains backward compatibility with existing `ExtendedProperty` string field
-
-### 3. **DatabaseReader**
-   - Updated `ReadExtendedProperties()` method to read property names from query results
-   - Added safe fallback when property name column doesn't exist
-
-### 4. **Database-Specific Readers**
-   - **SQL Server**: Updated query to include `ep.name AS [propertyname]`
-   - **PostgreSQL**: Added placeholder `'Comment' AS "propertyname"` (PostgreSQL uses generic comments)
-   - **SQL Server CE**: Added placeholder `'ExtendedProperty' AS [propertyname]`
-   - **MySQL, Oracle, SQLite**: No changes (don't support extended properties)
-
-### 5. **Generator**
-   - Updated `AddExtendedPropertiesToFilters()` to populate the `ExtendedProperties` dictionary
-   - Maintains backward compatibility with existing `ExtendedProperty` string
-
-### 6. **Settings.cs**
-   - Added example usage in `UpdateColumn` comments showing how to use the new feature
+- `column.ExtendedProperty` (the plain string) still holds the value and is unchanged, so anything you wrote
+  against it keeps working
+- The reading itself happens in the `efrpg` dotnet tool, not in the T4 template. The values reach your
+  callbacks the same way regardless

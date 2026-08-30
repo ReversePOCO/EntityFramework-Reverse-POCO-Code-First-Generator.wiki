@@ -283,7 +283,11 @@ Settings.WriteInsideClassBody = delegate(Table t)
 **Signature:** `Func<string, ForeignKey, string, Relationship, short, string>`
 **Parameters:** `(tableName, foreignKey, foreignKeyName, relationship, attempt)`
 
-Controls how navigation property names are derived from foreign keys. Called up to 5 times (attempts 1–5) per foreign key until a unique name is found.
+Controls how navigation property names are derived from foreign keys. It is called repeatedly for one foreign
+key until the name it returns is unique within the table: attempts 1 to 4 are single tries, attempt 5 is
+retried with an increasing numeric suffix appended, and attempt 6 is the give-up call whose answer is used
+whatever it is. The `attempt` numbers are part of the public contract and are never renumbered, so you can
+branch on them safely.
 
 ```csharp
 Settings.ForeignKeyName = delegate(string tableName, ForeignKey foreignKey, string foreignKeyName, Relationship relationship, short attempt)
@@ -525,18 +529,36 @@ Settings.AddJsonColumnMappings = delegate (List<JsonColumnMapping> jsonColumnMap
 ### Settings.ColumnIdentity
 **Signature:** `Func<Column, string>`
 
-Controls the identity/sequence generation strategy for primary key columns.
+Returns the fluent call appended after `.ValueGeneratedOnAdd()` for an identity column. The default
+implementation is doing more than it looks, so **replace it rather than overwrite it**:
+
+* On EF 6 and anything below EF Core 8 it returns `.UseSqlServerIdentityColumn()`.
+* On **MySQL it returns an empty string**. `UseIdentityColumn()` is a provider extension method, and Pomelo
+  spells its equivalent `UseMySqlIdentityColumn`, so emitting `UseIdentityColumn()` for MySQL produces code
+  that does not compile. `ValueGeneratedOnAdd()` has already been written by that point and is all Pomelo
+  needs for `AUTO_INCREMENT`.
+* It matches the column's table against [`Settings.HiLoSequences`](Settings-Reference) and returns
+  `.UseHiLo(...)` when one applies.
+* Only then does it fall through to `.UseIdentityColumn()`.
+
+If you only need one extra rule, add it and delegate the rest back:
 
 ```csharp
 Settings.ColumnIdentity = delegate (Column c)
 {
-    // Use HiLo for a specific table
-    if (c.ParentTable.NameHumanCase.Equals("Orders"))
+    // Use HiLo for one specific table
+    if (c.ParentTable.NameHumanCase.Equals("Order", StringComparison.InvariantCultureIgnoreCase))
         return ".UseHiLo(\"order_seq\", \"dbo\")";
 
-    return ".UseIdentityColumn()"; // Default
+    // Keep the shipped behaviour for everything else
+    if (!Settings.IsEfCore8Plus())        return ".UseSqlServerIdentityColumn()";
+    if (Settings.DatabaseType == DatabaseType.MySql) return string.Empty;
+    return ".UseIdentityColumn()";
 };
 ```
+
+Returning a bare `".UseIdentityColumn()"` for every column is the usual mistake: it breaks MySQL and silently
+disables `Settings.HiLoSequences`.
 
 ---
 

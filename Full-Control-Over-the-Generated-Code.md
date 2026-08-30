@@ -9,7 +9,10 @@ The generator provides extensive customisation through settings and callbacks. H
 - Generate all output in a single file or as separate files per class
 - Organise generated files into sub-folders (Entities, Configuration, Interface, OwnedEntities, etc.)
 - Append sub-folder name to namespace automatically (`Settings.UseFolderNameInNamespace`)
-- Generate for .NET Framework (VisualStudio file manager) or .NET Core (EfCore file manager)
+- Override the generated file extension (`Settings.FileExtension`)
+
+> `Settings.FileManagerType` was removed in v4. Output is always written straight to disk now, which is what
+> SDK-style projects want. See [Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
 
 ## Generated Artefacts
 - Control which elements are generated: POCO classes, DbContext, Interface, Configuration mappings, Enumerations

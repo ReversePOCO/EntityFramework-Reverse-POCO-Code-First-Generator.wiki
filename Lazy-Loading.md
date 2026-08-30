@@ -1,11 +1,13 @@
 ## Enable Lazy Loading
 
-In `Database.tt`:
+Lazy loading is **off** in the shipped `Database.tt` (`Settings.UseLazyLoading = false`). To turn it on:
+
 ```csharp
 Settings.UseLazyLoading = true;
 ```
 
-This marks all navigation properties as `virtual`, which is required for lazy loading.
+This marks all navigation properties as `virtual`, which is required for lazy loading. On its own that is not
+enough for EF Core - see the next section.
 
 ## EF Core — Additional Setup
 

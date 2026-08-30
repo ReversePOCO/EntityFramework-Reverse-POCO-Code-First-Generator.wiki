@@ -2,12 +2,15 @@
 
 ## Configuration
 
-**Enable spatial types (default):**
+**Spatial types are off by default.** The shipped `Database.tt` sets `Settings.DisableGeographyTypes = true`,
+so you have to turn them on:
+
+**Enable spatial types:**
 ```csharp
 Settings.DisableGeographyTypes = false;
 ```
 
-**Disable spatial types:**
+**Disable spatial types (the shipped default):**
 ```csharp
 Settings.DisableGeographyTypes = true;
 ```
@@ -38,6 +41,18 @@ services.AddDbContext<MyDbContext>(options =>
 ## EF 6
 
 Maps to `System.Data.Entity.Spatial.DbGeography` / `DbGeometry`. No additional NuGet packages are required.
+
+## Other databases
+
+The sections above are SQL Server. What a spatial column maps to depends on the database:
+
+| Database | Spatial types | Maps to |
+|----------|---------------|---------|
+| SQL Server | `geography`, `geometry` | `NetTopologySuite.Geometries.*` (EF Core) / `DbGeography`, `DbGeometry` (EF 6) |
+| MySQL / MariaDB | `geometry`, `point`, `linestring`, `polygon`, `multipoint`, `multilinestring`, `multipolygon`, `geometrycollection` | `NetTopologySuite.Geometries.*`. Needs `o.UseMySql(cs, serverVersion, x => x.UseNetTopologySuite())` |
+| PostgreSQL | `geometry`, `point`, `line`, `lseg`, `box`, `path`, `polygon`, `circle` | `PostgisGeometry` and the `Npgsql*` structs. Add `NpgsqlTypes` to `Settings.AdditionalNamespaces` |
+| Oracle | `sdo_geometry` | No mapping; set `Settings.DisableGeographyTypes = true` to skip these columns |
+| SQLite | none | SpatiaLite is not supported |
 
 ## References
 

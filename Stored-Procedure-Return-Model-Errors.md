@@ -1,12 +1,24 @@
 ## Why errors occur
 
-When the generator runs, it executes each stored procedure against your database using `SET FMTONLY ON` (or `sp_describe_first_result_set`) to discover the result set shape without actually running the procedure. This can fail for a number of reasons:
+On SQL Server, the `efrpg` tool executes each stored procedure and table-valued function with `SET FMTONLY ON`
+to discover the result set shape without running the body. This can fail for a number of reasons:
 
 - **Temp tables** — the SP creates a `#TempTable` and selects from it; the engine cannot infer the schema at parse time
 - **Dynamic SQL** — the return shape is built at runtime via `EXEC` or `sp_executesql`
 - **Missing permissions** — the connection user cannot access an underlying object referenced by the SP
 - **Linked servers** — the SP queries a remote server that is unavailable at generation time
 - **Conditional logic** — the SP has branching paths that only materialise at runtime
+
+This page is about SQL Server, which is the only database where discovery is done by executing anything. The
+others differ: PostgreSQL reads function result shapes out of `pg_proc`, and **MySQL, Oracle and SQLite
+produce no return models at all** - you get a caller and have to supply the shape yourself, with
+`Settings.StoredProcedureReturnTypes` or a hand-written class.
+
+> **v4 note.** The reading now happens in the `efrpg` tool, in its own process. The tool sends back the error
+> *message*, and the template reconstructs a plain `new Exception(message)` before calling your delegate. So
+> matching on `ex.Message` works exactly as before, but matching on the exception **type** (`ex is
+> SqlException`) or reading `ex.Number` no longer does. If you carried such a check over from v3, switch it to
+> a message test.
 
 ## Default behaviour
 

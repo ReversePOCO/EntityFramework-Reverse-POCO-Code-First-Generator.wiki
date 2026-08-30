@@ -29,12 +29,19 @@ Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
 
 `Settings.Root` is the full directory path where your `Database.tt` file lives.
 
+The folder you name must contain the `.mustache` and `.txt` files **directly** - it is not a parent holding
+per-version sub-folders. Copy the contents of one `_File based templates\Templates.*` folder into it.
+
 ## Template File Types
 
 The template folder contains two types of files:
 
-### `.txt` files — namespace usings
-One `using` namespace per line, without the `using` keyword or semicolons. Example contents of `Usings.txt`:
+### `*Usings.txt` files — namespace usings
+One `using` namespace per line, without the `using` keyword or semicolons. There is one per generated artefact
+(`PocoUsings.txt`, `PocoConfigurationUsings.txt`, `DatabaseContextUsings.txt`,
+`DatabaseContextInterfaceUsings.txt`, `DatabaseContextFactoryUsings.txt`, `FakeDatabaseContextUsings.txt`,
+`FakeDbSetUsings.txt`, `StoredProcReturnModelUsings.txt`, `EnumUsings.txt`). Example contents of
+`PocoUsings.txt`:
 ```
 System
 System.Collections.Generic
@@ -69,7 +76,10 @@ Mustache templates that transform data model objects into generated C# code.
 
 ## Getting the Latest Template Files
 
-The latest built-in template files are in the `_File based templates/` directory in the repository. Copy these to your template folder as a starting point, then customize as needed.
+The latest built-in template files are in the `_File based templates/` directory in the repository, one folder
+per target: `Templates.EF6`, `Templates.EFCore8`, `Templates.EFCore9`, `Templates.EFCore10`. Copy the
+**contents** of the folder matching your `TemplateType` into your own template folder, then customise from
+there.
 
 ## Multi-Context Support
 

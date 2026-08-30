@@ -164,7 +164,15 @@ Technically yes — C# allows different files to use different styles. However, 
 
 **Q: My project targets .NET 4.8 / EF6. Can I use this?**
 
-No. File-scoped namespaces require C# 10, which requires the .NET 6 SDK or a `<LangVersion>10</LangVersion>` override. If you are generating EF6 code for a .NET Framework project, leave `UseFileScopedNamespaces = false`.
+Yes, if the project is SDK-style and you opt in to the language version. File-scoped namespaces are a compiler
+feature, not a runtime one, so they work on `net48` as long as you build with a recent SDK and set:
+
+```xml
+<LangVersion>10</LangVersion>
+```
+
+(or `latest`). Old-style, non-SDK `.csproj` projects are stuck on the language version their toolchain
+supports; leave `UseFileScopedNamespaces = false` there.
 
 **Q: The generated code looks wrong — classes appear outside the namespace.**
 
