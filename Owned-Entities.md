@@ -359,6 +359,5 @@ Set `Settings.ConfigurationClassesModifiers = "public partial";` to enable parti
 ## Limitations
 
 - **EF Core only.** `OwnsOne` is not available in EF6; the feature has no effect when `Settings.GeneratorType = GeneratorType.Ef6`.
-- **`FileBasedTemplate` mode** does not generate owned entity classes and does not yet render `OwnedEntities`/`OwnedEntityConfigs` model properties in the built-in mustache files. Extend your own mustache files to support them.
 - **Shared `PropertyType` across mappings** — when the same type name is used for columns with different shapes in different tables, properties are merged by name and the first occurrence wins for type and nullability. Design your column naming consistently to avoid surprises.
 - **Wildcard table matching** (`Table = "*"`) applies the same mapping to every table in the schema that has matching columns. Use with care.

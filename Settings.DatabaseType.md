@@ -35,8 +35,7 @@ your project references**, not your .NET version.
 ```csharp
 public enum TemplateType
 {
-    Ef6, EfCore8, EfCore9, EfCore10,
-    FileBasedEf6, FileBasedCore8, FileBasedCore9, FileBasedCore10
+    Ef6, EfCore8, EfCore9, EfCore10
 }
 ```
 
@@ -44,10 +43,8 @@ public enum TemplateType
 
 | `TemplateType` | `GeneratorType` |
 |----------------|-----------------|
-| `Ef6`, `FileBasedEf6` | `GeneratorType.Ef6` |
-| `EfCore8/9/10`, `FileBasedCore8/9/10` | `GeneratorType.EfCore` |
-
-`GeneratorType.Custom` exists for supplying your own `GeneratorCustom` implementation, and is rarely used.
+| `Ef6` | `GeneratorType.Ef6` |
+| `EfCore8/9/10` | `GeneratorType.EfCore` |
 
 ## Getting the pair right
 
@@ -104,9 +101,6 @@ modern .NET provider. See [Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
 
 The `efrpg` tool has its own separate drivers for *reading* the schema; these are for your application at run
 time.
-
-**`FileBased*` needs `Settings.TemplateFolder`** pointing at a folder of `.mustache` files. See
-[Custom File-Based Templates](Custom-File‐Based-Templates).
 
 ## See also
 

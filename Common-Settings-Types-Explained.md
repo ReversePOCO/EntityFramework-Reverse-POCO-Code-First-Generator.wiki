@@ -41,11 +41,7 @@ public enum TemplateType
     Ef6,              // Entity Framework 6 (.NET Framework)
     EfCore8,          // EF Core 8
     EfCore9,          // EF Core 9
-    EfCore10,         // EF Core 10 (latest)
-    FileBasedEf6,     // File-based (Mustache) template for EF 6
-    FileBasedCore8,   // File-based (Mustache) template for EF Core 8
-    FileBasedCore9,   // File-based (Mustache) template for EF Core 9
-    FileBasedCore10   // File-based (Mustache) template for EF Core 10
+    EfCore10          // EF Core 10 (latest)
 }
 ```
 
@@ -53,16 +49,6 @@ public enum TemplateType
 ```csharp
 Settings.TemplateType = TemplateType.EfCore10;
 ```
-
-For custom/persistent file-based templates:
-```csharp
-Settings.TemplateType   = TemplateType.FileBasedCore10;
-Settings.TemplateFolder = @"c:\path_to_your_templates";
-// Or relative to the .tt file:
-Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
-```
-
-See [Custom file-based templates](Custom-File‐Based-Templates) for details.
 
 ---
 
@@ -73,9 +59,8 @@ Specifies which generator implementation to use.
 ```csharp
 public enum GeneratorType
 {
-    Ef6,    // Use with TemplateType.Ef6 or TemplateType.FileBasedEf6
-    EfCore, // Use with TemplateType.EfCore8/9/10 or TemplateType.FileBasedCore8/9/10
-    Custom  // Edit GeneratorCustom class to provide your own implementation
+    Ef6,    // Use with TemplateType.Ef6
+    EfCore  // Use with TemplateType.EfCore8/9/10
 }
 ```
 
@@ -85,8 +70,6 @@ public enum GeneratorType
 |-----------------------|---------------|
 | `Ef6`                 | `Ef6`         |
 | `EfCore8/9/10`        | `EfCore`      |
-| `FileBasedEf6`        | `Ef6`         |
-| `FileBasedCore8/9/10` | `EfCore`      |
 
 **Example:**
 ```csharp

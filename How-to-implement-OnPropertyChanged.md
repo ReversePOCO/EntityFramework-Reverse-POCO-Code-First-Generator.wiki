@@ -1,10 +1,10 @@
 # How to Implement OnPropertyChanged
 
-This guide shows how to add `INotifyPropertyChanged` support to generated POCO classes. The approach uses file-based templates for a clean, maintainable implementation.
+This guide shows how to add `INotifyPropertyChanged` support to generated POCO classes. Three of the four steps are ordinary `Database.tt` settings; the last edits one line of the property template.
 
-## Recommended Approach: File-Based Templates
+## Approach
 
-The cleanest way is to use [Custom file-based templates](Custom-File‐Based-Templates) and modify the POCO template directly. This avoids editing the `.ttinclude` file (which would be overwritten on upgrade).
+Steps 1 to 3 live in `Database.tt` and survive every upgrade. Step 4 changes how every property is emitted, which means editing the property template inside `EF.Reverse.POCO.v4.ttinclude`; that file is replaced on upgrade, so keep the edit as a patch and reapply it.
 
 ## Alternative: Partial Classes (Simpler)
 
@@ -49,9 +49,9 @@ Settings.WriteInsideClassBody = delegate(Table t)
 
 ### Step 4: Modify the property template
 
-This step requires editing the Mustache property template in your file-based templates folder, or editing `EF.Reverse.POCO.v4.ttinclude`.
+This step requires editing the Mustache property template inside `EF.Reverse.POCO.v4.ttinclude`.
 
-> **Warning:** Editing `EF.Reverse.POCO.v4.ttinclude` directly means your changes will be lost when you upgrade the generator. Use file-based templates instead.
+> **Warning:** `EF.Reverse.POCO.v4.ttinclude` is replaced when you upgrade the generator, so keep this edit as a patch and reapply it afterwards.
 
 In the property template, find the line that generates properties:
 ```

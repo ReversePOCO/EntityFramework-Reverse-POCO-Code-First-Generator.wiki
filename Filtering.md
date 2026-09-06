@@ -1,7 +1,3 @@
-## Multi-Context Generation
-
-Multi-context generation does not use `FilterSettings`. See [Generating multiple database contexts in a single go](Generating-Multiple-Database-Contexts-in-a-Single-Go).
-
 ## Single-Context Generation
 
 Filtering for single-context generation is controlled by `FilterSettings` and the `SingleContextFilter` class.
@@ -172,11 +168,6 @@ wins over an include filter, whichever was added first.
 **The `SchemaFilters` list is applied to tables and stored procedures too**, via their schema. Excluding a
 schema excludes everything in it, without needing a table filter as well.
 
-**The `MultiContext` schema is always excluded.** `SchemaFilter`, which `AddDefaults()` installs, drops it
-because the generator reserves it for
-[multi-context generation](Generating-Multiple-Database-Contexts-in-a-Single-Go). A schema of your own with
-that name will not be generated.
-
 ## Custom Function-Based Filters
 
 For more complex filtering logic, create a custom filter class. Add a `Filters.ttinclude` file alongside your `Database.tt`:
@@ -219,7 +210,7 @@ the item. Every filter matches against the **database** name (`DbName`), not the
 | `RegexIncludeFilter` | Excludes items whose name does **not** match the regex. Several of these in one list are merged into a single alternation - see above |
 | `RegexExcludeFilter` | Excludes items whose name matches the regex |
 | `PeriodFilter` | Excludes items whose name contains a period (EF does not support these). Installed by default on schemas and stored procedures |
-| `SchemaFilter` | Stub class installed by `AddDefaults()`. Already excludes the reserved `MultiContext` schema |
+| `SchemaFilter` | Stub class installed by `AddDefaults()` |
 | `TableFilter` | Stub class installed by `AddDefaults()` |
 | `ColumnFilter` | Stub class installed by `AddDefaults()` |
 | `StoredProcedureFilter` | Stub class installed by `AddDefaults()` |

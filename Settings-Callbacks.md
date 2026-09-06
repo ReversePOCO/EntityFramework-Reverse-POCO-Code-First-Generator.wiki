@@ -10,8 +10,7 @@ The generator exposes a rich set of callbacks (delegates) that let you hook into
 > [StoredProcedureReturnModelRename](Settings.StoredProcedureReturnModelRename) |
 > [StoredProcedureReturnTypes and the return model callbacks](Settings.StoredProcedureReturnTypes) |
 > [the enum callbacks](Settings.Enumerations) | [AddJsonColumnMappings](Settings.AddJsonColumnMappings) |
-> [AddOwnedEntityMappings](Settings.AddOwnedEntityMappings) | [ColumnIdentity](Settings.ColumnIdentity) |
-> [the MultiContextAllFields callbacks](Settings.MultiContextAllFieldsProcessing)
+> [AddOwnedEntityMappings](Settings.AddOwnedEntityMappings) | [ColumnIdentity](Settings.ColumnIdentity)
 >
 > This page keeps the overview of how they fit together. [Settings A-Z](Settings-Reference) is the full index.
 

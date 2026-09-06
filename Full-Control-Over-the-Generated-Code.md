@@ -127,7 +127,6 @@ The generator provides extensive customisation through settings and callbacks. H
 
 ## Code Generation Output
 - Target EF Core 8, 9, 10, or EF 6 (`Settings.TemplateType`)
-- Choose file-based (Mustache) or built-in templates
 - Select C# output language (`Settings.GenerationLanguage`)
 - Suppress `#region`, `namespace`, `#pragma` directives (`Settings.UseRegions`, `Settings.UseNamespace`, `Settings.UsePragma`)
 - Add ReSharper disable comments (`Settings.UseResharper`)
@@ -148,6 +147,3 @@ The generator provides extensive customisation through settings and callbacks. H
 
 ## Multiple DbContexts
 - Generate many `DbContext` classes in a single pass from database-stored settings
-- Per-context table/column/schema filtering
-- Per-context templates
-- See [Generating multiple database contexts in a single go](Generating-Multiple-Database-Contexts-in-a-Single-Go)

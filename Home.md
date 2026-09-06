@@ -151,7 +151,6 @@ upgrading.
 - [Settings Callbacks](Settings-Callbacks) - the delegates that let you rename and reshape anything
 - [Filtering](Filtering) - generate only the tables you need
 - [Full Control Over the Generated Code](Full-Control-Over-the-Generated-Code)
-- [Custom File-Based Templates](Custom-File‐Based-Templates)
 
 **Modelling features**
 
@@ -167,7 +166,6 @@ upgrading.
 
 **Bigger jobs**
 
-- [Generating Multiple Database Contexts in a Single Go](Generating-Multiple-Database-Contexts-in-a-Single-Go)
 - [Migrations](Migrations)
 - [FakeDbContext](FakeDbContext) - unit testing
 - [Stored Procedure Return Model Errors](Stored-Procedure-Return-Model-Errors)

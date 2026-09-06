@@ -30,4 +30,4 @@
 
 - The `EF.Reverse.POCO.v4.ttinclude` file is the compiled generator. It **must** be replaced when upgrading — it contains the templates and generation logic.
 - Your `Database.tt` (settings file) is preserved across upgrades. However, new settings may be available in a new version; check [Settings Reference](Settings-Reference) for new options.
-- If you have customized `EF.Reverse.POCO.v4.ttinclude` directly, those changes will be lost. Use [Custom file-based templates](Custom-File‐Based-Templates) to persist customizations across upgrades.
+- If you have customized `EF.Reverse.POCO.v4.ttinclude` directly, those changes will be lost. Keep your edits as a patch and reapply them after upgrading.

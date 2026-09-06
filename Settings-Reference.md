@@ -70,15 +70,14 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.EntityClassesModifiers`](Settings.EntityClassesModifiers) | Modifiers on entity classes - usually `public partial` |
 | [`Settings.Enumerations`](Settings.Enumerations) | Turn a lookup table's rows into a C# enum |
 | [`Settings.FakeDbContextInDebugOnlyMode`](Settings.AddUnitTestingDbContext) | Wraps the fakes in `#if DEBUG` |
-| [`Settings.FileExtension`](Settings.TemplateFolder) | The extension on generated files |
+| [`Settings.FileExtension`](Settings.FileExtension) | The extension on generated files |
 | [`Settings.FilterCount`](Settings.Runtime-Values) | How many contexts the run produced. Read-only |
 | [`Settings.ForeignKeyAnnotationsProcessing`](Settings.ForeignKeyAnnotationsProcessing) | Attributes on navigation properties |
 | [`Settings.ForeignKeyFilterFunc`](Settings.ForeignKeyFilterFunc) | Drop a relationship, or just its reverse navigation |
 | [`Settings.ForeignKeyName`](Settings.ForeignKeyName) | Name the navigation properties |
 | [`Settings.GenerateHasDefaultValueSql`](Settings.GenerateHasDefaultValueSql) | **EF Core.** Defaults in the EF model, not just the POCO |
 | [`Settings.GenerateSeparateFiles`](Settings.GenerateSeparateFiles) | One file per class instead of one big Database.cs |
-| [`Settings.GenerateSingleDbContext`](Settings.GenerateSingleDbContext) | One context, or many driven by database settings tables |
-| [`Settings.GenerationLanguage`](Settings.TemplateFolder) | C# or the experimental Javascript type map |
+| [`Settings.GenerationLanguage`](Settings.FileExtension) | C# or the experimental Javascript type map |
 | [`Settings.GeneratorType`](Settings.DatabaseType) | Which generation engine runs. Must be paired with TemplateType |
 | [`Settings.HiLoSequences`](Settings.ColumnIdentity) | Client-side id blocks from a database sequence |
 | [`Settings.IncludeCodeGeneratedAttribute`](Settings.IncludeCodeGeneratedAttribute) | `[GeneratedCode]` on each class |
@@ -93,13 +92,6 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.InterfaceNamespace`](Settings.Namespace) | A `using` for where the interface lives |
 | [`Settings.MappingTableRename`](Settings.MappingTableRename) | Name collections from a many-to-many table |
 | [`Settings.MergeMultipleStoredProcModelsIfAllSame`](Settings.StoredProcedureReturnTypes) | Collapses identical result sets into one |
-| [`Settings.MultiContextAllFieldsColumnProcessing`](Settings.MultiContextAllFieldsProcessing) | Read your own columns from the settings tables |
-| [`Settings.MultiContextAllFieldsFunctionProcessing`](Settings.MultiContextAllFieldsProcessing) | The same, per function |
-| [`Settings.MultiContextAllFieldsStoredProcedureProcessing`](Settings.MultiContextAllFieldsProcessing) | The same, per stored procedure |
-| [`Settings.MultiContextAllFieldsTableProcessing`](Settings.MultiContextAllFieldsProcessing) | The same, per table |
-| [`Settings.MultiContextAttributeDelimiter`](Settings.GenerateSingleDbContext) | Separator for several attributes in one settings column |
-| [`Settings.MultiContextSettingsConnectionString`](Settings.GenerateSingleDbContext) | Where the MultiContext.* tables live |
-| [`Settings.MultiContextSettingsPlugin`](Settings.GenerateSingleDbContext) | Your own multi-context settings reader |
 | [`Settings.Namespace`](Settings.Namespace) | The namespace all generated code goes into |
 | [`Settings.NullableReverseNavigationProperties`](Settings.NullableShortHand) | Nullable reverse navigation on one-to-one |
 | [`Settings.NullableShortHand`](Settings.NullableShortHand) | `int?` rather than `Nullable<int>` |
@@ -124,7 +116,6 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.TableRename`](Settings.TableRename) | Rename a table before anything else happens to it |
 | [`Settings.TableSuffix`](Settings.TableSuffix) | Appends a suffix to every entity class name |
 | [`Settings.TemplateFile`](Settings.Runtime-Values) | The .tt file name. Read-only |
-| [`Settings.TemplateFolder`](Settings.TemplateFolder) | Where the Mustache templates are, for FileBased templates |
 | [`Settings.TemplateType`](Settings.DatabaseType) | Which code templates to use. Match your EF version, not your .NET version |
 | [`Settings.TrimCharFields`](Settings.DisableGeographyTypes) | **EF Core.** TrimEnd() on `char` columns |
 | [`Settings.UpdateColumn`](Settings.UpdateColumn) | Rename, retype, hide or annotate a column |

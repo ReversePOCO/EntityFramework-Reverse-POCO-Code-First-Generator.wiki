@@ -55,7 +55,6 @@ below). `db_ddladmin` is the blunt instrument that covers everything, if you are
 | Spatial types | ✔ | See [Spatial Types](Spatial-Types) |
 | `hierarchyid` | ✔ | See [HierarchyId](HierarchyId) |
 | `rowversion` / `timestamp` | ✔ | See [RowVersion and TimeStamp columns](RowVersion-and-TimeStamp-columns) |
-| Multi-context settings tables | ✔ | SQL Server only. See [Generating Multiple Database Contexts in a Single Go](Generating-Multiple-Database-Contexts-in-a-Single-Go) |
 
 **Azure SQL Database does not report extended properties.** That read is skipped on Azure, so column
 descriptions will not appear as comments. Everything else works normally.

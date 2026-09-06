@@ -145,11 +145,9 @@ and replace it with this:
     {
         // Connection strings are passed to the tool over stdin, never on the command line, so they stay out of
         // process listings and command-line audit logs. See SecretsXml and EfrpgToolRunner.
-        var efrpgMultiContext = !Settings.GenerateSingleDbContext && string.IsNullOrWhiteSpace(Settings.MultiContextSettingsPlugin);
         toolResult = EfrpgToolRunner.ReadDatabase(
             FilterSettings.IncludeStoredProcedures || FilterSettings.IncludeTableValuedFunctions || FilterSettings.IncludeScalarValuedFunctions,
-            FilterSettings.IncludeSynonyms,
-            efrpgMultiContext);
+            FilterSettings.IncludeSynonyms);
     }
     catch (Exception efrpgEx)
     {
@@ -232,11 +230,22 @@ assembly loaded into the T4 host, and there is nothing to load it into any more.
 If you were using one, please open an issue describing what your plugin did. If it was reading a database EFRPG
 does not support, that is a case for adding the dialect to the tool.
 
-## Multi-context projects
+## Removed in v4
 
-If you generate multiple `DbContext` classes (`Settings.GenerateSingleDbContext = false`), the entry-point block
-above already handles it - `efrpgMultiContext` tells the tool to read the `MultiContext.*` settings tables in the
-same pass. No extra configuration is needed.
+Three rarely used features did not make the move to v4. Each stays exactly as it was in v3, which remains
+downloadable and continues to work, so a project that depends on one keeps using v3.
+
+- **Multiple DbContexts in one go** - `Settings.GenerateSingleDbContext = false`, the `Settings.MultiContext*`
+  settings, the `MultiContext.*` settings tables and the tool's `--multi-context` option. The generator now
+  always produces one context; use the [filters](Filtering) to shape it.
+- **File-based templates** - `TemplateType.FileBased*` and `Settings.TemplateFolder`. The templates live
+  inside `EF.Reverse.POCO.v4.ttinclude`; edit them there and keep the edit as a patch to reapply on upgrade.
+- **`GeneratorType.Custom`** and the `GeneratorCustom` class.
+
+The right-click **Upgrade this template to v4** command deletes the dead settings from a v3 file - the
+`GenerateSingleDbContext`, `MultiContext*` and `TemplateFolder` assignments, delegate bodies and all - and
+refuses a file that actually uses one of the three, saying which. The pages that described them are still in
+this wiki's history.
 
 ## Troubleshooting
 
@@ -289,7 +298,6 @@ efrpg --database SqlServer --connection "Data Source=(local);Initial Catalog=Nor
 | `--timeout`, `-t` | Command timeout in seconds (default 600) |
 | `--stored-procedures`, `-sp` | Also read stored procedures, table-valued and scalar-valued functions. Slow on large databases. |
 | `--synonyms` | Include synonyms when reading tables, foreign keys and stored procedures |
-| `--multi-context` | Also read the `MultiContext.*` settings tables |
 
 Output is XML on stdout, errors on stderr. Exit codes: `0` success, `1` startup error, `2` partial failure.
 

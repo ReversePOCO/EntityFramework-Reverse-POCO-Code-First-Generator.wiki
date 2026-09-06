@@ -43,8 +43,8 @@ column of yellow from a file nobody will fix.
 
 **Turn it off if nobody does.** The comment is inert without the tool, so it is one line of noise.
 
-**Turn it off if you deliberately want the inspections** - occasionally useful when you are developing a
-[file-based template](Custom-File‐Based-Templates) and want to see what the output trips.
+**Turn it off if you deliberately want the inspections** - occasionally useful when you are editing the
+templates in `EF.Reverse.POCO.v4.ttinclude` and want to see what the output trips.
 
 ## Gotchas
 

@@ -40,14 +40,12 @@
 
 ### Customising
 
-* [Custom File-Based Templates](Custom-File‐Based-Templates)
 * [Extra entities via partial classes](Partial---Adding-extra-model-entites-to-generated-DbContext)
 * [INotifyPropertyChanged](How-to-implement-OnPropertyChanged)
 * [Syntax colour for T4](Syntax-Colour-for-T4)
 
 ### Bigger jobs
 
-* [Multiple DbContexts in one go](Generating-Multiple-Database-Contexts-in-a-Single-Go)
 * [Scripts and build processes](Could-this-project-be-run-by-a-script-build-process-such-as-scripty)
 * [Migrations](Migrations)
 * [FakeDbContext (unit testing)](FakeDbContext)

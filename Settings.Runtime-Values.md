@@ -19,9 +19,6 @@ This is the one you will actually use. Two common cases:
 ```csharp
 // A SQLite database sitting beside the .tt file
 Settings.ConnectionString = "Data Source=" + Path.Combine(Settings.Root, "Northwind.db");
-
-// File-based templates in a Templates sub-folder
-Settings.TemplateFolder = Path.Combine(Settings.Root, "Templates");
 ```
 
 The second is what the shipped `Database.tt` assigns by default. It matters for SQLite especially: a relative
@@ -37,9 +34,9 @@ default namespace. Reading it is harmless; setting it does nothing useful.
 ### Settings.FilterCount
 **Type:** `int`
 
-How many `DbContext` filters the run produced - `1` for a normal single-context run, and one per context when
-[`Settings.GenerateSingleDbContext`](Settings-Reference#settingsgeneratesingledbcontext) is `false`. Assigned
-by the file management service as generation starts, so it is only meaningful after that point.
+How many `DbContext` filters the run produced, which is always `1` now that multi-context generation has been
+removed. Assigned by the file management service as generation starts, so it is only meaningful after that
+point.
 
 ### Settings.DefaultConstructorArgument
 **Type:** `string`
@@ -72,7 +69,7 @@ Use these in a callback when a rule should only apply to some EF versions. They 
 
 | Helper | Returns `true` when |
 |--------|---------------------|
-| `Settings.IsEf6()` | `TemplateType` is `Ef6` or `FileBasedEf6` |
+| `Settings.IsEf6()` | `TemplateType` is `Ef6` |
 | `Settings.IsEfCore8Plus()` | EF Core 8 or later |
 | `Settings.IsEfCore9Plus()` | EF Core 9 or later |
 | `Settings.IsEfCore10Plus()` | EF Core 10 or later |
@@ -112,8 +109,7 @@ parameter syntax.
 | `Settings.SqlParameterValue()` | How a parameter's value is read back for `out` parameters |
 | `Settings.NeedsNullForgiving()` | `true` when `AllowNullStrings` or `NullableReverseNavigationProperties` is on, so the templates know to emit `= null!` |
 
-You are unlikely to need these unless you are writing a
-[file-based template](Custom-File‐Based-Templates).
+You are unlikely to need these unless you are editing the templates inside `EF.Reverse.POCO.v4.ttinclude`.
 
 ## The UpdateColumn helpers
 
