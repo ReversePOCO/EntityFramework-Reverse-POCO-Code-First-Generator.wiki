@@ -193,6 +193,50 @@ fkName = NamingHelper.CleanUp(fkName);
 
 If you never touched `Settings.ForeignKeyName`, you will not have this line.
 
+### 4d. Delete the settings v4 removed
+
+Multi-context generation and file-based templates are gone (see [Removed in v4](#removed-in-v4)), and the
+settings behind them no longer compile. Delete these nine assignments. The first five are one line each:
+
+```csharp
+Settings.TemplateFolder                       = Path.Combine(Settings.Root, "Templates");
+Settings.GenerateSingleDbContext              = true;
+Settings.MultiContextSettingsConnectionString = "";
+Settings.MultiContextSettingsPlugin           = "";
+Settings.MultiContextAttributeDelimiter       = '~';
+```
+
+The last four are delegates spanning several lines each, from the assignment down to the closing `};`:
+
+```csharp
+Settings.MultiContextAllFieldsColumnProcessing = delegate (Column column, Table table, Dictionary<string, object> allFields)
+{
+    ...
+};
+Settings.MultiContextAllFieldsTableProcessing = delegate (Table table, Dictionary<string, object> allFields)
+{
+    ...
+};
+Settings.MultiContextAllFieldsStoredProcedureProcessing = delegate (StoredProcedure sp, Dictionary<string, object> allFields)
+{
+    ...
+};
+Settings.MultiContextAllFieldsFunctionProcessing = delegate (StoredProcedure sp, Dictionary<string, object> allFields)
+{
+    ...
+};
+```
+
+The comment lines above them can stay or go as you prefer; only the assignments matter to the compiler.
+
+If your template had `Settings.GenerateSingleDbContext = false`, a `TemplateType.FileBased*` template type or
+`GeneratorType.Custom`, there is nothing to migrate to: stay on v3 for that project.
+
+**The right-click command does all of step 4 for you.** With the v4 extension installed, right-click a v3
+`.tt` and choose **Reverse POCO: Upgrade this template to v4...**. It shows every edit before writing, deletes
+all nine settings above whole, and refuses a file that uses one of the removed features rather than leaving
+it half converted.
+
 ## Step 5 - save and regenerate
 
 Delete the temporary `Hello1.tt` from step 3, then save `Database.tt`. Generation should proceed as before. Diff the generated `.cs` against source control: for most
@@ -242,10 +286,9 @@ downloadable and continues to work, so a project that depends on one keeps using
   inside `EF.Reverse.POCO.v4.ttinclude`; edit them there and keep the edit as a patch to reapply on upgrade.
 - **`GeneratorType.Custom`** and the `GeneratorCustom` class.
 
-The right-click **Upgrade this template to v4** command deletes the dead settings from a v3 file - the
-`GenerateSingleDbContext`, `MultiContext*` and `TemplateFolder` assignments, delegate bodies and all - and
-refuses a file that actually uses one of the three, saying which. The pages that described them are still in
-this wiki's history.
+[Step 4d](#4d-delete-the-settings-v4-removed) lists the nine assignments to delete by hand; the right-click
+**Upgrade this template to v4** command deletes them for you, delegate bodies and all, and refuses a file that
+actually uses one of the three, saying which. The pages that described them are still in this wiki's history.
 
 ## Troubleshooting
 
