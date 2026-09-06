@@ -1,6 +1,6 @@
-## Single-Context Generation
+## How filtering works
 
-Filtering for single-context generation is controlled by `FilterSettings` and the `SingleContextFilter` class.
+Filtering is controlled by `FilterSettings` and the `DbContextFilter` class.
 
 In your `Database.tt`, filtering is set up with:
 ```csharp
