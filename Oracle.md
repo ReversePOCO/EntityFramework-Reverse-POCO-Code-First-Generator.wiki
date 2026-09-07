@@ -19,7 +19,6 @@ If you followed the v3 instructions, you can `gacutil /u Oracle.ManagedDataAcces
 ```csharp
 Settings.DatabaseType     = DatabaseType.Oracle;
 Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.ConnectionString = "User Id=northwind;Password=***;Data Source=localhost:1521/pdb1;";
 ```
 

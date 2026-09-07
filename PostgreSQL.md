@@ -11,7 +11,6 @@
 ```csharp
 Settings.DatabaseType     = DatabaseType.PostgreSQL;
 Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.ConnectionString = "Server=127.0.0.1;Port=5432;Database=Northwind;User Id=testuser;Password=***;";
 ```
 

@@ -35,7 +35,6 @@ That is the usual choice for anything deployed.
 ```csharp
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore10;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.ConnectionString = "Data Source=(local);Initial Catalog=Northwind;Integrated Security=True;MultipleActiveResultSets=True;Encrypt=false;TrustServerCertificate=true";
 ```
 
@@ -79,7 +78,6 @@ More detail, including what the generator can read: [SQL Server](SQL-Server)
 ```csharp
 Settings.DatabaseType     = DatabaseType.PostgreSQL;
 Settings.TemplateType     = TemplateType.EfCore10;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.ConnectionString = "Server=127.0.0.1;Port=5432;Database=Northwind;User Id=testuser;Password=***;";
 ```
 
@@ -111,7 +109,6 @@ More detail: [PostgreSQL](PostgreSQL)
 ```csharp
 Settings.DatabaseType     = DatabaseType.MySql;
 Settings.TemplateType     = TemplateType.EfCore10;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.OnConfiguration  = OnConfiguration.Omit;   // see below
 Settings.ConnectionString = "Server=localhost;Port=3306;Database=Northwind;User Id=root;Password=***;";
 ```
@@ -150,7 +147,6 @@ More detail: [MySQL](MySQL)
 ```csharp
 Settings.DatabaseType     = DatabaseType.Oracle;
 Settings.TemplateType     = TemplateType.EfCore10;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.ConnectionString = "User Id=northwind;Password=***;Data Source=localhost:1521/pdb1;";
 ```
 
@@ -186,7 +182,6 @@ More detail: [Oracle](Oracle)
 ```csharp
 Settings.DatabaseType     = DatabaseType.SQLite;
 Settings.TemplateType     = TemplateType.EfCore10;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.ConnectionString = @"Data Source=C:\data\Northwind.db";
 ```
 

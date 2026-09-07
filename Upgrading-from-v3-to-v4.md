@@ -201,9 +201,11 @@ If you never touched `Settings.ForeignKeyName`, you will not have this line.
 ### 4d. Delete the settings v4 removed
 
 Multi-context generation and file-based templates are gone (see [Removed in v4](#removed-in-v4)), and the
-settings behind them no longer compile. Delete these nine assignments. The first five are one line each:
+settings behind them no longer compile, and `Settings.GeneratorType` went with them: `TemplateType.Ef6` already
+says which generator runs. Delete these ten assignments. The first six are one line each:
 
 ```csharp
+Settings.GeneratorType                        = GeneratorType.EfCore;
 Settings.TemplateFolder                       = Path.Combine(Settings.Root, "Templates");
 Settings.GenerateSingleDbContext              = true;
 Settings.MultiContextSettingsConnectionString = "";
@@ -259,7 +261,7 @@ projects on SQL Server, PostgreSQL or SQLite the output is unchanged.
 | `DatabaseType.Oracle` | Now implemented. |
 | `DatabaseReader.CleanUp(...)` | `NamingHelper.CleanUp(...)` |
 
-Everything else - `ConnectionString`, `TemplateType`, `GeneratorType`, all of `FilterSettings`, the naming
+Everything else - `ConnectionString`, `TemplateType`, all of `FilterSettings`, the naming
 callbacks, `ElementsToGenerate`, the folder settings - is unchanged. Unlike v2 to v3, this is not a settings
 rewrite. Almost all of the work is the entry-point block.
 
@@ -289,9 +291,10 @@ downloadable and continues to work, so a project that depends on one keeps using
   always produces one context; use the [filters](Filtering) to shape it.
 - **File-based templates** - `TemplateType.FileBased*` and `Settings.TemplateFolder`. The templates live
   inside `EF.Reverse.POCO.v4.ttinclude`; edit them there and keep the edit as a patch to reapply on upgrade.
-- **`GeneratorType.Custom`** and the `GeneratorCustom` class.
+- **`Settings.GeneratorType`** altogether, `Custom` and the `GeneratorCustom` class included. `TemplateType` alone
+  decides: `Ef6` runs the EF6 generator, every `EfCore*` template the EF Core one.
 
-[Step 4d](#4d-delete-the-settings-v4-removed) lists the nine assignments to delete by hand; the right-click
+[Step 4d](#4d-delete-the-settings-v4-removed) lists the ten assignments to delete by hand; the right-click
 **Upgrade this template to v4** command deletes them for you, delegate bodies and all, and refuses a file that
 actually uses one of the three, saying which. The pages that described them are still in this wiki's history.
 

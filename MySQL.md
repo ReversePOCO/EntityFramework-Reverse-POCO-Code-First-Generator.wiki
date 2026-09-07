@@ -19,7 +19,6 @@ If you followed the v3 instructions on this page, you can `gacutil /u MySql.Data
 ```csharp
 Settings.DatabaseType     = DatabaseType.MySql;
 Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.OnConfiguration  = OnConfiguration.Omit;    // important - see below
 Settings.ConnectionString = "Server=localhost;Port=3306;Database=Northwind;User Id=root;Password=***;";
 ```

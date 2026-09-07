@@ -13,7 +13,7 @@ you to the right place either way.
 
 New to the generator, or working out why something is not happening:
 
-* [Settings.DatabaseType, TemplateType and GeneratorType](Settings.DatabaseType) - the three you must get right first
+* [Settings.DatabaseType and TemplateType](Settings.DatabaseType) - the two you must get right first
 * [Settings.ConnectionString and friends](Settings.ConnectionStringName) - and why there are three of them
 * [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - which classes get generated at all
 * [Settings.GenerateSeparateFiles](Settings.GenerateSeparateFiles) - one file or many
@@ -78,7 +78,6 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.GenerateHasDefaultValueSql`](Settings.GenerateHasDefaultValueSql) | **EF Core.** Defaults in the EF model, not just the POCO |
 | [`Settings.GenerateSeparateFiles`](Settings.GenerateSeparateFiles) | One file per class instead of one big Database.cs |
 | [`Settings.GenerationLanguage`](Settings.FileExtension) | C# or the experimental Javascript type map |
-| [`Settings.GeneratorType`](Settings.DatabaseType) | Which generation engine runs. Must be paired with TemplateType |
 | [`Settings.HiLoSequences`](Settings.ColumnIdentity) | Client-side id blocks from a database sequence |
 | [`Settings.IncludeCodeGeneratedAttribute`](Settings.IncludeCodeGeneratedAttribute) | `[GeneratedCode]` on each class |
 | [`Settings.IncludeColumnsWithDefaults`](Settings.IncludeColumnsWithDefaults) | Copies database defaults into the POCO |

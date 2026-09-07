@@ -1,19 +1,18 @@
-# Settings.DatabaseType, Settings.TemplateType and Settings.GeneratorType
+# Settings.DatabaseType and Settings.TemplateType
 
-The three settings you must get right before anything else works.
+The two settings you must get right before anything else works.
 
 |  |  |  |
 |--|--|--|
 | Setting | Type | Default |
 | `Settings.DatabaseType` | `DatabaseType` enum | `DatabaseType.SqlServer` |
 | `Settings.TemplateType` | `TemplateType` enum | `TemplateType.EfCore10` |
-| `Settings.GeneratorType` | `GeneratorType` enum | `GeneratorType.EfCore` |
 
-All three are in `Database.tt` at the very top, and all three apply everywhere.
+Both are in `Database.tt` at the very top, and both apply everywhere.
 
 ## What they do
 
-They answer three separate questions, and the mistake is assuming one answer settles the others.
+They answer two separate questions, and the mistake is assuming one answer settles the other.
 
 **`DatabaseType`** - what am I reading *from*? It selects the reader inside the `efrpg` tool, and therefore
 which SQL is used to interrogate your schema and which type map turns database types into C# types.
@@ -39,26 +38,16 @@ public enum TemplateType
 }
 ```
 
-**`GeneratorType`** - which generation engine runs. It has to be paired correctly with `TemplateType`:
-
-| `TemplateType` | `GeneratorType` |
-|----------------|-----------------|
-| `Ef6` | `GeneratorType.Ef6` |
-| `EfCore8/9/10` | `GeneratorType.EfCore` |
-
-## Getting the pair right
-
-This is the part that bites. `TemplateType` and `GeneratorType` are two settings describing one decision, and
-mismatching them produces code that does not compile rather than an error saying so.
+`TemplateType` also decides which generation engine runs: `Ef6` uses the EF6 generator, every `EfCore*` template
+the EF Core one. v3 had a separate `Settings.GeneratorType` that had to be kept in step with it by hand; v4
+removed it, so there is no pair to get wrong.
 
 ```csharp
 // EF Core 10 - the default
-Settings.TemplateType  = TemplateType.EfCore10;
-Settings.GeneratorType = GeneratorType.EfCore;
+Settings.TemplateType = TemplateType.EfCore10;
 
 // EF 6
-Settings.TemplateType  = TemplateType.Ef6;
-Settings.GeneratorType = GeneratorType.Ef6;
+Settings.TemplateType = TemplateType.Ef6;
 ```
 
 ## Choosing TemplateType

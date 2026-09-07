@@ -358,6 +358,6 @@ Set `Settings.ConfigurationClassesModifiers = "public partial";` to enable parti
 
 ## Limitations
 
-- **EF Core only.** `OwnsOne` is not available in EF6; the feature has no effect when `Settings.GeneratorType = GeneratorType.Ef6`.
+- **EF Core only.** `OwnsOne` is not available in EF6; the feature has no effect when `Settings.TemplateType = TemplateType.Ef6`.
 - **Shared `PropertyType` across mappings** — when the same type name is used for columns with different shapes in different tables, properties are merged by name and the first occurrence wins for type and nullability. Design your column naming consistently to avoid surprises.
 - **Wildcard table matching** (`Table = "*"`) applies the same mapping to every table in the schema that has matching columns. Use with care.

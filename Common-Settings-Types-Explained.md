@@ -52,33 +52,6 @@ Settings.TemplateType = TemplateType.EfCore10;
 
 ---
 
-## Settings.GeneratorType
-
-Specifies which generator implementation to use.
-
-```csharp
-public enum GeneratorType
-{
-    Ef6,    // Use with TemplateType.Ef6
-    EfCore  // Use with TemplateType.EfCore8/9/10
-}
-```
-
-**Pairing rules:**
-
-| TemplateType          | GeneratorType |
-|-----------------------|---------------|
-| `Ef6`                 | `Ef6`         |
-| `EfCore8/9/10`        | `EfCore`      |
-
-**Example:**
-```csharp
-Settings.TemplateType  = TemplateType.EfCore10;
-Settings.GeneratorType = GeneratorType.EfCore;
-```
-
----
-
 ## Settings.FileManagerType (removed in v4)
 
 This chose between driving Visual Studio to add and remove project files, and writing files straight to disk.

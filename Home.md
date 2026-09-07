@@ -55,12 +55,12 @@ SQL Server Compact was removed in v4. It reached end of support in July 2021 and
 
 ## Supported EF Versions
 
-| EF Version  | Template Type           | Generator Type |
-|-------------|-------------------------|----------------|
-| EF 6        | `TemplateType.Ef6`      | `GeneratorType.Ef6`    |
-| EF Core 8   | `TemplateType.EfCore8`  | `GeneratorType.EfCore` |
-| EF Core 9   | `TemplateType.EfCore9`  | `GeneratorType.EfCore` |
-| EF Core 10  | `TemplateType.EfCore10` | `GeneratorType.EfCore` |
+| EF Version  | Template Type           |
+|-------------|-------------------------|
+| EF 6        | `TemplateType.Ef6`      |
+| EF Core 8   | `TemplateType.EfCore8`  |
+| EF Core 9   | `TemplateType.EfCore9`  |
+| EF Core 10  | `TemplateType.EfCore10` |
 
 Match `TemplateType` to the **EF Core version your project references**, not your .NET version. See
 [Support Planning](Support-Planning).
@@ -109,7 +109,6 @@ does.
 ```csharp
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore10;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.UseMappingTables = false;
 ```
 
@@ -117,7 +116,6 @@ Settings.UseMappingTables = false;
 ```csharp
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore9;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.UseMappingTables = false;
 ```
 
@@ -125,7 +123,6 @@ Settings.UseMappingTables = false;
 ```csharp
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore8;
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.UseMappingTables = false;
 ```
 
@@ -133,7 +130,6 @@ Settings.UseMappingTables = false;
 ```csharp
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.Ef6;
-Settings.GeneratorType    = GeneratorType.Ef6;
 Settings.UseMappingTables = true;
 ```
 

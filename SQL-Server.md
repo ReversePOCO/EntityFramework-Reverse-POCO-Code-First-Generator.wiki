@@ -16,7 +16,6 @@ still comes through.
 ```csharp
 Settings.DatabaseType     = DatabaseType.SqlServer;
 Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8, Ef6
-Settings.GeneratorType    = GeneratorType.EfCore;    // or GeneratorType.Ef6
 Settings.ConnectionString = "Data Source=(local);Initial Catalog=Northwind;Integrated Security=True;Encrypt=false;TrustServerCertificate=true";
 ```
 

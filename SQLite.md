@@ -11,7 +11,6 @@
 ```csharp
 Settings.DatabaseType     = DatabaseType.SQLite;
 Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
-Settings.GeneratorType    = GeneratorType.EfCore;
 Settings.ConnectionString = @"Data Source=C:\data\Northwind.db";
 ```
 
