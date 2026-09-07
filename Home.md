@@ -11,6 +11,9 @@ The generator creates Entity Framework Code First classes by reverse-engineering
 - Available as a VSIX installer from the Visual Studio Marketplace
 - Supports multiple output file organisation strategies (sub-folders, namespaces)
 
+Wondering how it differs from `dotnet ef dbcontext scaffold`? See
+[Compared with the Microsoft scaffolder](Compared-with-the-Microsoft-scaffolder).
+
 ## Give a Star! :star:
 If you like or are using this project, please give it a star. Thanks!
 

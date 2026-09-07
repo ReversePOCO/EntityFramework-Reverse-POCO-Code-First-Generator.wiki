@@ -6,6 +6,11 @@ as XML.
 
 This is why the upgrade needs more than a new `.ttinclude`. **You must install the tool, or nothing will generate.**
 
+**The short route:** do steps 1 to 3 below (install the tool, update the extension, add the v4 include), then
+right-click your v3 `.tt` and choose **Reverse POCO: Upgrade this template to v4...**. The command makes every
+edit in step 4 for you and shows them before writing. The rest of this page explains what it changes and why,
+and is the manual route if you would rather see each edit yourself.
+
 ## Why the split
 
 The template used to load a database provider assembly inside the Visual Studio T4 host. That is what caused the
