@@ -25,7 +25,7 @@ they show exactly what the current release produces.
 | Regenerating | Re-run the command; `--force` overwrites | Save the `.tt`; output is deterministic, so the diff in source control is only what changed in the database |
 | Entity Framework 6 | No | Yes, from the same template |
 | Databases | Any EF Core provider with design-time support | SQL Server, PostgreSQL, MySQL, MariaDB, Oracle, SQLite |
-| Runs on | Windows, macOS and Linux, no IDE needed | Visual Studio 2022 or later on Windows |
+| Runs on | Windows, macOS and Linux, no IDE needed | Visual Studio 2022 or later, or [JetBrains Rider](JetBrains-Rider), on Windows |
 | Price | Free | Licence for commercial use; free for academic use |
 
 Both need a global dotnet tool installed: `dotnet-ef` plus a design-time package in your project for the
@@ -42,7 +42,6 @@ you keep in step with the procedure yourself.
 This generator reads the procedure's parameters and result set and writes that code for you. For a procedure
 `dbo.GetStudentsByCourse @CourseId int`, the efrpg generator creates:
 
-<!-- docsample: Comparison/stored-procedure-caller -->
 ```csharp
 public List<GetStudentsByCourseReturnModel> GetStudentsByCourse(int? courseId, out int procResult)
 {

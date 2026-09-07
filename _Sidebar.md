@@ -3,6 +3,7 @@
 * [Home](Home)
 * [Compared with the Microsoft scaffolder](Compared-with-the-Microsoft-scaffolder)
 * [Connection strings](ConnectionString)
+* [JetBrains Rider](JetBrains-Rider)
 * [Upgrading from v3 to v4](Upgrading-from-v3-to-v4)
 * [Saving .tt does nothing](Saving--database-.tt-does-nothing)
 

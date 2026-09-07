@@ -67,7 +67,8 @@ Match `TemplateType` to the **EF Core version your project references**, not you
 
 ## Installation Requirements
 
-- Visual Studio 2022 or later
+- Visual Studio 2022 or later, or [JetBrains Rider](JetBrains-Rider). Rider runs the same template and produces
+  the same output; the extension's dialogs and item template are Visual Studio only.
 - The **.NET 10 runtime**, for the `efrpg` tool
 - The EF provider NuGet package for your database, in **your** project:
 
