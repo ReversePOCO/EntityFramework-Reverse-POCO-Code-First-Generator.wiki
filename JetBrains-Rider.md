@@ -20,8 +20,8 @@ not been tested.
 
 2. **Add the two template files to your project**, in the same folder:
 
-   - [`Database.tt`](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/EntityFramework.Reverse.POCO.Generator/Database.tt)
-   - [`EF.Reverse.POCO.v4.ttinclude`](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/EntityFramework.Reverse.POCO.Generator/EF.Reverse.POCO.v4.ttinclude)
+   - [`Database.tt`](https://github.com/ReversePOCO/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/EntityFramework.Reverse.POCO.Generator/Database.tt)
+   - [`EF.Reverse.POCO.v4.ttinclude`](https://github.com/ReversePOCO/EntityFramework-Reverse-POCO-Code-First-Generator/blob/master/EntityFramework.Reverse.POCO.Generator/EF.Reverse.POCO.v4.ttinclude)
 
    Rename `Database.tt` to whatever you like. If you already use the generator in Visual Studio, copy the same two
    files from that project; they are identical.

@@ -92,7 +92,7 @@ schema owner with `CREATE SESSION` is the normal and simplest arrangement.
 Oracle synonyms are not read. `FilterSettings.IncludeSynonyms` is supported on SQL Server only, and setting it
 has no effect here: a synonym will not appear in the generated model, and neither will the object behind it
 unless that object is itself in the schema you are generating from. Tracked as
-[issue #886](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/issues/886).
+[issue #886](https://github.com/ReversePOCO/EntityFramework-Reverse-POCO-Code-First-Generator/issues/886).
 
 If you rely on synonyms to reach a table, you have two options:
 

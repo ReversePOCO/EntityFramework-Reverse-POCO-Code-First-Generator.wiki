@@ -8,7 +8,7 @@ What if I run the generator with an expired licence?
  - The same fallback happens if `ReversePOCO.txt` is missing from your Documents folder, or fails its signature check. The generated file tells you which of the three it was.
 
 How do I renew an order?
- - To renew an order. View the [renewal wiki page](https://github.com/sjh37/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Renew-an-order).
+ - To renew an order. View the [renewal wiki page](https://github.com/ReversePOCO/EntityFramework-Reverse-POCO-Code-First-Generator/wiki/Renew-an-order).
 
 Support
  - Any v3 or v4 version is supported with an active licence. One licence covers both.
