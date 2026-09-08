@@ -159,26 +159,3 @@ public enum OrderProperties
 Settings.OrderProperties = OrderProperties.Ordinal;
 ```
 
----
-
-## GenerationLanguage (Settings.GenerationLanguage)
-
-The language the generated property types are written in.
-
-```csharp
-public enum GenerationLanguage
-{
-    CSharp,
-    Javascript
-}
-```
-
-**C# is the only language that is fully supported.** `Javascript` swaps in a JavaScript type map and is
-**SQL Server only** - every other database silently falls back to C#. It changes the property *types* only;
-the templates themselves still emit C# structure, so treat it as experimental.
-
-**Example:**
-```csharp
-Settings.GenerationLanguage = GenerationLanguage.CSharp;
-Settings.FileExtension      = ".cs";
-```

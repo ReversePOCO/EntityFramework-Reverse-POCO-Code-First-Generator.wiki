@@ -31,13 +31,6 @@ silently creates an empty database rather than failing. See [SQLite](SQLite).
 The name of the `.tt` file being run. Used internally to name the generated output file and to work out the
 default namespace. Reading it is harmless; setting it does nothing useful.
 
-### Settings.FilterCount
-**Type:** `int`
-
-How many `DbContext` filters the run produced, which is always `1` now that multi-context generation has been
-removed. Assigned by the file management service as generation starts, so it is only meaningful after that
-point.
-
 ### Settings.DefaultConstructorArgument
 **Type:** `string`
 **Default:** `"Name={ConnectionStringName}"`

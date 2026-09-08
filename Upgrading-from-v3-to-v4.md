@@ -200,12 +200,16 @@ If you never touched `Settings.ForeignKeyName`, you will not have this line.
 
 ### 4d. Delete the settings v4 removed
 
-Multi-context generation and file-based templates are gone (see [Removed in v4](#removed-in-v4)), and the
-settings behind them no longer compile, and `Settings.GeneratorType` went with them: `TemplateType.Ef6` already
-says which generator runs. Delete these ten assignments. The first six are one line each:
+Multi-context generation, file-based templates and the experimental JavaScript output are gone (see
+[Removed in v4](#removed-in-v4)), and the settings behind them no longer compile. `Settings.GeneratorType` went
+too, because `TemplateType.Ef6` already says which generator runs, and so did the SQL Server 2014 trace flag.
+Delete these thirteen assignments. The first nine are one line each:
 
 ```csharp
 Settings.GeneratorType                        = GeneratorType.EfCore;
+Settings.GenerationLanguage                   = GenerationLanguage.CSharp;
+Settings.FileExtension                        = ".cs";
+Settings.IncludeQueryTraceOn9481Flag          = false;
 Settings.TemplateFolder                       = Path.Combine(Settings.Root, "Templates");
 Settings.GenerateSingleDbContext              = true;
 Settings.MultiContextSettingsConnectionString = "";
@@ -283,7 +287,7 @@ does not support, that is a case for adding the dialect to the tool.
 
 ## Removed in v4
 
-Three rarely used features did not make the move to v4. Each stays exactly as it was in v3, which remains
+Five rarely used features did not make the move to v4. Each stays exactly as it was in v3, which remains
 downloadable and continues to work, so a project that depends on one keeps using v3.
 
 - **Multiple DbContexts in one go** - `Settings.GenerateSingleDbContext = false`, the `Settings.MultiContext*`
@@ -293,10 +297,14 @@ downloadable and continues to work, so a project that depends on one keeps using
   inside `EF.Reverse.POCO.v4.ttinclude`; edit them there and keep the edit as a patch to reapply on upgrade.
 - **`Settings.GeneratorType`** altogether, `Custom` and the `GeneratorCustom` class included. `TemplateType` alone
   decides: `Ef6` runs the EF6 generator, every `EfCore*` template the EF Core one.
+- **JavaScript output** - `Settings.GenerationLanguage` and `Settings.FileExtension`. It only ever swapped the
+  SQL Server type map; the generator writes C# to `.cs` files.
+- **`Settings.IncludeQueryTraceOn9481Flag`**, the SQL Server 2014 cardinality-estimator workaround. The schema
+  reads moved into the `efrpg` tool, which never took the flag.
 
-[Step 4d](#4d-delete-the-settings-v4-removed) lists the ten assignments to delete by hand; the right-click
+[Step 4d](#4d-delete-the-settings-v4-removed) lists the thirteen assignments to delete by hand; the right-click
 **Upgrade this template to v4** command deletes them for you, delegate bodies and all, and refuses a file that
-actually uses one of the three, saying which. The pages that described them are still in this wiki's history.
+actually uses one of the first three, saying which. The pages that described them are still in this wiki's history.
 
 ## Troubleshooting
 

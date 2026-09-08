@@ -70,14 +70,11 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.EntityClassesModifiers`](Settings.EntityClassesModifiers) | Modifiers on entity classes - usually `public partial` |
 | [`Settings.Enumerations`](Settings.Enumerations) | Turn a lookup table's rows into a C# enum |
 | [`Settings.FakeDbContextInDebugOnlyMode`](Settings.AddUnitTestingDbContext) | Wraps the fakes in `#if DEBUG` |
-| [`Settings.FileExtension`](Settings.FileExtension) | The extension on generated files |
-| [`Settings.FilterCount`](Settings.Runtime-Values) | How many contexts the run produced. Read-only |
 | [`Settings.ForeignKeyAnnotationsProcessing`](Settings.ForeignKeyAnnotationsProcessing) | Attributes on navigation properties |
 | [`Settings.ForeignKeyFilterFunc`](Settings.ForeignKeyFilterFunc) | Drop a relationship, or just its reverse navigation |
 | [`Settings.ForeignKeyName`](Settings.ForeignKeyName) | Name the navigation properties |
 | [`Settings.GenerateHasDefaultValueSql`](Settings.GenerateHasDefaultValueSql) | **EF Core.** Defaults in the EF model, not just the POCO |
 | [`Settings.GenerateSeparateFiles`](Settings.GenerateSeparateFiles) | One file per class instead of one big Database.cs |
-| [`Settings.GenerationLanguage`](Settings.FileExtension) | C# or the experimental Javascript type map |
 | [`Settings.HiLoSequences`](Settings.ColumnIdentity) | Client-side id blocks from a database sequence |
 | [`Settings.IncludeCodeGeneratedAttribute`](Settings.IncludeCodeGeneratedAttribute) | `[GeneratedCode]` on each class |
 | [`Settings.IncludeColumnsWithDefaults`](Settings.IncludeColumnsWithDefaults) | Copies database defaults into the POCO |
@@ -86,7 +83,6 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.IncludeExtendedPropertyComments`](Settings.IncludeComments) | Your database's own column descriptions |
 | [`Settings.IncludeFieldNameConstants`](Settings.IncludeFieldNameConstants) | A `const string` per property holding its own name |
 | [`Settings.IncludeGeneratorVersionInCode`](Settings.ShowLicenseInfo) | The generator version. Needs ShowLicenseInfo too |
-| [`Settings.IncludeQueryTraceOn9481Flag`](Settings.CommandTimeout) | Works around the SQL Server 2014 cardinality estimator |
 | [`Settings.InterfaceFolder`](Settings.PocoFolder) | Sub-folder for the interface |
 | [`Settings.InterfaceNamespace`](Settings.Namespace) | A `using` for where the interface lives |
 | [`Settings.MappingTableRename`](Settings.MappingTableRename) | Name collections from a many-to-many table |

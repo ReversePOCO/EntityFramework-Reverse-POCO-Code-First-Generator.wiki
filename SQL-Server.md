@@ -124,10 +124,6 @@ Two things to try, in this order:
    takes seconds:
    [Speed up Reverse generating by updating statistics on sys tables](Speed-up-Reverse-generating-by-updating-statistic-on-sys-tables).
 
-On SQL Server 2014 specifically there was a faulty query plan optimisation that could make schema reads appear
-to hang. If you are still on it, set `Settings.IncludeQueryTraceOn9481Flag = true` (you will need elevated
-privileges).
-
 Filtering down to the tables you actually need is worth doing regardless: a `DbContext` with 40 entities builds
 its model faster at run time than one with 900. See [Filtering](Filtering).
 

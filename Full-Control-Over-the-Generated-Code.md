@@ -9,7 +9,6 @@ The generator provides extensive customisation through settings and callbacks. H
 - Generate all output in a single file or as separate files per class
 - Organise generated files into sub-folders (Entities, Configuration, Interface, OwnedEntities, etc.)
 - Append sub-folder name to namespace automatically (`Settings.UseFolderNameInNamespace`)
-- Override the generated file extension (`Settings.FileExtension`)
 
 > `Settings.FileManagerType` was removed in v4. Output is always written straight to disk now, which is what
 > SDK-style projects want. See [Upgrading from v3 to v4](Upgrading-from-v3-to-v4).
@@ -127,20 +126,17 @@ The generator provides extensive customisation through settings and callbacks. H
 
 ## Code Generation Output
 - Target EF Core 8, 9, 10, or EF 6 (`Settings.TemplateType`)
-- Select C# output language (`Settings.GenerationLanguage`)
 - Suppress `#region`, `namespace`, `#pragma` directives (`Settings.UseRegions`, `Settings.UseNamespace`, `Settings.UsePragma`)
 - Add ReSharper disable comments (`Settings.UseResharper`)
 - Include `[GeneratedCode]` attribute (`Settings.IncludeCodeGeneratedAttribute`)
 - Include the generator version number in generated output (`Settings.IncludeGeneratorVersionInCode`)
 - Additional namespaces, file header/footer text (`Settings.AdditionalNamespaces`, `Settings.AdditionalFileHeaderText`, `Settings.AdditionalFileFooterText`)
-- Override the generated file extension (`Settings.FileExtension`)
 
 ## Database-Specific Features
 - Spatial / geography types (`Settings.DisableGeographyTypes`) — see [Spatial Types](Spatial-Types)
 - HierarchyId — see [HierarchyId](HierarchyId)
 - RowVersion / timestamp concurrency tokens — see [RowVersion and TimeStamp Columns](RowVersion-and-TimeStamp-columns)
 - HiLo sequences for identity columns (`Settings.HiLoSequences`)
-- SQL Server 2014 query trace flag (`Settings.IncludeQueryTraceOn9481Flag`)
 - Extended properties as comments or attributes (`column.ExtendedProperties`)
 - SQL Server 2025 `VECTOR` and `JSON` native types (EF Core 10)
 - Custom column identity strategy via `Settings.ColumnIdentity` callback

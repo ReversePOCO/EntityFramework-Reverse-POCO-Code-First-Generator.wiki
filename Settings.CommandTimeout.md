@@ -1,14 +1,13 @@
-# Settings.CommandTimeout and Settings.IncludeQueryTraceOn9481Flag
+# Settings.CommandTimeout
 
-The two settings for when reading your schema is slow or appears to hang.
+The setting for when reading your schema is slow or appears to hang.
 
-|  |  |  |
-|--|--|--|
-| | `Settings.CommandTimeout` | `Settings.IncludeQueryTraceOn9481Flag` |
-| **Type** | `int` (seconds) | `bool` |
-| **Default** | `600` | `false` |
-| **Databases** | All | SQL Server only |
-| **In `Database.tt`?** | Yes | Yes |
+|  |  |
+|--|--|
+| **Type** | `int` (seconds) |
+| **Default** | `600` |
+| **Databases** | All |
+| **In `Database.tt`?** | Yes |
 
 ## Settings.CommandTimeout
 
@@ -28,20 +27,6 @@ that fails.
 
 This is the *design-time* timeout. It has nothing to do with the timeout your application uses at run time,
 which you set on the `DbContext`.
-
-## Settings.IncludeQueryTraceOn9481Flag
-
-Adds `OPTION (QUERYTRACEON 9481)` to the schema queries, forcing SQL Server to use the pre-2014 cardinality
-estimator.
-
-This is for one specific, real problem: on SQL Server 2014, a change to the cardinality estimator could
-produce a catastrophic plan for the metadata queries, turning a two-second read into an apparent hang. If you
-are on 2014 and saving the `.tt` seems to freeze, this is the setting.
-
-It needs elevated privileges - `QUERYTRACEON` requires `ALTER TRACE` or sysadmin - which is why it is off by
-default.
-
-If you are not on SQL Server 2014, leave it alone.
 
 ## What to try first, in order
 
@@ -73,10 +58,7 @@ hundred queries never trips a ten-minute timeout.
 error in the payload and the tool exits with code 2. You get generated code missing whatever failed to read,
 with the error as a comment - which is easy to miss.
 
-**`QUERYTRACEON` fails without permission**, and the failure is the schema read failing, not a clear message
-about privileges.
-
-**Neither setting affects the generated code.** They are both about the design-time read.
+**It does not affect the generated code.** It is about the design-time read.
 
 ## See also
 
