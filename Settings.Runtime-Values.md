@@ -54,6 +54,16 @@ it, so you normally read it rather than set it - which the shipped `Database.tt`
 [Settings.PrependSchemaName](Settings.PrependSchemaName) for what it affects, including why on SQL Server it is the
 login's default schema rather than `dbo`.
 
+| Database | Default schema | How the reader gets it |
+|----------|----------------|------------------------|
+| SQL Server | The login's default schema, usually `dbo` | `SELECT SCHEMA_NAME()`, or `dbo` if that fails |
+| PostgreSQL | `public` | Fixed |
+| MySQL / MariaDB | The connected database | `SELECT DATABASE()`, or `mysql` if the connection string names no database |
+| Oracle | The session's current schema - the connected user, unless `ALTER SESSION SET CURRENT_SCHEMA` changed it | `SYS_CONTEXT('USERENV','CURRENT_SCHEMA')` |
+| SQLite | `main` | Fixed |
+
+MySQL and Oracle read only that one schema, so every table is in the default schema and nothing is ever prepended.
+
 ## Version helpers
 
 Use these in a callback when a rule should only apply to some EF versions. They read
