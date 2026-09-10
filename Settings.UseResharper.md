@@ -1,5 +1,3 @@
-# Settings.UseResharper
-
 Adds `// ReSharper disable All` to the top of each generated file, so ReSharper stops inspecting code you did not write.
 
 |  |  |

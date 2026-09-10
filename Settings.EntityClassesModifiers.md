@@ -1,5 +1,3 @@
-# Settings.EntityClassesModifiers and the other class modifier settings
-
 Five settings that put whatever you like in front of `class` - most usefully the word `partial`.
 
 |  |  |

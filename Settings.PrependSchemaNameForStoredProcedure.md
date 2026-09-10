@@ -1,5 +1,3 @@
-# Settings.PrependSchemaNameForStoredProcedure
-
 Decides, procedure by procedure, whether the schema name is prepended to the generated method name.
 
 |  |  |

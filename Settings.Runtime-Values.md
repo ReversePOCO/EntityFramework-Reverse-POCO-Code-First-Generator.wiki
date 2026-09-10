@@ -1,5 +1,3 @@
-# Settings runtime values and helpers
-
 The members of `Settings` that you **read** rather than set, plus the helper methods the generated code and your own callbacks can call.
 
 Everything on this page is set by the generator, not by you. Assigning to them is either ignored or actively

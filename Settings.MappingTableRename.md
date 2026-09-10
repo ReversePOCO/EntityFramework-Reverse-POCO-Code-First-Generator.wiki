@@ -1,5 +1,3 @@
-# Settings.MappingTableRename
-
 Names the collection properties that come from a many-to-many mapping table, which matters when two mapping tables link the same pair of entities.
 
 |  |  |

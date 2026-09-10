@@ -1,5 +1,3 @@
-# Settings.UsePascalCase
-
 Turns database names into C# names - `order_line_item` becomes `OrderLineItem` - instead of using them exactly as the database spells them.
 
 |  |  |

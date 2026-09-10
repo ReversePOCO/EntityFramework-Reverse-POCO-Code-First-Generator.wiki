@@ -1,5 +1,3 @@
-# Settings.TableSuffix
-
 Appends the same suffix to every generated entity class name.
 
 |  |  |

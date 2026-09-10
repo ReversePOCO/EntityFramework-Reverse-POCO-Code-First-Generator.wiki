@@ -1,5 +1,3 @@
-# Settings.IncludeComments and Settings.IncludeExtendedPropertyComments
-
 The two settings that decide what the generated code says about itself, and where those comments go.
 
 |  |  |  |

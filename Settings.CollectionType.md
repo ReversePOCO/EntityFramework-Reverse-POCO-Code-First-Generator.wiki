@@ -1,5 +1,3 @@
-# Settings.CollectionType and Settings.CollectionInterfaceType
-
 The type a reverse navigation collection is declared as, and the type it is instantiated as.
 
 |  |  |  |

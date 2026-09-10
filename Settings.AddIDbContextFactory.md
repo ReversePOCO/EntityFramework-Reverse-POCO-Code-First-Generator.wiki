@@ -1,5 +1,3 @@
-# Settings.AddIDbContextFactory
-
 Generates a factory class alongside the context, so design-time tooling and code that creates contexts on demand have something to call.
 
 |  |  |

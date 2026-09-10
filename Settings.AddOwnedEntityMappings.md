@@ -1,5 +1,3 @@
-# Settings.AddOwnedEntityMappings
-
 Groups columns that share a prefix into an EF Core **owned entity**, so `BillingAddress_Street` and its neighbours become `customer.BillingAddress.Street`.
 
 |  |  |

@@ -1,5 +1,3 @@
-# Settings.StoredProcedureReturnTypes and the return model callbacks
-
 Four settings for when the generator cannot work out what a stored procedure returns, or works it out and you want something else.
 
 | Setting | Type | Role |

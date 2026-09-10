@@ -1,5 +1,3 @@
-# How to Implement OnPropertyChanged
-
 This guide shows how to add `INotifyPropertyChanged` support to generated POCO classes. Three of the four steps are ordinary `Database.tt` settings; the last edits one line of the property template.
 
 ## Approach

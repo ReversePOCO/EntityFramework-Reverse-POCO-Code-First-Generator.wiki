@@ -1,5 +1,3 @@
-# Settings.UsePropertiesForStoredProcResultSets
-
 Renders the result-set collections on a multi-result-set return model as properties instead of fields.
 
 |  |  |

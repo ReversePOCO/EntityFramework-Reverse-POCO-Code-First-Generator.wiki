@@ -1,5 +1,3 @@
-# Settings.DatabaseType and Settings.TemplateType
-
 The two settings you must get right before anything else works.
 
 |  |  |  |

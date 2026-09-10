@@ -1,5 +1,3 @@
-# Settings.UsePropertyInitialisers
-
 Sets column defaults with a property initialiser instead of a constructor, removing the generated constructor entirely.
 
 |  |  |

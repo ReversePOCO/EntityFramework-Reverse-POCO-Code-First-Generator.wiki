@@ -1,5 +1,3 @@
-# Settings.DisableGeographyTypes and Settings.TrimCharFields
-
 Two column-handling settings: one that skips spatial columns, one that trims the padding off fixed-length strings.
 
 |  |  |  |

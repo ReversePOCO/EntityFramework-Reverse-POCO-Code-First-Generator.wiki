@@ -1,5 +1,3 @@
-# SQL Server
-
 SQL Server is the reference implementation. Everything the generator can do, it can do here.
 
 Practical floor is **SQL Server 2012**, because sequence reading uses `sys.sequences`. Against anything older

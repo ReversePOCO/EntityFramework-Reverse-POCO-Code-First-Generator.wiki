@@ -1,5 +1,3 @@
-# Upgrading Version
-
 ## Steps to Upgrade
 
 1. Update the Visual Studio extension (via Extensions → Manage Extensions → Updates).

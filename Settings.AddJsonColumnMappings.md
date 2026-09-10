@@ -1,5 +1,3 @@
-# Settings.AddJsonColumnMappings
-
 Maps a JSON column to a real C# class instead of leaving it as a `string`.
 
 |  |  |

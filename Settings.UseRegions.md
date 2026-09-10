@@ -1,5 +1,3 @@
-# Settings.UseRegions
-
 Wraps each section of a single-file generation in `#region` / `#endregion` so the file can be collapsed.
 
 |  |  |

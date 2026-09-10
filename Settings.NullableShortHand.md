@@ -1,5 +1,3 @@
-# Settings.NullableShortHand and Settings.NullableReverseNavigationProperties
-
 Two small settings about nullability that are easy to confuse with each other and with `Settings.AllowNullStrings`.
 
 |  |  |  |

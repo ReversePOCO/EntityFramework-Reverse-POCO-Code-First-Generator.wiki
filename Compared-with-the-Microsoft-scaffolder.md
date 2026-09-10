@@ -1,5 +1,3 @@
-# Compared with the Microsoft scaffolder
-
 Entity Framework Core ships its own reverse engineer: `dotnet ef dbcontext scaffold` on the command line, or
 `Scaffold-DbContext` in the Package Manager Console. It is free, Microsoft maintains it, but lacks some functionality. This page is for deciding whether this generator is worth paying for on yours.
 

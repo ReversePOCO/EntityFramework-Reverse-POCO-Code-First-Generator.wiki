@@ -1,5 +1,3 @@
-# Settings.StoredProcedureRename
-
 Renames the generated method for a stored procedure, table-valued function or scalar function.
 
 |  |  |

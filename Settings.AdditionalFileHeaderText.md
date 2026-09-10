@@ -1,5 +1,3 @@
-# Settings.AdditionalFileHeaderText and Settings.AdditionalFileFooterText
-
 Put your own lines verbatim at the top and bottom of every generated file.
 
 |  |  |  |

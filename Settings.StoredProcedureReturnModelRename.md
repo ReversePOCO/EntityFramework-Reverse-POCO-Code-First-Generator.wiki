@@ -1,5 +1,3 @@
-# Settings.StoredProcedureReturnModelRename
-
 Renames the class the generator invents to hold a stored procedure's result set.
 
 |  |  |

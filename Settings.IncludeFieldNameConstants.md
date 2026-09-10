@@ -1,5 +1,3 @@
-# Settings.IncludeFieldNameConstants
-
 Adds a `const string` next to each property holding its own name, so you can stop writing property names as string literals.
 
 |  |  |

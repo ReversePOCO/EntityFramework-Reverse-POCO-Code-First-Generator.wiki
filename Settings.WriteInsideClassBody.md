@@ -1,5 +1,3 @@
-# Settings.WriteInsideClassBody
-
 Injects a block of your own C# into the body of each generated entity class.
 
 |  |  |

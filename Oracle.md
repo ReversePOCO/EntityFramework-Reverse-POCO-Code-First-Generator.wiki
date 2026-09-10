@@ -1,5 +1,3 @@
-# Oracle
-
 **Fully supported from v4.** 🚀
 
 In v3 Oracle was under development and needed `Oracle.ManagedDataAccess.dll` installed into the GAC plus an

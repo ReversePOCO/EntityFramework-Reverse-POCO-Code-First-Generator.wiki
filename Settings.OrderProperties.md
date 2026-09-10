@@ -1,5 +1,3 @@
-# Settings.OrderProperties
-
 Puts the generated properties in database column order, or in alphabetical order.
 
 |  |  |

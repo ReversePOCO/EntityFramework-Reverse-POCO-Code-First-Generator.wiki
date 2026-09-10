@@ -1,5 +1,3 @@
-# Settings.GenerateSeparateFiles
-
 Writes one file per class instead of putting the whole data layer in a single `Database.cs`.
 
 |  |  |

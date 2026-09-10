@@ -1,5 +1,3 @@
-# Settings.CommandTimeout
-
 The setting for when reading your schema is slow or appears to hang.
 
 |  |  |

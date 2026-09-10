@@ -1,5 +1,3 @@
-# Settings.UseMappingTables
-
 **EF 6 only.** Hides a pure many-to-many join table so EF maps the relationship implicitly, instead of generating an entity for it.
 
 |  |  |

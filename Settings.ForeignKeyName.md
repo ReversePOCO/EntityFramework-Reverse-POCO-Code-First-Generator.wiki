@@ -1,5 +1,3 @@
-# Settings.ForeignKeyName
-
 Names the navigation properties a foreign key produces, and is called repeatedly until the name it returns is unique.
 
 |  |  |

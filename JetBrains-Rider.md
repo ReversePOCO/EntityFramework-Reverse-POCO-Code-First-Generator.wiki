@@ -1,5 +1,3 @@
-# JetBrains Rider
-
 The generator runs in Rider and produces the same code it produces in Visual Studio. Rider's T4 support runs the
 template; the `efrpg` tool reads the database; nothing in the include depends on Visual Studio. What you do not
 get is the extension: there is no item template, no connection dialog, no object picker, no settings editor and

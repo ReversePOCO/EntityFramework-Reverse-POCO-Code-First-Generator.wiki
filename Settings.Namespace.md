@@ -1,5 +1,3 @@
-# Settings.Namespace and the other namespace settings
-
 Which namespace the generated code lives in, how it is written, and how to point one project's generated code at another's.
 
 | Setting | Type | Default |

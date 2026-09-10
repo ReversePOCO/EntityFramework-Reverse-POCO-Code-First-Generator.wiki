@@ -1,5 +1,3 @@
-# Settings.ColumnIdentity and Settings.HiLoSequences
-
 How a generated primary key gets its value - the database's identity feature, or a HiLo sequence.
 
 |  |  |  |

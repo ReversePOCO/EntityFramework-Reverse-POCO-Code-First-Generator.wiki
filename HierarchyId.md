@@ -1,5 +1,3 @@
-# HierarchyId
-
 ## EF Core 8, 9, and 10
 
 Install the NuGet package:

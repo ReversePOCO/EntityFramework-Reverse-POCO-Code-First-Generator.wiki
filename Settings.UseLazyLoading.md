@@ -1,5 +1,3 @@
-# Settings.UseLazyLoading
-
 Marks every navigation property `virtual`, which is what EF needs before it can load related data on first access.
 
 |  |  |

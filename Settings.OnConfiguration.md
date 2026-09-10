@@ -1,5 +1,3 @@
-# Settings.OnConfiguration
-
 Chooses what goes inside the generated `DbContext.OnConfiguring()` - an embedded connection string, an injected `IConfiguration`, or nothing at all.
 
 |  |  |

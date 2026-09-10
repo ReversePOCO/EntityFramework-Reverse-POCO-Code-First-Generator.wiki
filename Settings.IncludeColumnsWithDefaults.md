@@ -1,5 +1,3 @@
-# Settings.IncludeColumnsWithDefaults
-
 Copies each column's database default into the generated C# property, so a new entity starts out matching what the database would have produced.
 
 |  |  |

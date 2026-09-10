@@ -1,5 +1,3 @@
-# Settings.ElementsToGenerate
-
 Chooses which kinds of class the generator produces, so you can split the output across several projects.
 
 |  |  |

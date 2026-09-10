@@ -1,5 +1,3 @@
-# Settings.UpdateTable
-
 Runs your code once for every table and view after naming, so you can attach a base class, add class-level attributes, or drop the table entirely.
 
 |  |  |

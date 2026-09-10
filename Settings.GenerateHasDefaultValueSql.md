@@ -1,5 +1,3 @@
-# Settings.GenerateHasDefaultValueSql
-
 Puts each column's SQL default into the EF model with `.HasDefaultValueSql()`, so EF knows about it rather than just your POCO.
 
 |  |  |

@@ -1,5 +1,3 @@
-# Settings.UpdateColumn
-
 Runs your code once for every column, so you can rename a property, change its type, hide it, or attach an attribute.
 
 |  |  |

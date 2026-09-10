@@ -1,5 +1,3 @@
-# Settings.PrependSchemaNameForTable
-
 Decides, table by table, whether the schema name is prepended to the generated class name.
 
 |  |  |

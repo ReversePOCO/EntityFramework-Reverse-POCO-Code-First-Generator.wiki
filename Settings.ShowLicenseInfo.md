@@ -1,5 +1,3 @@
-# Settings.ShowLicenseInfo, Settings.IncludeGeneratorVersionInCode and Settings.IncludeConnectionSettingComments
-
 Three settings controlling what provenance information the generated file carries about itself.
 
 | Setting | Type | Default | Writes |

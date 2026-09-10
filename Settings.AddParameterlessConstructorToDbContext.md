@@ -1,5 +1,3 @@
-# Settings.AddParameterlessConstructorToDbContext and Settings.UseInheritedBaseInterfaceFunctions
-
 Two small settings about what the generated `DbContext` and its interface declare for themselves.
 
 |  |  |  |

@@ -1,5 +1,3 @@
-# Upgrading from v3 to v4
-
 v4 moves all database reading out of the T4 template and into a separate dotnet command-line tool, `efrpg`, installed
 from NuGet. The template no longer opens a connection itself: it runs the tool, and the tool hands back the schema
 as XML.

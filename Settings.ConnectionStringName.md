@@ -1,5 +1,3 @@
-# Settings.ConnectionString, Settings.ConnectionStringName and Settings.ConnectionStringActions
-
 Three settings with similar names doing three different jobs. Getting them confused is the most common first-run problem.
 
 | Setting | Used by | When |

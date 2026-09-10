@@ -1,5 +1,3 @@
-# Settings.DbContextName and Settings.DbContextInterfaceName
-
 The names of the two types everything else hangs off.
 
 |  |  |  |

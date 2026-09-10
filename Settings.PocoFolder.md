@@ -1,5 +1,3 @@
-# Settings.PocoFolder and the other folder settings
-
 Where each kind of generated file is written, once you are generating separate files.
 
 |  |  |  |

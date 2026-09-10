@@ -1,5 +1,3 @@
-# Settings.AdditionalNamespaces and the other "add something extra" settings
-
 Four settings for adding `using` lines, interface members and blanket attributes to the generated code.
 
 | Setting | Type | Adds |

@@ -1,5 +1,3 @@
-# Settings.AllowNullStrings
-
 Makes the generated code nullable-aware: a nullable database column becomes `string?`, and a non-nullable one gets `= null!`.
 
 |  |  |

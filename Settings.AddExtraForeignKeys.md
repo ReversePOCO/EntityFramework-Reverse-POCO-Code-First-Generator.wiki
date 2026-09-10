@@ -1,5 +1,3 @@
-# Settings.AddExtraForeignKeys
-
 Declares relationships the database does not - between a view and a table, across schemas, or where the constraint was never created.
 
 |  |  |

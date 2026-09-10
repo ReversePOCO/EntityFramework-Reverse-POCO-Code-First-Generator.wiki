@@ -1,5 +1,3 @@
-# Settings.ConfigurationClassName
-
 The suffix appended to each entity name to make its Fluent API configuration class.
 
 |  |  |

@@ -1,5 +1,3 @@
-# Settings.UsePragma
-
 Adds `#pragma warning disable 1591` to the top of each generated file, silencing the "missing XML comment" warning.
 
 |  |  |

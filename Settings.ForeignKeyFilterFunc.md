@@ -1,5 +1,3 @@
-# Settings.ForeignKeyFilterFunc
-
 Runs for every foreign key, so you can drop a relationship entirely or keep it while suppressing the collection property it would add to the parent.
 
 |  |  |

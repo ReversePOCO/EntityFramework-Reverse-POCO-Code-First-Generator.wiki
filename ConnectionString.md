@@ -1,5 +1,3 @@
-# Connection strings
-
 `Settings.ConnectionString` is the one setting you cannot leave alone. Get it right and everything else
 follows.
 

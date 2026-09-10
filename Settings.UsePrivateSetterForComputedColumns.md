@@ -1,5 +1,3 @@
-# Settings.UsePrivateSetterForComputedColumns
-
 Gives computed columns a `private set;` so your code cannot try to assign a value the database works out for itself.
 
 |  |  |

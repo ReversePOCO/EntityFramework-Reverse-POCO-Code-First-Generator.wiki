@@ -1,5 +1,3 @@
-# Settings.UseDataAnnotations
-
 Adds `[Key]`, `[Required]`, `[MaxLength]` and friends to the generated properties, alongside the Fluent API configuration.
 
 |  |  |

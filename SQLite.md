@@ -1,5 +1,3 @@
-# SQLite
-
 > ### Upgrading from v3? Undo the old setup 🎉
 > v3 required a `<DbProviderFactories>` entry for `System.Data.SQLite` in `machine.config`, because the reader
 > ran inside the Visual Studio T4 host. **v4 does not.** The `efrpg` tool carries `Microsoft.Data.Sqlite` as an

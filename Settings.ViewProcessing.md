@@ -1,5 +1,3 @@
-# Settings.ViewProcessing
-
 Tells the generator which columns of a view identify a row, because a view has no primary key to read.
 
 |  |  |

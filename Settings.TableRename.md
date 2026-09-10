@@ -1,5 +1,3 @@
-# Settings.TableRename
-
 Renames a table before anything else happens to it, so every later step sees your name instead of the database's.
 
 |  |  |

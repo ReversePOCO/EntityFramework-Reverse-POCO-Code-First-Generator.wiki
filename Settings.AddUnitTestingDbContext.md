@@ -1,5 +1,3 @@
-# Settings.AddUnitTestingDbContext and Settings.FakeDbContextInDebugOnlyMode
-
 Generates an in-memory stand-in for the context, so unit tests can run without a database.
 
 |  |  |  |

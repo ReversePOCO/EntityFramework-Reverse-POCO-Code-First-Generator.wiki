@@ -1,5 +1,3 @@
-# Settings.ForeignKeyAnnotationsProcessing
-
 Adds attributes to navigation properties, chosen per relationship.
 
 |  |  |

@@ -1,5 +1,3 @@
-# PostgreSQL
-
 > ### Upgrading from v3? Undo the old setup 🎉
 > v3 needed `Npgsql.dll` installed into the GAC and a `<DbProviderFactories>` entry added to `machine.config`,
 > because the reader ran inside the Visual Studio T4 host. **v4 needs neither.** The `efrpg` tool carries

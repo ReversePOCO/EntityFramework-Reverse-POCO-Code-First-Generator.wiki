@@ -1,5 +1,3 @@
-# Spatial Types
-
 ## Configuration
 
 **Spatial types are off by default.** The shipped `Database.tt` sets `Settings.DisableGeographyTypes = true`,

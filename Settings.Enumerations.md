@@ -1,5 +1,3 @@
-# Settings.Enumerations and the enum callbacks
-
 Turns the rows of a lookup table into a real C# `enum`, and the five settings that control it.
 
 | Setting | Type | Role |

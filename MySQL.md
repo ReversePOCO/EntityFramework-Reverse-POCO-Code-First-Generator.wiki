@@ -1,5 +1,3 @@
-# MySQL and MariaDB
-
 **Fully supported from v4.** 🚀
 
 MySQL is the reason the database reader moved out of the T4 template and into the `efrpg` dotnet tool. There is

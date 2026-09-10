@@ -1,5 +1,3 @@
-# Settings.DbContextBaseClass and Settings.DbContextInterfaceBaseClasses
-
 What the generated context inherits from, and what its interface extends.
 
 |  |  |  |

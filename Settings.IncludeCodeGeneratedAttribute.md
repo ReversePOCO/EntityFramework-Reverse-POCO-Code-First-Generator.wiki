@@ -1,5 +1,3 @@
-# Settings.IncludeCodeGeneratedAttribute
-
 Marks every generated class with `[GeneratedCode]`, so tools can tell it apart from code you wrote.
 
 |  |  |

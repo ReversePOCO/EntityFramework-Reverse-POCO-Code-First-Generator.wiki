@@ -1,5 +1,3 @@
-# Support Planning
-
 Reverse POCO supports EF releases in line with Microsoft's support lifecycle.
 
 | Release     | Supported Until      | EFRPG versions that target it |
