@@ -1,5 +1,3 @@
-# Settings.PrependSchemaName
-
 Puts the schema name in front of a generated class name, so two schemas can each have an `Order` table without colliding.
 
 |  |  |
