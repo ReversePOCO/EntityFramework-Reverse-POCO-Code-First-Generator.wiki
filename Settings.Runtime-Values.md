@@ -51,7 +51,8 @@ Has no effect on EF Core, which uses [`Settings.OnConfiguration`](Settings.OnCon
 The schema treated as the default and therefore never prepended to a class name. The database reader assigns
 it, so you normally read it rather than set it - which the shipped `Database.tt` does throughout its
 `EnumDefinition` and `AddRelationship` examples. See
-[Settings.DefaultSchema](Settings-Reference#settingsdefaultschema) for the per-database values.
+[Settings.PrependSchemaName](Settings.PrependSchemaName) for what it affects, including why on SQL Server it is the
+login's default schema rather than `dbo`.
 
 ## Version helpers
 
@@ -111,7 +112,7 @@ several other settings work, and the shipped `Database.tt` calls all four at the
 | Helper | Makes this setting work |
 |--------|-------------------------|
 | `Settings.ApplyDataAnnotations(column)` | [`Settings.UseDataAnnotations`](Settings.UseDataAnnotations) |
-| `Settings.ApplyEnumTypeReplacement(column, table, enumDefinitions)` | [`Settings.AddEnumDefinitions`](Settings.AddEnumDefinitions) |
+| `Settings.ApplyEnumTypeReplacement(column, table, enumDefinitions)` | [`Settings.AddEnumDefinitions`](Settings.Enumerations) |
 | `Settings.ApplyJsonColumnMappings(column, table, jsonColumnMappings)` | [`Settings.AddJsonColumnMappings`](Settings.AddJsonColumnMappings) |
 | `Settings.ApplyJsonPropertyNameAttribute(column)` | The `JsonPropertyName` extended property |
 

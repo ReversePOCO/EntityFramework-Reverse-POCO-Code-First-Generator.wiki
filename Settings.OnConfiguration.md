@@ -154,7 +154,7 @@ using `Settings.OnConfiguration = OnConfiguration.Configuration;`, loading its c
 ## See also
 
 * [Connection strings](ConnectionString) - the two connection string settings, and how to keep secrets out of the repo
-* [Settings.ConnectionStringName](Settings-Reference#settingsconnectionstringname) - the key `Configuration` mode looks up
-* [Settings.ConnectionStringActions](Settings-Reference#settingsconnectionstringactions)
+* [Settings.ConnectionStringName](Settings.ConnectionStringName) - the key `Configuration` mode looks up
+* [Settings.ConnectionStringActions](Settings.ConnectionStringName#settingsconnectionstringactions)
 * [MySQL](MySQL) - why `Omit` is not optional there
 * [Settings Reference](Settings-Reference)

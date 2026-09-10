@@ -18,7 +18,7 @@ Two details people get wrong:
 * **The schema is prepended exactly as the database spells it**, not PascalCased. It is `sales_Order`, not
   `Sales_Order`.
 * **The default schema is never prepended.** Which schema counts as default is per-database - see
-  [Settings.DefaultSchema](Settings-Reference#settingsdefaultschema).
+  [Settings.DefaultSchema](Settings.Runtime-Values#settingsdefaultschema).
 
 ## Example
 
@@ -101,6 +101,6 @@ generated navigation properties after exempting a schema other schemas point at.
 
 * [Settings.PrependSchemaNameForTable](Settings.PrependSchemaNameForTable) - the per-table version, which is usually what you want
 * [Settings.PrependSchemaNameForStoredProcedure](Settings.PrependSchemaNameForStoredProcedure)
-* [Settings.DefaultSchema](Settings-Reference#settingsdefaultschema) - which schema is exempt
+* [Settings.DefaultSchema](Settings.Runtime-Values#settingsdefaultschema) - which schema is exempt
 * [Settings.TableRename](Settings.TableRename) - full control over the name
 * [Settings Reference](Settings-Reference)

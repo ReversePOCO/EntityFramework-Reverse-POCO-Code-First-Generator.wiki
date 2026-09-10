@@ -95,6 +95,6 @@ here. The two produce similar-looking nested types and are configured separately
 ## See also
 
 * [Owned Entities](Owned-Entities) - the full walkthrough, with generated before and after
-* [Settings.OwnedEntityFolder](Settings-Reference#settingsownedentityfolder) - where the generated classes go
+* [Settings.OwnedEntityFolder](Settings.PocoFolder) - where the generated classes go
 * [JSON column support](JSON-column-support) - the other route to a nested type
 * [Settings Reference](Settings-Reference)

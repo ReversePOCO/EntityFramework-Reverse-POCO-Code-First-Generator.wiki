@@ -93,6 +93,6 @@ different type with the same name.
 
 * [Settings.DbContextName](Settings.DbContextName) - naming the two types
 * [Settings.AdditionalNamespaces](Settings.AdditionalNamespaces) - the `using` your base class needs
-* [Settings.AdditionalContextInterfaceItems](Settings.AdditionalContextInterfaceItems) - adding members rather than base interfaces
+* [Settings.AdditionalContextInterfaceItems](Settings.AdditionalNamespaces#settingsadditionalcontextinterfaceitems) - adding members rather than base interfaces
 * [Filtering](Filtering) - excluding the Identity tables
 * [Settings Reference](Settings-Reference)

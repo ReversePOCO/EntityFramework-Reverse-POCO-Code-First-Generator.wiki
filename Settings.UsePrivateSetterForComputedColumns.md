@@ -132,8 +132,8 @@ your own partial class.
 
 ## See also
 
-* [Settings.UsePropertyInitialisers](Settings-Reference#settingsusepropertyinitialisers) - the other setting
+* [Settings.UsePropertyInitialisers](Settings.UsePropertyInitialisers) - the other setting
   that changes how a property is declared
-* [Settings.IncludeColumnsWithDefaults](Settings-Reference#settingsincludecolumnswithdefaults) - column
+* [Settings.IncludeColumnsWithDefaults](Settings.IncludeColumnsWithDefaults) - column
   defaults, which are a different thing from computed columns
 * [Settings Reference](Settings-Reference)

@@ -120,6 +120,6 @@ properties with `= null!`; that one decides whether one-to-one *reverse* navigat
 ## See also
 
 * [Settings.NullableShortHand](Settings.NullableShortHand) - `int?` versus `Nullable<int>`
-* [Settings.NullableReverseNavigationProperties](Settings.NullableReverseNavigationProperties)
+* [Settings.NullableReverseNavigationProperties](Settings.NullableShortHand#settingsnullablereversenavigationproperties)
 * [Settings.UsePropertyInitialisers](Settings.UsePropertyInitialisers) - the other setting that changes how properties are initialised
 * [Settings Reference](Settings-Reference)

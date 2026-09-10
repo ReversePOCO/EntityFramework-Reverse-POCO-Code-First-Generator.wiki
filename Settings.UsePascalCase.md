@@ -96,7 +96,7 @@ Settings.TableRename = (name, schema, isView) => Inflector.MakeLowerIfAllCaps(na
 See [Oracle](Oracle).
 
 **Enum members have their own setting.**
-[`Settings.UsePascalCaseForEnumMembers`](Settings.UsePascalCaseForEnumMembers) controls those separately, so
+[`Settings.UsePascalCaseForEnumMembers`](Settings.Enumerations#settingsusepascalcaseforenummembers) controls those separately, so
 you can PascalCase your entities while leaving enum member names exactly as the data has them.
 
 **`$` and spaces are stripped from names** regardless of this setting, because neither is legal in a C#
@@ -104,7 +104,7 @@ identifier.
 
 ## See also
 
-* [Settings.UsePascalCaseForEnumMembers](Settings.UsePascalCaseForEnumMembers)
+* [Settings.UsePascalCaseForEnumMembers](Settings.Enumerations#settingsusepascalcaseforenummembers)
 * [Settings.TableRename](Settings.TableRename) | [Settings.UpdateColumn](Settings.UpdateColumn) - fixing individual names
 * [Filtering](Filtering) - which names filters see
 * [PostgreSQL](PostgreSQL) | [Oracle](Oracle) | [MySQL](MySQL) - the case-folding rules per database

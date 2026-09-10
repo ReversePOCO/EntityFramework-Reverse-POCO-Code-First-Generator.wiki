@@ -62,7 +62,7 @@ maintain, generating a second `Product` into the same namespace is not an option
 **Migrating between two versions of a schema**, where both need to exist during the transition.
 
 A namespace is usually the better answer to all three -
-[`Settings.Namespace`](Settings-Reference#settingsnamespace) with `Settings.PocoNamespace` costs nothing at
+[`Settings.Namespace`](Settings.Namespace) with `Settings.PocoNamespace` costs nothing at
 the call site once the `using` is in place, and does not put `Dto` in front of every reader forever. Reach for
 the suffix when a namespace is not available: same assembly, same namespace, genuinely two types.
 
@@ -83,7 +83,7 @@ reference in your own code.
 
 ## See also
 
-* [Settings.Namespace and the cross-namespace settings](Settings-Reference#cross-namespace-references) - usually the better answer
+* [Settings.Namespace and the cross-namespace settings](Settings.Namespace) - usually the better answer
 * [Settings.TableRename](Settings.TableRename) - per-table renaming, including prefixes
 * [Settings.ConfigurationClassName](Settings.ConfigurationClassName) - the suffix on the configuration classes
 * [Settings Reference](Settings-Reference)

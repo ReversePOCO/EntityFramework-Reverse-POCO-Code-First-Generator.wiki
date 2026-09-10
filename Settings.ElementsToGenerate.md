@@ -127,8 +127,8 @@ exist at all.
 
 ## See also
 
-* [Settings.PocoNamespace and the other namespace settings](Settings-Reference#cross-namespace-references)
-* [Settings.GenerateSeparateFiles](Settings-Reference#settingsgenerateseparatefiles)
-* [Settings.AddIDbContextFactory](Settings-Reference#settingsaddidbcontextfactory)
+* [Settings.PocoNamespace and the other namespace settings](Settings.Namespace#the-four-cross-namespace-settings)
+* [Settings.GenerateSeparateFiles](Settings.GenerateSeparateFiles)
+* [Settings.AddIDbContextFactory](Settings.AddIDbContextFactory)
 * [Enum Generation from Table Data](Enum-Generation-from-Table-Data)
 * [Settings Reference](Settings-Reference)

@@ -73,7 +73,7 @@ Data/MyDbContextFactory.cs
 ## Settings.UseFolderNameInNamespace
 
 By default the folders are a filing decision only - every class stays in
-[`Settings.Namespace`](Settings-Reference#settingsnamespace) regardless of which folder it landed in. That is
+[`Settings.Namespace`](Settings.Namespace) regardless of which folder it landed in. That is
 unusual for a .NET project, where folder and namespace normally match.
 
 Turn this on and they do match: `PocoFolder = "Entities"` puts the entities in `MyApp.Data.Entities`.
@@ -107,7 +107,7 @@ contains an escape sequence; `@"Data\Entities"` is what you want. Forward slashe
 ## See also
 
 * [Settings.GenerateSeparateFiles](Settings.GenerateSeparateFiles) - the switch that makes these do anything
-* [Settings.Namespace and the cross-namespace settings](Settings-Reference#cross-namespace-references)
+* [Settings.Namespace and the cross-namespace settings](Settings.Namespace)
 * [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - splitting across projects rather than folders
 * [Owned Entities](Owned-Entities)
 * [Settings Reference](Settings-Reference)

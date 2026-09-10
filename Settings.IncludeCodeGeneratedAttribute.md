@@ -101,6 +101,6 @@ header comment and requires `Settings.ShowLicenseInfo` to be on as well.
 
 ## See also
 
-* [Settings.IncludeGeneratorVersionInCode](Settings.IncludeGeneratorVersionInCode) - the version in the header instead
+* [Settings.IncludeGeneratorVersionInCode](Settings.ShowLicenseInfo) - the version in the header instead
 * [Settings.UseResharper](Settings.UseResharper) | [Settings.UsePragma](Settings.UsePragma) - the other suppression settings
 * [Settings Reference](Settings-Reference)

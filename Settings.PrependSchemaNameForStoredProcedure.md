@@ -93,6 +93,6 @@ follows along. If you want to control that separately, use
 ## See also
 
 * [Settings.PrependSchemaNameForTable](Settings.PrependSchemaNameForTable) - the same idea for tables
-* [Settings.PrependSchemaName](Settings-Reference#settingsprependschemaname) - the global switch
+* [Settings.PrependSchemaName](Settings.PrependSchemaName) - the global switch
 * [Settings.StoredProcedureRename](Settings.StoredProcedureRename)
 * [Settings Reference](Settings-Reference)

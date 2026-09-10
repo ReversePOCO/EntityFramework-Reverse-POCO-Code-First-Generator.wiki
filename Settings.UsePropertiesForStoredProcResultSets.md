@@ -91,13 +91,13 @@ properties. If you turned this on and nothing changed, that is why.
 working. Ordinary field access and property access look identical at the call site.
 
 **Multiple identical result sets may be merged before this applies.** See
-[`Settings.MergeMultipleStoredProcModelsIfAllSame`](Settings.MergeMultipleStoredProcModelsIfAllSame), which
+[`Settings.MergeMultipleStoredProcModelsIfAllSame`](Settings.StoredProcedureReturnTypes#settingsmergemultiplestoredprocmodelsifallsame), which
 can collapse a "multiple result set" procedure into a single-result-set one - at which point this setting
 stops having anything to do.
 
 ## See also
 
-* [Settings.MergeMultipleStoredProcModelsIfAllSame](Settings.MergeMultipleStoredProcModelsIfAllSame)
+* [Settings.MergeMultipleStoredProcModelsIfAllSame](Settings.StoredProcedureReturnTypes#settingsmergemultiplestoredprocmodelsifallsame)
 * [Settings.StoredProcedureReturnModelRename](Settings.StoredProcedureReturnModelRename) - naming the wrapper class
 * [Stored Procedure Return Model Errors](Stored-Procedure-Return-Model-Errors) - when no model can be discovered at all
 * [Settings Reference](Settings-Reference)

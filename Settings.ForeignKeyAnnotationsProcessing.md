@@ -97,7 +97,7 @@ a navigation property whose foreign key is non-nullable, say.
 property itself, use [`Settings.UpdateColumn`](Settings.UpdateColumn) and `column.Attributes`.
 
 **For blanket application, the two array settings are simpler.**
-[`Settings.AdditionalReverseNavigationsDataAnnotations`](Settings.AdditionalReverseNavigationsDataAnnotations)
+[`Settings.AdditionalReverseNavigationsDataAnnotations`](Settings.AdditionalNamespaces#the-two-data-annotation-arrays)
 and `Settings.AdditionalForeignKeysDataAnnotations` apply the same attributes to every reverse navigation and
 every foreign key respectively, with no callback to write. Use this one when the choice varies by
 relationship.
@@ -108,7 +108,7 @@ telling every serialiser to skip it.
 
 ## See also
 
-* [Settings.AdditionalReverseNavigationsDataAnnotations](Settings.AdditionalReverseNavigationsDataAnnotations) - the blanket version
+* [Settings.AdditionalReverseNavigationsDataAnnotations](Settings.AdditionalNamespaces#the-two-data-annotation-arrays) - the blanket version
 * [Settings.ForeignKeyFilterFunc](Settings.ForeignKeyFilterFunc) - removing the property instead
 * [Settings.UpdateColumn](Settings.UpdateColumn) - attributes on ordinary properties
 * [Data Annotations](Data-Annotations)

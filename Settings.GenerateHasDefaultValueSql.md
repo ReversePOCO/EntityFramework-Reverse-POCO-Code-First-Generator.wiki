@@ -112,5 +112,5 @@ emitted as `ValueGeneratedOnAddOrUpdate()`.
 
 * [Settings.IncludeColumnsWithDefaults](Settings.IncludeColumnsWithDefaults) - the same default, in the POCO
 * [Migrations](Migrations) - the main reason to turn this on
-* [Settings.HiLoSequences](Settings.HiLoSequences) - the sequence case
+* [Settings.HiLoSequences](Settings.ColumnIdentity#settingshilosequences) - the sequence case
 * [Settings Reference](Settings-Reference)

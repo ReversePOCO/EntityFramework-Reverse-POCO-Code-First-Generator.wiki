@@ -138,13 +138,13 @@ switches on the exact type, or serialisers configured by type name, will notice.
 want lazy loading at all.
 
 **`[JsonIgnore]` is the usual first aid** if you have lazy loading on and an API that serialises entities. See
-[`Settings.AdditionalReverseNavigationsDataAnnotations`](Settings.AdditionalReverseNavigationsDataAnnotations).
+[`Settings.AdditionalReverseNavigationsDataAnnotations`](Settings.AdditionalNamespaces#the-two-data-annotation-arrays).
 Returning DTOs instead is the real fix.
 
 ## See also
 
 * [Lazy Loading](Lazy-Loading) - the full setup, including the warnings above at length
-* [Settings.AdditionalReverseNavigationsDataAnnotations](Settings.AdditionalReverseNavigationsDataAnnotations) - keeping serialisers out of the graph
+* [Settings.AdditionalReverseNavigationsDataAnnotations](Settings.AdditionalNamespaces#the-two-data-annotation-arrays) - keeping serialisers out of the graph
 * [Settings.ForeignKeyFilterFunc](Settings.ForeignKeyFilterFunc) - removing reverse navigations entirely
 * [Connection strings](ConnectionString) - where `MultipleActiveResultSets` goes
 * [Settings Reference](Settings-Reference)

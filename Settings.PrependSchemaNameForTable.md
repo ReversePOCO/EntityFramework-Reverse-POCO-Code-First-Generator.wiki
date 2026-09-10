@@ -114,7 +114,7 @@ shape and the same default.
 
 ## See also
 
-* [Settings.PrependSchemaName](Settings-Reference#settingsprependschemaname) - the global switch this refines
-* [Settings.DefaultSchema](Settings-Reference#settingsdefaultschema) - which schema is never prepended
+* [Settings.PrependSchemaName](Settings.PrependSchemaName) - the global switch this refines
+* [Settings.DefaultSchema](Settings.Runtime-Values#settingsdefaultschema) - which schema is never prepended
 * [Settings.TableRename](Settings-Callbacks#settingstablerename) - full control over the generated name
 * [Settings Reference](Settings-Reference)

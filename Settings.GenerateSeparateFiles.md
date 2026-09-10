@@ -97,7 +97,7 @@ a renamed table leaving its old class behind. Do not delete it, and do commit it
 **Old-style projects need the files adding by hand.** If your `.csproj` lists every file with
 `<Compile Include="..." />` rather than globbing, newly generated files exist on disk but are not in the
 project. SDK-style projects pick them up automatically. See
-[Settings.FileManagerType](Settings-Reference#settingsfilemanagertype) for why v4 no longer manipulates the
+[Settings.FileManagerType](Common-Settings-Types-Explained#settingsfilemanagertype-removed-in-v4) for why v4 no longer manipulates the
 project file.
 
 **The folder settings do nothing while this is off**, because there is only one file and it goes next to the
@@ -105,7 +105,7 @@ project file.
 
 ## See also
 
-* [Settings.PocoFolder and the other folder settings](Settings-Reference#output-file-organization)
-* [Settings.UseFolderNameInNamespace](Settings.UseFolderNameInNamespace) - matching the namespace to the folder
+* [Settings.PocoFolder and the other folder settings](Settings.PocoFolder)
+* [Settings.UseFolderNameInNamespace](Settings.PocoFolder#settingsusefoldernameinnamespace) - matching the namespace to the folder
 * [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - splitting the output across projects rather than files
 * [Settings Reference](Settings-Reference)
