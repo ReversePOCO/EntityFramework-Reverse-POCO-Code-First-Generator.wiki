@@ -112,6 +112,45 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 builder.Services.AddScoped<IMyDbContext, MyDbContext>();
 ```
 
+### `Omit` with the connection string in an environment variable
+
+`Omit` is not only for DI. A console app, a test harness or a migration tool can build the options itself, and
+that is the shape to reach for when the connection string contains a password: it then stays out of both
+`Database.tt` and the generated `.cs`.
+
+Point the template at the environment variable at design time, so the generator can still read the schema:
+
+```cs
+Settings.ConnectionString = Environment.GetEnvironmentVariable("MyConnectionString", EnvironmentVariableTarget.User);
+Settings.OnConfiguration  = OnConfiguration.Omit;
+```
+
+Then read the same variable at run time and hand the context its options. The
+`MyDbContext(DbContextOptions<MyDbContext>)` constructor is generated whatever `OnConfiguration` is set to:
+
+```csharp
+var connectionString = Environment.GetEnvironmentVariable("MyConnectionString", EnvironmentVariableTarget.User);
+if (string.IsNullOrWhiteSpace(connectionString))
+    throw new InvalidOperationException("User environment variable 'MyConnectionString' is not set.");
+
+var optionsBuilder = new DbContextOptionsBuilder<MyDbContext>()
+    .UseSqlServer(connectionString);
+
+using var db = new MyDbContext(optionsBuilder.Options);
+```
+
+Two things to watch:
+
+* **`EnvironmentVariableTarget.User` is Windows-only.** On Linux and macOS the `User` and `Machine` targets
+  return `null` rather than throwing, so a cross-platform application wants the single-argument
+  `Environment.GetEnvironmentVariable("MyConnectionString")`, which reads the process environment.
+* **Whatever the generated `OnConfiguring` used to do, you now do here.** `Settings.ConnectionStringActions`
+  is not emitted under `Omit`, and nor is lazy loading, so `.UseLazyLoadingProxies()` and
+  `.EnableRetryOnFailure(...)` move on to the `DbContextOptionsBuilder` above.
+
+See [Connection strings](ConnectionString#keeping-the-connection-string-out-of-source-control) for the other
+ways of feeding `Settings.ConnectionString` without committing it.
+
 ## When to use it
 
 **`Omit` for anything you deploy.** Register the context in `Program.cs` and configure it there. The
