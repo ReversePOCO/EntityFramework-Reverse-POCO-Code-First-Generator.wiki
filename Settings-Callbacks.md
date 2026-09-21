@@ -181,7 +181,7 @@ Settings.UpdateColumn = delegate(Column column, Table table, List<EnumDefinition
 ### Settings.AddEnumDefinitions
 **Signature:** `Action<List<EnumDefinition>>`
 
-Called during setup to add column-to-enum type mappings. This replaces the property type of specific columns with a custom enum type.
+Called during setup to add column-to-enum type mappings. This replaces the property type of specific columns with a custom enum type. Since v4.0.50 the same definitions also type stored procedure and table-valued function return columns: a `"*"` entry matches any integral return column of that name, and putting a routine's name in `Table` scopes an entry to that routine. See [Settings.Enumerations](Settings.Enumerations) for the matching rules.
 
 ```csharp
 Settings.AddEnumDefinitions = delegate(List<EnumDefinition> enumDefinitions)
@@ -195,13 +195,23 @@ Settings.AddEnumDefinitions = delegate(List<EnumDefinition> enumDefinitions)
         EnumType = "OrderStatusType"
     });
 
-    // Replace any table's "Priority" column with PriorityLevel enum
+    // Replace any table's "Priority" column with PriorityLevel enum,
+    // and any stored procedure or function return column called "Priority"
     enumDefinitions.Add(new EnumDefinition
     {
         Schema   = Settings.DefaultSchema,
-        Table    = "*",          // Wildcard — applies to all tables
+        Table    = "*",          // Wildcard - applies to all tables and routines
         Column   = "Priority",
         EnumType = "PriorityLevel"
+    });
+
+    // Only the GetOrdersByStatus procedure's OrderStatus return column
+    enumDefinitions.Add(new EnumDefinition
+    {
+        Schema   = Settings.DefaultSchema,
+        Table    = "GetOrdersByStatus",
+        Column   = "OrderStatus",
+        EnumType = "OrderStatusType"
     });
 };
 ```
