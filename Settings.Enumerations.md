@@ -33,7 +33,8 @@ generated, or one you wrote by hand. It covers table and view columns, and since
 of stored procedures and table-valued functions too.
 
 You often want both: generate the enum from the lookup table, then use it as the type of the foreign key
-column that points at it.
+column that points at it. Type the lookup table's key as well - see
+[Foreign keys to a lookup table](#foreign-keys-to-a-lookup-table).
 
 ## Settings.Enumerations
 
@@ -97,7 +98,7 @@ Settings.AddEnumDefinitions = delegate(List<EnumDefinition> enumDefinitions)
     // One column on one table
     enumDefinitions.Add(new EnumDefinition { Schema = Settings.DefaultSchema, Table = "OrderHeader", Column = "OrderStatus", EnumType = "OrderStatusType" });
 
-    // Every column called OrderStatus on every table in the schema
+    // Every column called OrderStatus in the schema: tables, views, and procedure and function results
     enumDefinitions.Add(new EnumDefinition { Schema = Settings.DefaultSchema, Table = "*", Column = "OrderStatus", EnumType = "OrderStatusType" });
 };
 ```
@@ -105,7 +106,7 @@ Settings.AddEnumDefinitions = delegate(List<EnumDefinition> enumDefinitions)
 | Field | Matches |
 |-------|---------|
 | `Schema` | The schema of the table or routine, case-insensitive. Required - there is no wildcard |
-| `Table` | The table's database name or C# name, `"*"` for any table, or (see below) a stored procedure or function name |
+| `Table` | The table's database name or C# name, `"*"` for any (see [The Table wildcard](#the-table-wildcard)), or a stored procedure or function name |
 | `Column` | The column's database name or C# name, case-insensitive |
 | `EnumType` | The C# type to generate. Nothing checks that it exists, so a typo is a compile error in the generated code |
 
@@ -163,11 +164,97 @@ column by convention; nothing extra is emitted in `OnModelCreating`.
 Three rules apply only to return columns:
 
 * **Only integral columns are retyped.** A wildcard that happens to match a `varchar` return column is
-  ignored, because EF could never read a string into the enum. Table columns get no such check.
+  ignored, because EF could never read a string into the enum. Table columns get no such check - see
+  [The Table wildcard](#the-table-wildcard).
 * **A column with no name cannot be matched.** `SELECT COUNT(*)` has no name for SQL Server to report;
   alias it in the procedure.
 * **A type set by hand wins.** `Settings.ReadStoredProcReturnObjectCompleted` runs first, and a column whose
   `ExtendedProperties["EnumType"]` it has set is left alone by the definitions.
+
+### The Table wildcard
+
+`Table = "*"` means "this column name, anywhere in the schema". It is the only wildcard. `Schema` and `Column`
+are always compared as names, so `Schema = "*"` silently matches nothing - unlike
+[`Settings.AddJsonColumnMappings`](Settings.AddJsonColumnMappings), where it means every schema.
+
+Every definition is tried against two kinds of column, with slightly different rules:
+
+| | Table and view columns | Procedure and function return columns (v4.0.50+) |
+|---|---|---|
+| `Schema` | The table's schema | The routine's schema |
+| `Table` | `"*"`, or the table's database or C# name | `"*"`, or the routine's database or C# name |
+| `Column` | The column's database or C# name | The result column's name, or the C# name the generator made of it |
+| Column type | **Not checked** - any column of that name is retyped | Integral columns only; any other is skipped |
+| Applied by | `Settings.ApplyEnumTypeReplacement`, from the shipped `Settings.UpdateColumn` | The generator itself, whatever `UpdateColumn` does |
+| Also | A column default gets the cast, `(OrderStatusType) 1` | A type set in `ReadStoredProcReturnObjectCompleted` wins |
+
+Every comparison ignores case.
+
+**The first matching entry wins.** Entries are tried in the order they were added, so a `"*"` entry added first
+shadows every more specific entry after it. Add the specific ones first:
+
+```csharp
+// OrderHeader.StatusId is an OrderStatusType...
+enumDefinitions.Add(new EnumDefinition { Schema = "dbo", Table = "OrderHeader", Column = "StatusId", EnumType = "OrderStatusType" });
+
+// ...and every other StatusId is a RecordStatus. Swap these two lines and OrderHeader.StatusId becomes a RecordStatus too
+enumDefinitions.Add(new EnumDefinition { Schema = "dbo", Table = "*", Column = "StatusId", EnumType = "RecordStatus" });
+```
+
+**A wildcard stops at its schema.** To cover several schemas, add an entry for each:
+
+```csharp
+foreach (var schema in new[] { "dbo", "sales" })
+    enumDefinitions.Add(new EnumDefinition { Schema = schema, Table = "*", Column = "OrderStatus", EnumType = "OrderStatusType" });
+```
+
+**On tables, a wildcard does not look at the column's type.** Return columns are protected; table and view
+columns are not. `Table = "*", Column = "Status"` retypes a `varchar` `Status` column elsewhere in the schema
+just as readily as the `tinyint` one you meant. Generation succeeds, and then:
+
+* **EF 6** - the generated configuration does not compile. The column keeps its text settings, such as
+  `.HasMaxLength(50)`, and EF 6 has no such method on an enum property.
+* **EF Core** - it compiles and the model builds, because EF Core quietly converts between an enum and a text
+  column by member name. With `Shipped = 2`, the text `Shipped`, `shipped` and `2` all read as
+  `OrderStatusType.Shipped`, and saving it writes `Shipped`. The first row holding anything else throws:
+  `InvalidOperationException: Cannot convert string value 'Dispatched' from the database to any value in the mapped 'OrderStatusType' enum.`
+
+Keep wildcards for column names that are integers wherever they appear, or name the tables instead.
+
+**Existing wildcard entries reach return columns from v4.0.50.** Before v4.0.50 a `"*"` entry typed table and
+view columns only. After upgrading, an integral return column of the same name becomes the enum as well, so
+code that reads it as an `int` needs a cast. To keep a return model as it was, replace the `"*"` entry with an
+entry per table: a return column is only ever matched by `"*"` or by its own routine's name.
+
+### Foreign keys to a lookup table
+
+The commonest definition is the foreign key to a lookup table: `OrderHeader.OrderStatusId` points at
+`OrderStatus.OrderStatusId`, and the enum is generated from `OrderStatus` (see
+[Enum Generation from Table Data](Enum-Generation-from-Table-Data)). While `OrderStatus` is still generated as
+an entity, **type both ends of the key**. Type only the foreign key and the relationship breaks:
+
+* **EF 6** - the relationship is left out, with no warning. Neither class gets its navigation property and the
+  configuration does not map it, because EF 6 needs both ends of a foreign key to be the same type.
+* **EF Core** - the relationship is generated, and EF Core rejects the model the first time the context is
+  used: `The relationship from ... with foreign key properties {'OrderStatusId' : OrderStatusType} cannot target the primary key {'OrderStatusId' : int} because it is not compatible.`
+
+When both ends have the same column name, one wildcard entry types both:
+
+```csharp
+// OrderHeader.OrderStatusId and OrderStatus.OrderStatusId
+enumDefinitions.Add(new EnumDefinition { Schema = "dbo", Table = "*", Column = "OrderStatusId", EnumType = "OrderStatusType" });
+```
+
+When the names differ, add an entry for each end:
+
+```csharp
+// EnumTest.OpenDays.EnumId references EnumTest.DaysOfWeek.TypeId
+enumDefinitions.Add(new EnumDefinition { Schema = "EnumTest", Table = "OpenDays",   Column = "EnumId", EnumType = "DaysOfWeek" });
+enumDefinitions.Add(new EnumDefinition { Schema = "EnumTest", Table = "DaysOfWeek", Column = "TypeId", EnumType = "DaysOfWeek" });
+```
+
+A lookup table removed with `table.RemoveTable = true` has no entity and so no relationship: type the foreign
+key alone.
 
 ## UpdateEnum and UpdateEnumMember
 
@@ -209,6 +296,9 @@ which is an argument for `DescriptionField` over creative naming.
 
 **Values must be whole numbers.** `ValueField` has to be an integral column. A `string` value field works only
 where the strings parse as integers.
+
+**A `"*"` definition is first-match, stops at its schema, and ignores type on tables.** Read
+[The Table wildcard](#the-table-wildcard) before adding one.
 
 **`AddEnumDefinitions` needs `Settings.ApplyEnumTypeReplacement` to be called - for table columns.** The
 shipped [`Settings.UpdateColumn`](Settings.UpdateColumn) calls it at the end. Replace `UpdateColumn` and drop

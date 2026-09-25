@@ -1,5 +1,7 @@
 The generator can create C# enumerations by reading data from database tables. There are two approaches: manual configuration and the `AddEnum` callback.
 
+Every enum setting, including how to use the generated enum as a column's type, is summarised on [Settings.Enumerations](Settings.Enumerations).
+
 ## 1. Manual Configuration (Settings.Enumerations)
 
 Define enumerations directly in `Database.tt` by specifying which database table to read from.
@@ -214,3 +216,24 @@ Settings.AddEnum = delegate (Table table)
 ```
 
 Remove `table.RemoveTable = true;` if you want to keep the table as a POCO in addition to generating the enum.
+
+---
+
+## Using the enum as a column's type
+
+Generating an enum changes no column: `OrderHeader.OrderStatusId` stays an `int` until a `Settings.AddEnumDefinitions` entry retypes it. If you keep the lookup table as a POCO, type its key too, or the foreign key between the two breaks. When both columns share a name, one `Table = "*"` entry does both:
+
+```csharp
+Settings.AddEnumDefinitions = delegate(List<EnumDefinition> enumDefinitions)
+{
+    // OrderHeader.OrderStatusId and OrderStatus.OrderStatusId
+    enumDefinitions.Add(new EnumDefinition { Schema = "dbo", Table = "*", Column = "OrderStatusId", EnumType = "OrderStatusEnum" });
+};
+```
+
+What `"*"` matches, why the first matching entry wins, and what breaks when only one end is typed are covered on [Settings.Enumerations](Settings.Enumerations#the-table-wildcard).
+
+## See also
+
+* [Settings.Enumerations](Settings.Enumerations) - every enum setting on one page, and typing columns with `AddEnumDefinitions`
+* [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - `Elements.Enum`, which `AddEnum` needs
