@@ -97,13 +97,27 @@ want the database to own that, suppress it here and let EF omit the column.
 **The default is frozen at generation time.** The generator reads it once and writes it into your code. Change
 the default in the database and nothing tells you the two have diverged - you have to re-run the generator.
 
-**Not every default can be translated.** A literal like `((0))` or `('Pending')` maps cleanly. A function call
-like `newid()` or `getdate()` becomes the C# equivalent where the generator recognises it, and is skipped
-where it does not. Read the generated constructor rather than assuming.
+**Only literals and a few functions reach the POCO.** A literal like `((0))`, `('Pending')` or PostgreSQL's
+`'{1,2}'` array maps cleanly. A handful of functions have a C# equivalent and use it - `newid()` becomes
+`Guid.NewGuid()`, and `getdate()` or `sysutcdatetime()` become `DateTime.Now` or `DateTime.UtcNow` when they
+are the whole default. Any other default is SQL the generator cannot run in C# - `SUSER_SNAME()`,
+`CURRENT_USER`, `now()`, `DATEADD(DAY, 30, GETDATE())` - so the property gets no initial value, and on EF Core
+the column gets `.HasDefaultValueSql()` instead, which leaves it to the database. Read the generated code rather
+than assuming.
+
+**EF 6 has no `HasDefaultValueSql`**, so for an expression default it can only send what the property holds.
+Set those properties yourself, or the insert carries a `null` or `DateTime.MinValue`. The exception is a date
+default containing the current time, such as `DATEADD(DAY, 30, GETDATE())`: on EF 6 that still becomes
+`DateTime.Now`, an approximation, because that is better than `DateTime.MinValue`.
+
+**MySQL needs efrpg 1.2.0 or later to be exact.** MySQL reports the literal `'uuid()'` and the expression
+`(UUID())` as the same text, and only the tool can ask the catalogue which one it is. With an older tool the
+generator guesses from the text: a function call or a date keyword is taken as an expression.
 
 **A defaulted column is still sent on insert.** Initialising the property means EF sees a value and writes it,
 so the database default never fires. That is usually harmless - the values agree - but it means a change to
-the database default has no effect on rows your application inserts.
+the database default has no effect on rows your application inserts. Expression defaults are the exception:
+with no value in the POCO and `.HasDefaultValueSql()` in the model, EF Core leaves the column out.
 
 **This is not `HasDefaultValueSql`.**
 [`Settings.GenerateHasDefaultValueSql`](Settings.GenerateHasDefaultValueSql) puts the default into the EF

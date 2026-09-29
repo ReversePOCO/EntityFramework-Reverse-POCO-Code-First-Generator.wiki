@@ -90,12 +90,17 @@ then not your business and the extra fluent calls are noise.
 
 ## Gotchas
 
-**Sequence defaults are always emitted, regardless of this setting.** A column defaulted to
-`NEXT VALUE FOR [dbo].[MySequence]` gets `.HasDefaultValueSql()` whether this is on or off, because EF cannot
-work out the value any other way. So you may see the call appear on some columns with the setting off, which
-looks like a bug and is not.
+**Expression defaults are always emitted, regardless of this setting.** A default that is SQL rather than a
+literal - `NEXT VALUE FOR [dbo].[MySequence]`, `SUSER_SNAME()`, `CURRENT_USER`, `now()`, `SYSDATE + 30` - has
+no C# value the generator could put in the POCO, so the column gets `.HasDefaultValueSql()` whether this is on
+or off. That is what makes EF Core leave the column out of the `INSERT` and let the database run the
+expression. The exceptions are the few functions with a C# equivalent, such as `getutcdate()`, which are set in
+the POCO instead - see [`Settings.IncludeColumnsWithDefaults`](Settings.IncludeColumnsWithDefaults). So you
+will see the call on some columns with the setting off, which looks like a bug and is not.
 
-**The SQL is copied verbatim and is dialect-specific.** `(getutcdate())` is SQL Server; `now()` is PostgreSQL.
+**The SQL is copied as the database reports it and is dialect-specific.** Only a pair of outer brackets that
+encloses the whole default is removed, which is why `((0))` above became `0`. `getutcdate()` is SQL Server;
+`now()` is PostgreSQL.
 The generated model is not portable between providers, which only matters if you were hoping it would be.
 
 **Turning it on can conflict with the POCO default.** With both this and
