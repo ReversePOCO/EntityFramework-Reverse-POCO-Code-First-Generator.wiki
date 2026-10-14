@@ -128,8 +128,11 @@ Other shapes:
 the generator reads, and tables in other databases on the same server are invisible to it, **including through
 a foreign key that points at them**.
 
-**Set `OnConfiguration.Omit` for MySQL.** The EF Core provider is Pomelo, whose `UseMySql()` takes a mandatory
-`ServerVersion` argument that the generator does not emit. Configure it where you register the context:
+**Prefer `OnConfiguration.Omit` for MySQL.** The EF Core provider is Pomelo, whose `UseMySql()` takes a mandatory
+`ServerVersion` argument. Since v4.0.53 the generated `OnConfiguring` passes `ServerVersion.AutoDetect(...)`,
+which connects to the server each time the options are built; earlier versions passed none and did not compile.
+Configuring it where you register the context avoids that, and keeps the connection string out of generated
+source:
 
 ```csharp
 var cs = builder.Configuration.GetConnectionString("MyDbContext");

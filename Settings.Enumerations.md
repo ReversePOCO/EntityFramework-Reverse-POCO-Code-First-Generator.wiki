@@ -62,6 +62,12 @@ Settings.Enumerations = new List<EnumerationSettings>
 
 Full worked examples on [Enum Generation from Table Data](Enum-Generation-from-Table-Data).
 
+**An enum named after a table.** An enum and an entity cannot share a name in one namespace. Since v4.0.53, if
+`Name` matches the class a table would generate - typically the enum's own lookup table, in the default schema -
+the entity takes a numeric suffix (`DaysOfWeek1`), because the enum's name is yours and the entity's is derived.
+Choose a different `Name`, such as `DaysOfWeekEnum`, to keep the entity's name. Earlier versions generated both,
+and the code did not compile.
+
 ## Settings.AddEnum
 
 Rather than listing tables by hand, decide by rule:

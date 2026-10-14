@@ -79,27 +79,82 @@ schema owner with `CREATE SESSION` is the normal and simplest arrangement.
 | Column comments | ✔ | `ALL_COL_COMMENTS` is read and emitted as an XML doc comment |
 | Sequences | ✔ | From `ALL_SEQUENCES`. Wire them to columns with `Settings.HiLoSequences` |
 | Triggers | ✔ | |
-| Packages, procedures, functions | ✔ | Signatures and parameters, so callers are generated |
+| Packages, procedures, functions | ✔ | Callers are generated, package members as `PackageMember`. See below |
 | Stored procedure result models | ✘ | See below |
-| Synonyms | ✘ | Not read. See below |
+| Synonyms | ✔ | Private synonyms in the current schema. Opt in with `FilterSettings.IncludeSynonyms = true`. See below |
 | Multiple schemas per run | ✘ | See above |
 | Temporal tables | n/a | |
 
 ### Synonyms
 
-Oracle synonyms are not read. `FilterSettings.IncludeSynonyms` is supported on SQL Server only, and setting it
-has no effect here: a synonym will not appear in the generated model, and neither will the object behind it
-unless that object is itself in the schema you are generating from. Tracked as
-[issue #886](https://github.com/ReversePOCO/EntityFramework-Reverse-POCO-Code-First-Generator/issues/886).
+With `FilterSettings.IncludeSynonyms = true`, the private synonyms owned by the schema you connect as are read,
+and each comes through under the synonym's name. This needs v4.0.53 of the template and efrpg 1.3.0 or later
+(`dotnet tool update -g Efrpg`); with anything older the setting has no effect on Oracle.
 
-If you rely on synonyms to reach a table, you have two options:
+| A synonym for | Is generated as |
+|---------------|-----------------|
+| A table | An entity mapped to the synonym, with its target's columns and primary key |
+| A view | A keyless entity, mapped with `ToView` |
+| A procedure or function | A method named after the synonym |
+| A package | One method per member, named after the synonym and the member, e.g. `OrdersApiCancelOrder` |
 
-* **Generate against the schema that owns the object.** Use a second `.tt` file pointing at that schema, as
-  described above.
-* **Create a view over the synonym** in your own schema. Views are read normally, so the table appears in the
-  model under the view's name. You will need to tell the generator which columns identify a row, because
-  Oracle views carry no primary key - see `Settings.ViewProcessing` in the
-  [Settings Callbacks](Settings-Callbacks).
+Foreign keys are remapped to the synonym names on both sides, so a relationship between two tables reached
+through synonyms, or between one of your own tables and a synonym, gets its navigation properties. That covers
+the usual arrangement: an application schema that owns little and reaches another schema's objects through
+synonyms can be generated from in one pass.
+
+Not covered yet:
+
+* **`PUBLIC` synonyms.** A schema can see thousands of them.
+* **Synonyms over a database link** (`ALL_SYNONYMS.DB_LINK` set). Their target lives in a remote dictionary.
+* **Synonyms for synonyms.** Only one level is resolved.
+* **Indexes and comments behind a synonym.** The entity has its target's keys, but no `HasIndex` and no comments.
+* **Triggers on a table in another schema.** `ALL_TRIGGERS` hides them unless you have `CREATE ANY TRIGGER`, so
+  such an entity gets no `HasTrigger`.
+* **A constraint reachable under more than one pair of names**, such as a table with two synonyms, generates one
+  relationship: through your own table where there is one, otherwise the alphabetically first synonym.
+
+For anything not covered, the earlier workarounds still apply. **Generate against the schema that owns the
+object**, with a second `.tt` file as described above, or **create a view over the synonym** in your own schema.
+Views are read normally, but Oracle views carry no primary key, so tell the generator which columns identify a
+row - see `Settings.ViewProcessing` in the [Settings Callbacks](Settings-Callbacks).
+
+### Stored procedures
+
+A procedure is called with an anonymous PL/SQL block through `Database.ExecuteSqlRaw`:
+
+```csharp
+Database.ExecuteSqlRaw("BEGIN \"EFRPGTEST\".\"COUNT_CHILDREN\"(:PARENT_KEY_ONE, :CHILD_COUNT, :RUNNING_TOTAL); END;", ...);
+```
+
+`OUT` and `IN OUT` parameters are `out` and `ref` arguments. The method returns `int`, the same shape as on SQL
+Server, but always 0: an Oracle procedure has no return status, and a failure throws.
+
+Package members are generated as `PackageMember` methods: `ORDER_PKG.TOUCH_PARENT` becomes `OrderPkgTouchParent`.
+A package function is mapped with `[DbFunction("\"SCHEMA\".\"PKG\".\"FUNC\"", IsBuiltIn = true)]`, because EF
+would otherwise quote `PKG.FUNC` as a single identifier.
+
+A `SYS_REFCURSOR` `OUT` parameter comes back as an `out object` holding the `OracleRefCursor`. It can only be
+read while the connection is still open, so open it first:
+
+```csharp
+db.Database.OpenConnection();
+try
+{
+    db.GetChildrenByParent(1, 1, out var results);
+    using var reader = ((OracleRefCursor) results).GetDataReader();
+    while (reader.Read())
+    {
+        // ...
+    }
+}
+finally
+{
+    db.Database.CloseConnection();
+}
+```
+
+Versions before v4.0.53 generated SQL Server's `EXEC` syntax here, which did not compile.
 
 ### Stored procedure result models
 
@@ -145,7 +200,8 @@ Oracle's `NUMBER` is one type with precision and scale, so the reader maps it by
 | `number` (anything else) | `decimal` |
 | `varchar2`, `nvarchar2`, `clob`, `nclob`, `long` | `string` |
 | `blob`, `raw`, `long raw` | `byte[]` |
-| `date`, `timestamp`, `timestamp with time zone` | `DateTime` |
+| `date`, `timestamp`, `timestamp with local time zone` | `DateTime` |
+| `timestamp with time zone` | `DateTimeOffset`, the only type `Oracle.EntityFrameworkCore` maps it to |
 | `interval year to month`, `interval day to second` | `decimal` |
 | `binary_float` | `float` |
 | `binary_double` | `double` |

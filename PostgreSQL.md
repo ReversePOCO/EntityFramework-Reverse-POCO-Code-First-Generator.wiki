@@ -57,8 +57,12 @@ unlike SQL Server nothing is executed to discover the shape and no `EXECUTE` per
 has no equivalent of `SET FMTONLY`, so reading them any other way would mean running the function for real,
 side effects and all.
 
+A function whose `OUT` parameters make it return a single `record` gets a return model too, from efrpg 1.3.0.
+Its `OUT` parameters are columns of that result, not arguments, so the generated call passes only the inputs.
+
 A PostgreSQL `PROCEDURE` (`CREATE PROCEDURE`, called with `CALL`) returns no result set, so it gets a caller
-but no return model. That is PostgreSQL's own semantics, not a gap in the generator.
+but no return model. That is PostgreSQL's own semantics, not a gap in the generator. The caller runs
+`CALL "schema"."name"(...)`; versions before v4.0.53 generated SQL Server's `EXEC` syntax, which did not compile.
 
 ## Case sensitivity - the thing that catches everyone out
 
@@ -127,13 +131,15 @@ digs the element type out of the catalogue and reports it PostgreSQL's own way (
 | `time with time zone` | `DateTimeOffset` |
 | `hstore` | `Dictionary<string, string>` |
 | `citext` | `string` |
-| `inet`, `cidr` | `NpgsqlInet` |
+| `inet` | `NpgsqlInet` |
+| `cidr` | `NpgsqlCidr`. Before v4.0.53 this was `NpgsqlInet`, which EF refuses on a `cidr` column |
 | `macaddr` | `PhysicalAddress` |
 | `geometry` | `PostgisGeometry` |
 | `bit`, `varbit` | `BitArray` |
 | `money`, `numeric` | `decimal` |
 
-The Npgsql-specific types need the relevant namespace adding:
+Since v4.0.53 the generated entities import the namespaces these types need (`NpgsqlTypes`, `System.Collections`,
+`System.Net.NetworkInformation`). On an earlier version, add them yourself:
 
 ```csharp
 Settings.AdditionalNamespaces = new List<string> { "NpgsqlTypes", "System.Net.NetworkInformation", "System.Collections" };

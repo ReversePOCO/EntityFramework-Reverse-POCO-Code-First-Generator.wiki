@@ -17,7 +17,7 @@ If you followed the v3 instructions on this page, you can `gacutil /u MySql.Data
 ```csharp
 Settings.DatabaseType     = DatabaseType.MySql;
 Settings.TemplateType     = TemplateType.EfCore10;   // or EfCore9, EfCore8
-Settings.OnConfiguration  = OnConfiguration.Omit;    // important - see below
+Settings.OnConfiguration  = OnConfiguration.Omit;    // recommended - see below
 Settings.ConnectionString = "Server=localhost;Port=3306;Database=Northwind;User Id=root;Password=***;";
 ```
 
@@ -26,13 +26,19 @@ Your project needs the `Pomelo.EntityFrameworkCore.MySql` NuGet package.
 MariaDB works through the same driver and the same settings. The generator reads `information_schema`, which
 both engines implement.
 
-## Set OnConfiguration.Omit and wire the provider yourself
+## Prefer OnConfiguration.Omit and wire the provider yourself
 
-Pomelo's `UseMySql()` takes a mandatory `ServerVersion` argument, which the generator does not emit. If you
-leave `Settings.OnConfiguration = OnConfiguration.ConnectionString`, the generated `OnConfiguring` will not
-compile.
+Pomelo's `UseMySql()` takes a mandatory `ServerVersion` argument. Since v4.0.53 the generated `OnConfiguring`
+passes one, so `Settings.OnConfiguration = OnConfiguration.ConnectionString` compiles:
 
-So set:
+```csharp
+optionsBuilder.UseMySql(@"Server=...", ServerVersion.AutoDetect(@"Server=..."));
+```
+
+Earlier versions passed none, and the generated `OnConfiguring` did not compile.
+
+`AutoDetect` connects to the server every time the options are built, and the connection string sits in
+generated source, so setting the provider up yourself is still the better pattern. Set:
 
 ```csharp
 Settings.OnConfiguration = OnConfiguration.Omit;
@@ -93,7 +99,7 @@ GRANT SELECT ON northwind.* TO 'efrpg_reader'@'%';
 | Column defaults | ✔ | |
 | Column comments | ✔ | `COLUMN_COMMENT` is read and emitted as an XML doc comment |
 | Triggers | ✔ | |
-| Stored procedures and functions | ✔ | Signatures and parameters, so callers are generated |
+| Stored procedures and functions | ✔ | Called with `CALL`, or as a `CommandType.StoredProcedure` command when they have `OUT` or `INOUT` parameters, which MySQL cannot return from a text command |
 | Stored procedure result models | ✘ | See below |
 | Sequences | n/a | MySQL has none |
 | Synonyms | n/a | MySQL has none |
