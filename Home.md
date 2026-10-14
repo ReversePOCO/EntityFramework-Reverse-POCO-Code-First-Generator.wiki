@@ -23,7 +23,7 @@ If you like or are using this project, please give it a star. Thanks!
 ## New in v4 🚀
 
 v4 moves all database reading out of the T4 template and into a separate dotnet tool, `efrpg`. The template
-runs the tool; the tool hands back the schema as XML.
+runs the tool; the tool hands back the schema.
 
 The reason that matters to you:
 
