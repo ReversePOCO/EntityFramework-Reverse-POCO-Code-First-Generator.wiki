@@ -28,6 +28,12 @@ Settings.StoredProcedureReturnTypes.Add("SalesByYear", "SummaryOfSalesByYear");
 The key can be either the generated method name or the raw database name, so both of these work for the same
 procedure. The value is the type name, written verbatim.
 
+It applies whether or not discovery worked. When discovery came back empty - a temp table, dynamic SQL, or any
+procedure on MySQL, Oracle or SQLite - the method would return `int`; mapped, it returns `List<T>`, reads the
+rows into `T`, and the *Unable to determine return model* comment goes. `T` can be a class you write yourself,
+with a property for each column the procedure returns. Older versions ignored the mapping in exactly that case
+(#709).
+
 **EF Core.** When the type is one of your generated entities, its own configuration already maps it and the
 context adds nothing for the procedure. Any other type - a class you wrote yourself - is registered in
 `OnModelCreating` with `modelBuilder.Entity<T>().HasNoKey()`, because `Set<T>()` can only return a type that is
