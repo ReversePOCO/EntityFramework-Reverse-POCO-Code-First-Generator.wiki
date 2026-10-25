@@ -106,10 +106,20 @@ expect.
 **It does nothing unless [`Settings.GenerateSeparateFiles`](Settings.GenerateSeparateFiles) is `true`.** With
 separate files off, every class, enums included, is already in one file.
 
-**Pick a name no generated class uses.** The file goes in the same folder as the entity classes, and when two
-outputs share a path the one written later silently replaces the other. Name it after a table - `"Product"` -
-and the `Product` entity class vanishes without an error. `"Enums"` is safe unless you have a table called
-`Enums`.
+**Pick a name no other generated file uses.** The generator does not check for clashes. When two outputs have
+the same path, the one written later replaces the other, with no warning. The context, interface, factory and
+fakes are written first, then the entity classes, the configuration classes, the enums file, and last the owned
+entity classes and stored procedure return models. So:
+
+* Name it after an entity class - `"Product"` - and the enums file replaces `Product.cs`.
+* Name it after an owned entity class - `"Address"` - and that class replaces the enums file.
+* If [`Settings.PocoFolder`](Settings.PocoFolder) is the same folder as the context, interface or configuration
+  folder (for example, all of them empty), those files can clash too: `"MyDbContext"` or `"FakeDbSet"` would.
+* Case does not matter on Windows: `"product"` and `"Product.cs"` both hit `Product.cs`.
+
+Usually the build then fails, naming the missing type. If nothing refers to the lost class, nothing tells you at
+all. To check, look in the `*Audit.txt` file next to your `.tt`: a clashing path is listed twice (compare ignoring
+case). `"Enums"` is safe unless you have an entity or owned entity class called `Enums`.
 
 **Switching either way cleans up after itself.** The generator's audit file records what it wrote and deletes
 what it no longer writes, so turning this on removes the old per-enum files on the next run, and turning it
