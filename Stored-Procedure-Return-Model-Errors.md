@@ -20,12 +20,13 @@ produce no return models at all** - you get a caller and have to supply the shap
 > SqlException`) or reading `ex.Number` no longer does. If you carried such a check over from v3, switch it to
 > a message test.
 
-> **SQL Server failures are not reported.** When executing the procedure under `SET FMTONLY` fails, the `efrpg`
-> tool discards the error instead of sending it back. A procedure that selects from a temp table therefore
-> generates as an `int`-returning method with **no** comment, and `ReadStoredProcReturnObjectException` is not
-> called for it; `ReadStoredProcReturnObjectCompleted` is, with `sp.ReturnModels` empty. The fix that works
-> either way is [Settings.StoredProcedureReturnTypes](Settings.StoredProcedureReturnTypes) and a class you
-> write: see [recipe 6](#6-a-procedure-that-selects-from-a-temp-table).
+> **SQL Server failures are reported from efrpg 1.3.1.** Up to 1.3.0 the tool discarded the error when
+> executing the procedure under `SET FMTONLY` failed. A procedure that selects from a temp table generated as an
+> `int`-returning method with **no** comment, and `ReadStoredProcReturnObjectException` was not called for it.
+> 1.3.0 and earlier also lost the result set of every procedure returning a `geography` or `geometry` column,
+> which generated as `int` the same way. Update with `dotnet tool update -g Efrpg`; no template change is needed.
+> [Settings.StoredProcedureReturnTypes](Settings.StoredProcedureReturnTypes) and a class you write work with
+> any version: see [recipe 6](#6-a-procedure-that-selects-from-a-temp-table).
 
 ## Default behaviour
 
@@ -183,7 +184,7 @@ Settings.ReadStoredProcReturnObjectException = (ex, sp) =>
 };
 ```
 
-On SQL Server a temp-table failure never reaches this delegate; see the note at the top of the page.
+On SQL Server a temp-table failure reaches this delegate from efrpg 1.3.1; see the note at the top of the page.
 
 ---
 
