@@ -67,6 +67,7 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.ElementsToGenerate`](Settings.ElementsToGenerate) | Which kinds of class to generate at all |
 | [`Settings.EntityClassesModifiers`](Settings.EntityClassesModifiers) | Modifiers on entity classes - usually `public partial` |
 | [`Settings.Enumerations`](Settings.Enumerations) | Turn a lookup table's rows into a C# enum |
+| [`Settings.EnumsFileName`](Settings.EnumsFileName) | One file for every enum instead of one file per enum |
 | [`Settings.FakeDbContextInDebugOnlyMode`](Settings.AddUnitTestingDbContext) | Wraps the fakes in `#if DEBUG` |
 | [`Settings.ForeignKeyAnnotationsProcessing`](Settings.ForeignKeyAnnotationsProcessing) | Attributes on navigation properties |
 | [`Settings.ForeignKeyFilterFunc`](Settings.ForeignKeyFilterFunc) | Drop a relationship, or just its reverse navigation |

@@ -317,4 +317,5 @@ end up, with the procedure typed and the table it reads from not.
 * [Enum Generation from Table Data](Enum-Generation-from-Table-Data) - the full walkthrough with generated output
 * [Settings.UpdateColumn](Settings.UpdateColumn) - where `ApplyEnumTypeReplacement` is called
 * [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - `Elements.Enum`
+* [Settings.EnumsFileName](Settings.EnumsFileName) - every enum in one file rather than one file each
 * [Settings Reference](Settings-Reference)

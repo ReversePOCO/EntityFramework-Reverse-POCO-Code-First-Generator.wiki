@@ -237,3 +237,4 @@ What `"*"` matches, why the first matching entry wins, and what breaks when only
 
 * [Settings.Enumerations](Settings.Enumerations) - every enum setting on one page, and typing columns with `AddEnumDefinitions`
 * [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - `Elements.Enum`, which `AddEnum` needs
+* [Settings.EnumsFileName](Settings.EnumsFileName) - every enum in one file rather than one file each

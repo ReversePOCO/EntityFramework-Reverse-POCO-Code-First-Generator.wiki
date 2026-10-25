@@ -25,8 +25,12 @@ if (Settings.GenerateSeparateFiles)
     Settings.PocoFolder              = @"Entities";
     Settings.PocoConfigurationFolder = @"Configuration";
     Settings.UseFolderNameInNamespace = false;
+    Settings.EnumsFileName           = "";
 }
 ```
+
+[`Settings.EnumsFileName`](Settings.EnumsFileName) sits in the same block: it puts every enum into one file in
+`PocoFolder` instead of one file per enum.
 
 With [`Settings.GenerateSeparateFiles`](Settings.GenerateSeparateFiles) off there is one output file, it goes
 next to the `.tt`, and these settings are never read. If you set a folder and nothing moved, that is why.
@@ -107,6 +111,7 @@ contains an escape sequence; `@"Data\Entities"` is what you want. Forward slashe
 ## See also
 
 * [Settings.GenerateSeparateFiles](Settings.GenerateSeparateFiles) - the switch that makes these do anything
+* [Settings.EnumsFileName](Settings.EnumsFileName) - every enum in one file rather than one file each
 * [Settings.Namespace and the cross-namespace settings](Settings.Namespace)
 * [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - splitting across projects rather than folders
 * [Owned Entities](Owned-Entities)

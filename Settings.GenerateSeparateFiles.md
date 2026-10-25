@@ -107,5 +107,6 @@ project file.
 
 * [Settings.PocoFolder and the other folder settings](Settings.PocoFolder)
 * [Settings.UseFolderNameInNamespace](Settings.PocoFolder#settingsusefoldernameinnamespace) - matching the namespace to the folder
+* [Settings.EnumsFileName](Settings.EnumsFileName) - every enum in one file rather than one file each
 * [Settings.ElementsToGenerate](Settings.ElementsToGenerate) - splitting the output across projects rather than files
 * [Settings Reference](Settings-Reference)
