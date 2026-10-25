@@ -98,7 +98,9 @@ want the database to own that, suppress it here and let EF omit the column.
 the default in the database and nothing tells you the two have diverged - you have to re-run the generator.
 
 **Only literals and a few functions reach the POCO.** A literal like `((0))`, `('Pending')` or PostgreSQL's
-`'{1,2}'` array maps cleanly. A handful of functions have a C# equivalent and use it - `newid()` becomes
+`'{1,2}'` array maps cleanly. So does a fixed date or time: `('1900-01-01')` becomes
+`DateTime.Parse("1900-01-01")`, and `DateTimeOffset` and `TimeSpan` columns get the matching `Parse`. Older
+versions dropped those, leaving the property at `DateTime.MinValue` (#204). A handful of functions have a C# equivalent and use it - `newid()` becomes
 `Guid.NewGuid()`, and `getdate()` or `sysutcdatetime()` become `DateTime.Now` or `DateTime.UtcNow` when they
 are the whole default. Any other default is SQL the generator cannot run in C# - `SUSER_SNAME()`,
 `CURRENT_USER`, `now()`, `DATEADD(DAY, 30, GETDATE())` - so the property gets no initial value, and on EF Core
