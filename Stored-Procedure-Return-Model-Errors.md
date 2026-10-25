@@ -20,6 +20,13 @@ produce no return models at all** - you get a caller and have to supply the shap
 > SqlException`) or reading `ex.Number` no longer does. If you carried such a check over from v3, switch it to
 > a message test.
 
+> **SQL Server failures are not reported.** When executing the procedure under `SET FMTONLY` fails, the `efrpg`
+> tool discards the error instead of sending it back. A procedure that selects from a temp table therefore
+> generates as an `int`-returning method with **no** comment, and `ReadStoredProcReturnObjectException` is not
+> called for it; `ReadStoredProcReturnObjectCompleted` is, with `sp.ReturnModels` empty. The fix that works
+> either way is [Settings.StoredProcedureReturnTypes](Settings.StoredProcedureReturnTypes) and a class you
+> write: see [recipe 6](#6-a-procedure-that-selects-from-a-temp-table).
+
 ## Default behaviour
 
 By default, when an exception occurs the generator stores the error message on the stored procedure and renders it as a comment on every generated method for that SP — in the interface, the `DbContext` implementation, and the `Fake DbContext`.
@@ -175,6 +182,33 @@ Settings.ReadStoredProcReturnObjectException = (ex, sp) =>
     sp.Error = ex.Message;
 };
 ```
+
+On SQL Server a temp-table failure never reaches this delegate; see the note at the top of the page.
+
+---
+
+### 6. A procedure that selects from a temp table
+
+`SET FMTONLY` never creates the temp table, so discovery cannot see what the procedure returns. Write the class
+yourself and map the procedure to it:
+
+```csharp
+// Database.tt
+Settings.StoredProcedureReturnTypes.Add("MultipleReturnColumnsFromTempTable", "TempTableResult");
+```
+
+```csharp
+// Your project, in the namespace the context is generated into
+public class TempTableResult
+{
+    public int Col1 { get; set; }
+    public int Col2 { get; set; }
+}
+```
+
+The method then returns `List<TempTableResult>`, with the `out int procResult` overload and the async version,
+and on EF Core the context registers `TempTableResult` with `HasNoKey()`. The key can be the method name or the
+database name of the procedure.
 
 ---
 
