@@ -28,6 +28,12 @@ Settings.StoredProcedureReturnTypes.Add("SalesByYear", "SummaryOfSalesByYear");
 The key can be either the generated method name or the raw database name, so both of these work for the same
 procedure. The value is the type name, written verbatim.
 
+**EF Core.** When the type is one of your generated entities, its own configuration already maps it and the
+context adds nothing for the procedure. Any other type - a class you wrote yourself - is registered in
+`OnModelCreating` with `modelBuilder.Entity<T>().HasNoKey()`, because `Set<T>()` can only return a type that is
+in the model. Older versions registered an entity as keyless too, and EF Core refuses to build that model: *The
+entity type 'T' cannot be marked as keyless because it contains a key* (#754).
+
 ## Settings.ReadStoredProcReturnObjectException
 
 Called when discovery throws. Declare the shape by hand:
