@@ -78,8 +78,14 @@ is not there. The callback runs after filtering, so the table you name may alrea
 **EF will not enforce it, and neither will the database.** You have told EF a relationship exists. If the data
 does not honour it, you get orphaned references at run time and no error at generation time.
 
-**`isUnique` chooses one-to-one over one-to-many.** Getting it wrong gives you a collection where you wanted a
-reference, or the reverse.
+**`isUnique` chooses one-to-one over one-to-many** for a relationship on more than one column. Getting it wrong
+gives you a collection where you wanted a reference, or the reverse. A single-column relationship ignores it and
+is worked out from the child column instead: one-to-one only when that column is its table's primary key or has a
+unique constraint of its own.
+
+A foreign key read from the database is decided the same way, by the child. Several columns are one-to-one only
+when they are exactly the child's primary key or one of its unique indexes; that the key they reference is unique
+says nothing, because every key is (#614).
 
 **The `Generator` parameter is the live generator**, and `AddRelationship` is the supported way to use it.
 Reaching further into it is not, and the internals change between versions.
