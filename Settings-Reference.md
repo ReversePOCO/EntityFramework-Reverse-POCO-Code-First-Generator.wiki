@@ -131,5 +131,6 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.UsePropertyInitialisers`](Settings.UsePropertyInitialisers) | Property initialisers instead of a constructor |
 | [`Settings.UseRegions`](Settings.UseRegions) | `#region` blocks in single-file output |
 | [`Settings.UseResharper`](Settings.UseResharper) | `// ReSharper disable All`. **On by default** |
+| [`Settings.UseTemporalTables`](Settings.UseTemporalTables) | **EF Core, SQL Server.** Map system-versioned tables with IsTemporal() |
 | [`Settings.ViewProcessing`](Settings.ViewProcessing) | Declare which columns identify a row in a view |
 | [`Settings.WriteInsideClassBody`](Settings.WriteInsideClassBody) | Inject C# into every entity class |
