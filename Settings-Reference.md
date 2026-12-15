@@ -72,6 +72,7 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.ForeignKeyAnnotationsProcessing`](Settings.ForeignKeyAnnotationsProcessing) | Attributes on navigation properties |
 | [`Settings.ForeignKeyFilterFunc`](Settings.ForeignKeyFilterFunc) | Drop a relationship, or just its reverse navigation |
 | [`Settings.ForeignKeyName`](Settings.ForeignKeyName) | Name the navigation properties |
+| [`Settings.GenerateCheckConstraints`](Settings.GenerateCheckConstraints) | **EF Core.** Map CHECK constraints with HasCheckConstraint() |
 | [`Settings.GenerateHasDefaultValueSql`](Settings.GenerateHasDefaultValueSql) | **EF Core.** Defaults in the EF model, not just the POCO |
 | [`Settings.GenerateSeparateFiles`](Settings.GenerateSeparateFiles) | One file per class instead of one big Database.cs |
 | [`Settings.HiLoSequences`](Settings.ColumnIdentity#settingshilosequences) | Client-side id blocks from a database sequence |
