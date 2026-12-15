@@ -45,7 +45,8 @@ Two other options worth knowing:
 |---------|-----------|-------|
 | Tables, views, columns | ✔ | |
 | Primary and foreign keys | ✔ | Read via `PRAGMA foreign_key_list` |
-| Indexes | ✔ | |
+| Indexes | ✔ | Including unique, partial (`HasFilter`) and descending (`IsDescending`), from efrpg 1.5.0. An index with an expression column is left out |
+| Check constraints | ✔ | Emitted as `.ToTable(tb => tb.HasCheckConstraint(...))` when `Settings.GenerateCheckConstraints = true`. See [Settings.GenerateCheckConstraints](Settings.GenerateCheckConstraints). Parsed from `CREATE TABLE`; an unnamed one is named `CK_<table>_<n>` |
 | `INTEGER PRIMARY KEY` autoincrement | ✔ | |
 | Column defaults | ✔ | |
 | Triggers | ✔ | |

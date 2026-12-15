@@ -35,7 +35,8 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public, sales TO efrpg_reader;
 |---------|-----------|-------|
 | Tables, views, columns | ✔ | |
 | Primary and foreign keys | ✔ | Including composite |
-| Indexes | ✔ | |
+| Indexes | ✔ | Including unique, partial (`HasFilter`, efrpg 1.5.0+) and descending (`IsDescending`). An index with an expression column, such as `lower(email)`, is left out |
+| Check constraints | ✔ | Emitted as `.ToTable(tb => tb.HasCheckConstraint(...))` when `Settings.GenerateCheckConstraints = true`. See [Settings.GenerateCheckConstraints](Settings.GenerateCheckConstraints) |
 | `serial` / `bigserial` | ✔ | Treated as identity columns, so EF Core emits `ValueGeneratedOnAdd()` rather than `ValueGeneratedNever()` |
 | `GENERATED ... AS IDENTITY` | ✔ | |
 | Generated columns | ✔ | |

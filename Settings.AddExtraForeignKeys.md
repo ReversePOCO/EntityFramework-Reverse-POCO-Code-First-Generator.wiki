@@ -85,7 +85,8 @@ unique constraint of its own.
 
 A foreign key read from the database is decided the same way, by the child. Several columns are one-to-one only
 when they are exactly the child's primary key or one of its unique indexes; that the key they reference is unique
-says nothing, because every key is.
+says nothing, because every key is. A filtered (partial) unique index does not count: it is unique only over the
+rows its filter keeps.
 
 **The `Generator` parameter is the live generator**, and `AddRelationship` is the supported way to use it.
 Reaching further into it is not, and the internals change between versions.

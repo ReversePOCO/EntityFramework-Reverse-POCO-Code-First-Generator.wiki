@@ -72,7 +72,8 @@ schema owner with `CREATE SESSION` is the normal and simplest arrangement.
 |---------|-----------|-------|
 | Tables, views, columns | ✔ | Current schema only |
 | Primary and foreign keys | ✔ | Including composite |
-| Indexes | ✔ | |
+| Indexes | ✔ | Including unique and descending (`IsDescending`) |
+| Check constraints | Oracle 12c+ | Emitted as `.ToTable(tb => tb.HasCheckConstraint(...))` when `Settings.GenerateCheckConstraints = true`. See [Settings.GenerateCheckConstraints](Settings.GenerateCheckConstraints). Disabled ones, and the checks Oracle creates for `NOT NULL`, are left out |
 | Identity columns | ✔ | `GENERATED ... AS IDENTITY` |
 | Virtual (computed) columns | ✔ | The default is suppressed, as with SQL Server computed columns |
 | Column defaults | ✔ | |

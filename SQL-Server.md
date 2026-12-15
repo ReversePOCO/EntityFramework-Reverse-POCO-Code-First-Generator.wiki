@@ -35,7 +35,8 @@ below). `db_ddladmin` is the blunt instrument that covers everything, if you are
 |---------|-----------|-------|
 | Tables, views, columns | ✔ | |
 | Primary and foreign keys | ✔ | Including composite and self-referencing |
-| Indexes | ✔ | Including unique, clustered and `INCLUDE` columns |
+| Indexes | ✔ | Including unique, clustered, filtered (`HasFilter`), descending (`IsDescending`) and `INCLUDE` columns |
+| Check constraints | ✔ | Emitted as `.ToTable(tb => tb.HasCheckConstraint(...))` when `Settings.GenerateCheckConstraints = true`. See [Settings.GenerateCheckConstraints](Settings.GenerateCheckConstraints). Disabled (`NOCHECK`) ones are left out |
 | Identity columns | ✔ | |
 | Computed columns | ✔ | Given a private setter when `Settings.UsePrivateSetterForComputedColumns = true` |
 | Default constraints | ✔ | Emitted as property initialisers, and as `.HasDefaultValueSql()` when `Settings.GenerateHasDefaultValueSql = true` |

@@ -94,7 +94,8 @@ GRANT SELECT ON northwind.* TO 'efrpg_reader'@'%';
 |---------|-----------|-------|
 | Tables, views, columns | ✔ | |
 | Primary and foreign keys | ✔ | Within the one database |
-| Indexes | ✔ | |
+| Indexes | ✔ | Including unique and descending (`IsDescending`, MySQL 8+). An index with a functional key part is left out |
+| Check constraints | MySQL 8.0.16+ | Emitted as `.ToTable(tb => tb.HasCheckConstraint(...))` when `Settings.GenerateCheckConstraints = true`. See [Settings.GenerateCheckConstraints](Settings.GenerateCheckConstraints). `NOT ENFORCED` ones are left out |
 | `AUTO_INCREMENT` | ✔ | Generated as `ValueGeneratedOnAdd()`, which is all Pomelo needs |
 | Column defaults | ✔ | |
 | Column comments | ✔ | `COLUMN_COMMENT` is read and emitted as an XML doc comment |
