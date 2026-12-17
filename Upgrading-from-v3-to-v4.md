@@ -286,7 +286,8 @@ does not support, that is a case for adding the dialect to the tool.
 ## Removed in v4
 
 Five rarely used features did not make the move to v4. Each stays exactly as it was in v3, which remains
-downloadable and continues to work, so a project that depends on one keeps using v3.
+downloadable and continues to work, so a project that depends on one keeps using v3. Download
+[v3.14.1 here](https://reversepocostorage.blob.core.windows.net/public-file-share/EntityFramework_Reverse_POCO_Generator_v3.14.1.vsix).
 
 - **Multiple DbContexts in one go** - `Settings.GenerateSingleDbContext = false`, the `Settings.MultiContext*`
   settings, the `MultiContext.*` settings tables and the tool's `--multi-context` option. The generator now

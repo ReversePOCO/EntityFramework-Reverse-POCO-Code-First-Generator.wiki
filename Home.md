@@ -8,7 +8,7 @@ The generator creates Entity Framework Code First classes by reverse-engineering
 - Creates DbContext and FakeDbContext for unit testing
 - Supports stored procedures and table-valued functions
 - Fully customisable output via callbacks and delegates
-- Available as a VSIX installer from the Visual Studio Marketplace
+- Available as a VSIX installer from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SimonHughes.EntityFrameworkReversePOCOGenerator)
 - Supports multiple output file organisation strategies (sub-folders, namespaces)
 
 Wondering how it differs from `dotnet ef dbcontext scaffold`? See
@@ -85,7 +85,7 @@ Match `TemplateType` to the **EF Core version your project references**, not you
 
 ## Quick Start
 
-1. **Install the VSIX extension** from the Visual Studio Marketplace.
+1. **Install the VSIX extension** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SimonHughes.EntityFrameworkReversePOCOGenerator).
 2. **Install the `efrpg` tool.** Once per machine, shared by every project on it:
 
    ```

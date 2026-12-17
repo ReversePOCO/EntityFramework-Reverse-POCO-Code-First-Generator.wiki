@@ -204,7 +204,7 @@ trial and limits the output to ten tables (mapping tables do not count), which i
 produces for your schema, and that is the only comparison that matters. Then
 [get a licence key](https://www.reversepoco.co.uk) if it earns its place.
 
-1. **Install the VSIX extension** from the Visual Studio Marketplace.
+1. **Install the VSIX extension** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SimonHughes.EntityFrameworkReversePOCOGenerator).
 2. **Install the `efrpg` tool.** Once per machine, shared by every project on it:
 
    ```
