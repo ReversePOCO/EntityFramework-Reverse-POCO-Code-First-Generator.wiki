@@ -5,13 +5,14 @@ Two small settings about what the generated `DbContext` and its interface declar
 | | `Settings.AddParameterlessConstructorToDbContext` | `Settings.UseInheritedBaseInterfaceFunctions` |
 | **Type** | `bool` | `bool` |
 | **Default** | `true` | `false` |
-| **Applies to** | **EF 6 only** | EF 6 and EF Core |
+| **Applies to** | EF 6 and EF Core | EF 6 and EF Core |
 | **In `Database.tt`?** | Yes | Yes |
 
 ## Settings.AddParameterlessConstructorToDbContext
 
-**EF 6 only.** Controls whether the generated context has a `public MyDbContext()` that passes the connection
-string name to its base:
+Controls whether the generated context has a `public MyDbContext()`.
+
+**On EF 6** it passes the connection string name to its base:
 
 ```csharp
 public MyDbContext()
@@ -24,11 +25,12 @@ The argument comes from
 [`Settings.DefaultConstructorArgument`](Settings.Runtime-Values), which derives from
 `Settings.ConnectionStringName` unless you set it.
 
-**Turn it off** when a base class of your own supplies the connection, or when you always construct the
-context with an explicit connection and want the compiler to enforce that.
+**On EF Core** it passes nothing. Whether a context made with it has a connection is decided by
+[`Settings.OnConfiguration`](Settings.OnConfiguration). Without it, the context can only be made with
+`DbContextOptions<MyDbContext>`, or with an `IConfiguration` when `OnConfiguration` is `Configuration`.
 
-The EF Core equivalent is [`Settings.OnConfiguration`](Settings.OnConfiguration). On EF Core the
-parameterless constructor is always generated, and what it does is decided there.
+**Turn it off** when a base class of your own supplies the connection, or when you always construct the
+context with an explicit connection or options and want the compiler to enforce that.
 
 ## Settings.UseInheritedBaseInterfaceFunctions
 
@@ -59,16 +61,16 @@ interface that actually declares the members.
 **The base interface must match EF's signatures exactly**, generic constraints and `CancellationToken`
 defaults included. A near-miss produces a context that does not implement its own interface.
 
-**`AddParameterlessConstructorToDbContext` is ignored on EF Core.** The setting is read and does nothing,
-which is easy to miss when porting a v3 `.tt` that relied on it.
+**Turning off the parameterless constructor turns off the generated factory too**, because the factory calls it.
+The exception is a context made `partial` with `Settings.DbContextClassModifiers`, whose constructor may be in a
+file of your own: the factory is still generated, and does not compile unless you have written one. Set
+[`Settings.AddIDbContextFactory`](Settings.AddIDbContextFactory) to `false` if you have not.
 
-**Turning off the parameterless constructor breaks the generated factory.**
-[`Settings.AddIDbContextFactory`](Settings.AddIDbContextFactory) generates a factory that calls it. Turn both
-off together, or supply your own factory.
+In v4.0.56 and earlier the factory was generated either way and did not compile, so turn both off together there.
 
 ## See also
 
-* [Settings.OnConfiguration](Settings.OnConfiguration) - the EF Core equivalent of the constructor setting
+* [Settings.OnConfiguration](Settings.OnConfiguration) - where an EF Core context gets its connection from
 * [Settings.DbContextBaseClass](Settings.DbContextBaseClass) - including `DbContextInterfaceBaseClasses`
 * [Settings.AdditionalContextInterfaceItems](Settings.AdditionalNamespaces) - adding members rather than removing them
 * [Settings.AddIDbContextFactory](Settings.AddIDbContextFactory)

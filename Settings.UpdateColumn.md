@@ -30,7 +30,7 @@ You mutate `column` in place; there is no return value. It is called **after** t
 | `NameHumanCase` | `string` | The C# property name. Assign to rename it |
 | `DbName` | `string` | The real column name. Read-only in practice - it is what maps to the database |
 | `PropertyType` | `string` | The C# type, as text: `"int"`, `"string"`, `"MyEnum"` |
-| `Hidden` | `bool` | `true` generates nothing at all for this column |
+| `Hidden` | `bool` | `true` generates no property for this column |
 | `ExistsInBaseClass` | `bool` | `true` skips the property because a base class already declares it |
 | `Attributes` | `List<string>` | Attributes to put above the property, brackets included |
 | `IsConcurrencyToken` | `bool` | Marks the column as a concurrency token |
@@ -154,6 +154,12 @@ generate a class with two `Id` properties, which will not compile. The generator
 **`Hidden` on a non-nullable column without a default will break inserts.** The column is gone from the model,
 so EF never supplies a value, and the database rejects the row. Hide only nullable columns or columns with a
 database default.
+
+**Hiding a foreign key column keeps the relationship.** The navigation properties are still generated, and set the
+column when you save: EF Core maps it as a shadow property and EF 6 with `MapKey`. Two cases cannot be mapped, so
+the navigation properties go too: a composite key on EF 6 with only some of its columns hidden, and a key that
+references a unique column that is hidden. In v4.0.56 and earlier, hiding a foreign key column could generate code
+that did not compile, or that queried a column the database does not have.
 
 **It runs for every column of every table**, including ones you filtered out earlier in the run, so guard your
 rules with a check on `table.NameHumanCase` rather than assuming a name is unique.

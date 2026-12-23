@@ -74,6 +74,10 @@ parameterless constructor, which with `Omit` configures nothing, so `dotnet ef` 
 connect. Either use a different [`Settings.OnConfiguration`](Settings.OnConfiguration) mode, or write your own
 factory that reads configuration and turn this off.
 
+**It needs the parameterless constructor**, so there is no factory when
+[`Settings.AddParameterlessConstructorToDbContext`](Settings.AddParameterlessConstructorToDbContext) is `false`,
+unless the context is `partial` and you have written the constructor yourself.
+
 **`IDesignTimeDbContextFactory<T>` is not `IDbContextFactory<T>`.** The first is EF Core's design-time hook,
 in `Microsoft.EntityFrameworkCore.Design`. The second is the runtime factory you get from
 `AddDbContextFactory`. The generated class implements the first.

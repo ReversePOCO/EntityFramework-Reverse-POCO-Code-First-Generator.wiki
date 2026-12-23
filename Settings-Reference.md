@@ -40,7 +40,7 @@ Related pages that cover a whole topic rather than one setting:
 | [`Settings.AdditionalReverseNavigationsDataAnnotations`](Settings.AdditionalNamespaces#the-two-data-annotation-arrays) | Attributes on every reverse navigation |
 | [`Settings.AddJsonColumnMappings`](Settings.AddJsonColumnMappings) | Map a JSON column to a real class |
 | [`Settings.AddOwnedEntityMappings`](Settings.AddOwnedEntityMappings) | Group prefixed columns into an owned entity |
-| [`Settings.AddParameterlessConstructorToDbContext`](Settings.AddParameterlessConstructorToDbContext) | **EF 6.** Whether a parameterless constructor is generated |
+| [`Settings.AddParameterlessConstructorToDbContext`](Settings.AddParameterlessConstructorToDbContext) | Whether a parameterless constructor is generated |
 | [`Settings.AddUnitTestingDbContext`](Settings.AddUnitTestingDbContext) | Generates FakeDbContext and FakeDbSet |
 | [`Settings.AllowNullStrings`](Settings.AllowNullStrings) | `string?` and `#nullable enable` |
 | [`Settings.CollectionInterfaceType`](Settings.CollectionType) | The declared collection type: ICollection, IList |

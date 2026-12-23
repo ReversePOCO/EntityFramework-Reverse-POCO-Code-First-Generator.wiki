@@ -119,6 +119,14 @@ Settings.AddEnumDefinitions = delegate(List<EnumDefinition> enumDefinitions)
 The property is generated as `EnumType`, or `EnumType?` where the column is nullable, and a column default is
 cast: `(OrderStatusType) 1`.
 
+A default on a **text** column becomes the member it names, so `'In Progress'` gives `OrderStatusType.InProgress`.
+[`UsePascalCaseForEnumMembers`](#settingsusepascalcaseforenummembers) applies, as it does to a generated enum. If your
+member is called something else, set `column.Default = "OrderStatusType.Active"` in
+[`Settings.UpdateColumn`](Settings.UpdateColumn), before the call to `Settings.ApplyEnumTypeReplacement`.
+
+EF Core stores a member's *name* in a text column. Text that is not a member's name, such as `In Progress` with its
+space, needs a value converter of your own.
+
 ### Stored procedure and function return columns
 
 A stored procedure's result set is a set of named columns, exactly like a table's, and the generator already

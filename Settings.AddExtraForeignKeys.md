@@ -88,6 +88,10 @@ when they are exactly the child's primary key or one of its unique indexes; that
 says nothing, because every key is. A filtered (partial) unique index does not count: it is unique only over the
 rows its filter keeps.
 
+**On EF 6 only a shared primary key is one-to-one**, because EF 6 maps a one-to-one by joining the two primary keys.
+A foreign key on any other unique column gives the parent a collection that never holds more than one row. In
+v4.0.56 and earlier it was generated as one-to-one, and loading it could return the wrong row.
+
 **The `Generator` parameter is the live generator**, and `AddRelationship` is the supported way to use it.
 Reaching further into it is not, and the internals change between versions.
 

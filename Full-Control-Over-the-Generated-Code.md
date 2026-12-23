@@ -46,7 +46,7 @@ The generator provides extensive customisation through settings and callbacks. H
 - Chain provider-specific actions on the connection string (e.g. `.EnableRetryOnFailure()`) via `Settings.ConnectionStringActions`
 - Add extra items to the `IDbContext` interface (`Settings.AdditionalContextInterfaceItems`)
 - Generate partial classes for `OnModelCreatingPartial` support (`Settings.DbContextClassModifiers`)
-- Generate parameterless constructor (EF 6) (`Settings.AddParameterlessConstructorToDbContext`)
+- Generate parameterless constructor (`Settings.AddParameterlessConstructorToDbContext`)
 - Set command timeout (`Settings.CommandTimeout`)
 
 ## POCO Classes
